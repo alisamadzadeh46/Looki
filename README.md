@@ -1,80 +1,146 @@
-# لوکی | Looki
+<div align="center">
 
-فروشگاه اینترنتی لوازم آرایشی و بهداشتی با جنگو. راست چین، فارسی و با تاریخ شمسی.
+# Looki
 
-![صفحه اصلی لوکی](docs/home.jpg)
+**An online cosmetics store built with Django, fully in Persian and right-to-left.**
 
-## امکانات
+![Python](https://img.shields.io/badge/Python-3.12+-3776AB?logo=python&logoColor=white)
+![Django](https://img.shields.io/badge/Django-6.1-092E20?logo=django&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-5-7952B3?logo=bootstrap&logoColor=white)
 
-- **فروشگاه:** دسته بندی تو در تو، برند، مشخصات، گالری تصویر، تخفیف، موجودی انبار، جستجو، فیلتر و مرتب سازی
-- **محصول:** مشاهده سریع، نظر و امتیاز (بعد از تایید مدیر)، علاقه مندی ها، مقایسه و محصولات مرتبط
-- **خرید:** سبد خرید، کد تخفیف، هزینه ارسال، پرداخت در محل و پرداخت آنلاین با زرین پال
-- **حساب کاربری:** ثبت نام، ورود، پیشخوان، سفارش ها، ویرایش اطلاعات، تغییر و بازیابی رمزعبور
-- **بلاگ:** دسته بندی، تگ، جستجو و دیدگاه (بعد از تایید مدیر)
-- **پنل مدیریت:** محصولات، سفارش ها، کدهای تخفیف، بلاگ، اسلایدر، پیام ها، خبرنامه و تنظیمات سایت
+**English** | [فارسی](README.fa.md)
 
-## اجرا روی سیستم خودتان
+</div>
 
-به پایتون ۳.۱۲ یا بالاتر نیاز دارید.
+![Home page](docs/screenshots/home.jpg)
+
+Looki covers the whole path of an online shop: browsing products, cart, checkout, online payment, order tracking, and an admin panel to run it all. Prices are in Toman, digits are Persian and dates use the Jalali calendar.
+
+## Features
+
+**Shop**
+- Nested categories, brands, product specifications and image gallery
+- Search, filters and sorting
+- Discounted prices, stock control and "coming soon" products
+- Quick view, favorites, side-by-side comparison and related products
+- Ratings and reviews, shown after approval
+
+**Orders**
+- Session cart that works before login
+- Coupons and configurable shipping cost with a free-shipping threshold
+- Cash on delivery, or online payment with [Zarinpal](https://www.zarinpal.com/) (sandbox and live)
+- Stock is reserved when the order is placed and released when it is canceled
+
+**Accounts**
+- Register, login, password change and password reset by email
+- Dashboard with orders, favorites and saved address
+
+**Blog and pages**
+- Categories, tags, search and moderated comments
+- Contact form, newsletter and about page
+
+**Admin panel**
+- Products, orders, coupons, reviews, blog, sliders and messages
+- Site settings: contact details, social links and shipping cost
+- CKEditor 5 for rich text
+
+## Screenshots
+
+| Shop | Product |
+| :---: | :---: |
+| ![Shop](docs/screenshots/shop.jpg) | ![Product](docs/screenshots/product.jpg) |
+| **Cart** | **Checkout** |
+| ![Cart](docs/screenshots/cart.jpg) | ![Checkout](docs/screenshots/checkout.jpg) |
+| **Order** | **Compare** |
+| ![Order](docs/screenshots/order.jpg) | ![Compare](docs/screenshots/compare.jpg) |
+| **Blog** | **Admin panel** |
+| ![Blog](docs/screenshots/blog.jpg) | ![Admin panel](docs/screenshots/admin.jpg) |
+
+### Mobile
+
+<p align="center">
+  <img src="docs/screenshots/mobile-home.jpg" width="30%" alt="Home page on mobile">
+  <img src="docs/screenshots/mobile-shop.jpg" width="30%" alt="Shop on mobile">
+  <img src="docs/screenshots/mobile-product.jpg" width="30%" alt="Product on mobile">
+</p>
+
+## Getting started
+
+You need Python 3.12 or newer.
 
 ```bash
 git clone https://github.com/alisamadzadeh46/Looki.git
 cd Looki
 python -m venv venv
-source venv/bin/activate      # ویندوز: venv\Scripts\activate
+source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env          # ویندوز: copy .env.example .env
+cp .env.example .env            # Windows: copy .env.example .env
 ```
 
-یک کلید امنیتی بسازید و در فایل `.env` جلوی `SECRET_KEY` بگذارید:
+Generate a secret key and put it in `.env` as `SECRET_KEY`:
 
 ```bash
 python -c "from django.core.management.utils import get_random_secret_key as k; print(k())"
 ```
 
-بعد دیتابیس را بسازید و سایت را اجرا کنید:
+Create the database and start the site:
 
 ```bash
 python manage.py migrate
-python manage.py loaddata demo      # اختیاری: محصولات و پست های نمونه
+python manage.py loaddata demo      # optional: sample products and posts
 python manage.py createsuperuser
 python manage.py runserver
 ```
 
-سایت روی `http://127.0.0.1:8000` و پنل مدیریت روی `http://127.0.0.1:8000/admin/` باز می شود.
+The site is at <http://127.0.0.1:8000> and the admin panel at <http://127.0.0.1:8000/admin/>.
 
-## تنظیمات
+## Configuration
 
-همه تنظیمات در فایل `.env` است:
+Everything is read from `.env`:
 
-| نام | توضیح |
+| Name | Description |
 | --- | --- |
-| `SECRET_KEY` | کلید امنیتی جنگو (اجباری) |
-| `DEBUG` | روی سرور باید `False` باشد |
-| `ALLOWED_HOSTS` | دامنه های سایت، جدا شده با کاما |
-| `CSRF_TRUSTED_ORIGINS` | آدرس کامل سایت، مثل `https://example.com` |
-| `USE_HTTPS` | وقتی سایت پشت nginx و روی https است `True` شود |
-| `ZARINPAL_MERCHANT_ID` | مرچنت کد زرین پال. اگر خالی باشد فقط پرداخت در محل فعال است |
-| `ZARINPAL_SANDBOX` | `True` یعنی درگاه آزمایشی؛ برای پرداخت واقعی `False` شود |
-| `ORDER_PAYMENT_TIMEOUT` | مهلت پرداخت سفارش آنلاین به دقیقه |
-| `EMAIL_*` | سرور ایمیل برای بازیابی رمزعبور. بدون آن ایمیل ها در ترمینال چاپ می شوند |
+| `SECRET_KEY` | Django secret key (required) |
+| `DEBUG` | Must be `False` on a server |
+| `ALLOWED_HOSTS` | Domains of the site, separated by commas |
+| `CSRF_TRUSTED_ORIGINS` | Full site address, such as `https://example.com` |
+| `USE_HTTPS` | Set to `True` when the site is behind nginx on https |
+| `ZARINPAL_MERCHANT_ID` | Zarinpal merchant ID. When empty, only cash on delivery is available |
+| `ZARINPAL_SANDBOX` | `True` for the test gateway, `False` for real payments |
+| `ORDER_PAYMENT_TIMEOUT` | Minutes a customer has to pay an online order |
+| `EMAIL_*` | Mail server for password reset. Without it, emails are printed in the terminal |
 
-هزینه ارسال، سقف ارسال رایگان، اطلاعات تماس و شبکه های اجتماعی از پنل مدیریت (تنظیمات سایت) عوض می شوند.
-
-## تست
+## Tests
 
 ```bash
 python manage.py test
 ```
 
-## روی سرور
+## Deployment
 
-- `DEBUG=False` و `ALLOWED_HOSTS` را تنظیم کنید.
-- `python manage.py migrate` و `python manage.py collectstatic` را اجرا کنید. فایل های استاتیک را خود برنامه سرو می کند.
-- پوشه `media` را nginx باید روی آدرس `/media/` سرو کند.
-- برنامه را با یک سرور WSGI مثل gunicorn اجرا کنید (`Looki.wsgi`).
-- این دستور را هر چند دقیقه با cron اجرا کنید تا سفارش های پرداخت نشده لغو شوند و موجودی برگردد:
+1. Set `DEBUG=False`, `ALLOWED_HOSTS` and the other values in `.env`.
+2. Run `python manage.py migrate` and `python manage.py collectstatic`. Static files are served by WhiteNoise.
+3. Run `Looki.wsgi` with a WSGI server such as gunicorn, and let nginx serve the `media` folder at `/media/`.
+4. Run this command every few minutes with cron. It cancels unpaid online orders and returns their stock:
 
 ```bash
 python manage.py cancel_unpaid_orders
 ```
+
+## Project structure
+
+```text
+Looki/       settings and main URLs
+home/        home page, contact, newsletter, site settings
+product/     products, categories, reviews, favorites, compare
+cart/        shopping cart and coupons
+order/       checkout, orders and Zarinpal payment
+account/     login, registration and user panel
+blog/        posts and comments
+templates/   HTML templates
+static/      CSS, JavaScript and images
+```
+
+## Author
+
+Ali Samadzadeh, [@alisamadzadeh46](https://github.com/alisamadzadeh46)

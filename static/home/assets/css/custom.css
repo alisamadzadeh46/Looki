@@ -65,6 +65,10 @@
 
 @media (max-width: 575px) {
     .product-count .count { align-self: flex-start; }
+    .product-footer .count .button-group { width: 0; }
+    .main-slider .slider-item { background-position: 25% center; }
+    .main-slider .slider-content { width: 50%; margin-left: auto; }
+    .main-slider .slider-content .title { font-size: 19px; line-height: 1.6; }
     .js-add-to-cart .btn { margin-top: 20px !important; }
     .static-media2 > img { margin: 0 0 10px auto !important; align-self: flex-start !important; }
     .single-blog .blog-thumb, .single-blog .blog-thumb img { width: 100%; }
