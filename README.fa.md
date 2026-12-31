@@ -91,7 +91,7 @@ cp .env.example .env            # Windows: copy .env.example .env
 
 <div dir="rtl">
 
-یک کلید امنیتی بسازید و در فایل `.env` جلوی `SECRET_KEY` بگذارید:
+یک کلید امنیتی بسازید و در فایل <code dir="ltr">.env</code> جلوی `SECRET_KEY` بگذارید:
 
 </div>
 
@@ -114,11 +114,11 @@ python manage.py runserver
 
 <div dir="rtl">
 
-سایت روی <http://127.0.0.1:8000> و پنل مدیریت روی <http://127.0.0.1:8000/admin/> باز می‌شود.
+سایت روی <http://127.0.0.1:8000> و پنل مدیریت روی <a dir="ltr" href="http://127.0.0.1:8000/admin/">http://127.0.0.1:8000/admin/</a> باز می‌شود.
 
 ## تنظیمات
 
-همه‌ی تنظیمات از فایل `.env` خوانده می‌شود:
+همه‌ی تنظیمات از فایل <code dir="ltr">.env</code> خوانده می‌شود:
 
 | نام | توضیح |
 | --- | --- |
@@ -130,7 +130,7 @@ python manage.py runserver
 | `ZARINPAL_MERCHANT_ID` | مرچنت کد زرین‌پال. اگر خالی باشد فقط پرداخت در محل فعال است |
 | `ZARINPAL_SANDBOX` | برای درگاه آزمایشی `True` و برای پرداخت واقعی `False` |
 | `ORDER_PAYMENT_TIMEOUT` | مهلت پرداخت سفارش آنلاین به دقیقه |
-| `EMAIL_*` | سرور ایمیل برای بازیابی رمز. بدون آن، ایمیل‌ها در ترمینال چاپ می‌شوند |
+| <code dir="ltr">EMAIL_*</code> | سرور ایمیل برای بازیابی رمز. بدون آن، ایمیل‌ها در ترمینال چاپ می‌شوند |
 
 ## تست
 
@@ -144,9 +144,9 @@ python manage.py test
 
 ## استقرار روی سرور
 
-1. مقدار `DEBUG=False`، `ALLOWED_HOSTS` و بقیه‌ی تنظیمات را در `.env` بگذارید.
+1. مقدار `DEBUG=False`، `ALLOWED_HOSTS` و بقیه‌ی تنظیمات را در <code dir="ltr">.env</code> بگذارید.
 2. دستورهای `python manage.py migrate` و `python manage.py collectstatic` را اجرا کنید. فایل‌های استاتیک با WhiteNoise سرو می‌شوند.
-3. برنامه (`Looki.wsgi`) را با یک سرور WSGI مثل gunicorn اجرا کنید و پوشه‌ی `media` را با nginx روی آدرس `/media/` سرو کنید.
+3. برنامه (`Looki.wsgi`) را با یک سرور WSGI مثل gunicorn اجرا کنید و پوشه‌ی `media` را با nginx روی آدرس <code dir="ltr">/media/</code> سرو کنید.
 4. دستور زیر را هر چند دقیقه با cron اجرا کنید تا سفارش‌های آنلاین پرداخت‌نشده لغو شوند و موجودی برگردد:
 
 </div>
