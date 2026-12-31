@@ -1,0 +1,19 @@
+{% load looki_tags %}
+<div class="myaccount-table table-responsive text-center">
+    <table class="table table-bordered">
+        <thead class="thead-light">
+        <tr><th>شماره</th><th>تاریخ</th><th>وضعیت</th><th>مبلغ</th><th></th></tr>
+        </thead>
+        <tbody>
+        {% for order in orders %}
+            <tr>
+                <td>{{ order.pk|fa_num }}</td>
+                <td>{{ order.created|jalali }}</td>
+                <td>{{ order.get_status_display }}</td>
+                <td>{{ order.total|toman }}</td>
+                <td><a href="{{ order.get_absolute_url }}" class="btn btn-dark btn--md">مشاهده</a></td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>

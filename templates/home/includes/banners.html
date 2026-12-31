@@ -1,0 +1,18 @@
+{% if banners %}
+    <div class="common-banner bg-white">
+        <div class="container">
+            <div class="row">
+                {% for banner in banners %}
+                    <div class="{% if forloop.first %}col-md-6{% else %}col-md-3 col-sm-6{% endif %} mb-30">
+                        <div class="banner-thumb">
+                            <a class="zoom-in d-block overflow-hidden"
+                               href="{% if banner.link %}{{ banner.link }}{% else %}{% url 'product:show_product' %}{% endif %}">
+                                <img src="{{ banner.image.url }}" alt="{{ banner.description|default:'فروشگاه لوکی' }}"/>
+                            </a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+{% endif %}

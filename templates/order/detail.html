@@ -1,0 +1,44 @@
+{% extends 'account/panel.html' %}
+{% load looki_tags %}
+{% block panel_title %}سفارش {{ order.pk|fa_num }}{% endblock %}
+{% block panel %}
+    <h3 class="title">سفارش {{ order.pk|fa_num }}</h3>
+    <ul class="order-info">
+        <li>تاریخ ثبت: <strong>{{ order.created|jalali:True }}</strong></li>
+        <li>وضعیت: <strong>{{ order.get_status_display }}</strong></li>
+        <li>پرداخت: <strong>{{ order.get_payment_method_display }}، {% if order.is_paid %}پرداخت شده{% else %}پرداخت نشده{% endif %}</strong></li>
+        {% if payment.ref_id %}<li>کد پیگیری: <strong>{{ payment.ref_id|fa_num }}</strong></li>{% endif %}
+        <li>گیرنده: <strong>{{ order.full_name }}، {{ order.phone|fa_num }}</strong></li>
+        <li>آدرس: <strong>{{ order.province }}، {{ order.city }}، {{ order.address }}، کد پستی {{ order.postal_code|fa_num }}</strong></li>
+        {% if order.note %}<li>توضیحات: {{ order.note }}</li>{% endif %}
+    </ul>
+    <div class="table-responsive mt-3">
+        <table class="table table-bordered text-center">
+            <thead class="thead-light"><tr><th>کالا</th><th>قیمت واحد</th><th>تعداد</th><th>جمع</th></tr></thead>
+            <tbody>
+            {% for item in items %}
+                <tr>
+                    <td>{% if item.product %}<a href="{{ item.product.get_absolute_url }}">{{ item.name }}</a>{% else %}{{ item.name }}{% endif %}</td>
+                    <td>{{ item.price|toman }}</td><td>{{ item.quantity|fa_num }}</td><td>{{ item.total|toman }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+            <tfoot>
+            <tr><td colspan="3">جمع کالاها</td><td>{{ order.items_total|toman }}</td></tr>
+            {% if order.discount %}<tr><td colspan="3">تخفیف</td><td>{{ order.discount|toman }}-</td></tr>{% endif %}
+            <tr><td colspan="3">ارسال</td><td>{% if order.shipping_cost %}{{ order.shipping_cost|toman }}{% else %}رایگان{% endif %}</td></tr>
+            <tr><td colspan="3"><strong>مبلغ نهایی</strong></td><td><strong>{{ order.total|toman }}</strong></td></tr>
+            </tfoot>
+        </table>
+    </div>
+    <div class="d-flex flex-wrap mt-20">
+        {% if order.can_pay and online_enabled %}
+            <form action="{% url 'order:pay' order.pk %}" method="post" class="ml-2 mb-2">{% csrf_token %}
+                <button class="btn btn-primary btn--lg">پرداخت سفارش</button></form>
+        {% endif %}
+        {% if order.can_cancel %}
+            <form action="{% url 'order:cancel' order.pk %}" method="post" class="js-confirm mb-2" data-confirm="سفارش لغو شود؟">{% csrf_token %}
+                <button class="btn btn-dark btn--lg">لغو سفارش</button></form>
+        {% endif %}
+    </div>
+{% endblock %}

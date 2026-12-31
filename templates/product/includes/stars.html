@@ -1,0 +1,9 @@
+{% load looki_tags %}
+{% if rating %}
+    <div class="star-rating" title="{{ rating|floatformat:1 }}">
+        {% for star in '12345' %}<span class="ion-ios-star{% if forloop.counter > rating|floatformat:0|add:0 %} de-selected{% endif %}"></span>{% endfor %}
+        {% if review_count %}<small>({{ review_count|fa_num }})</small>{% endif %}
+    </div>
+{% else %}
+    <div class="star-rating no-rating"><small>بدون امتیاز</small></div>
+{% endif %}

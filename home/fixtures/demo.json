@@ -1,0 +1,1032 @@
+[
+{
+  "model": "home.slider",
+  "pk": 1,
+  "fields": {
+    "name": "برس آرایش صورت",
+    "image": "slider/2021/05/28/slide1.jpg",
+    "description": "مجموعه برس مراقبت از پوست",
+    "discount": "30٪ تخفیف",
+    "link": "",
+    "main_slider": true,
+    "second_slider": false,
+    "third_slider": false,
+    "order": 0
+  }
+},
+{
+  "model": "home.slider",
+  "pk": 2,
+  "fields": {
+    "name": "شامپو مورنوا",
+    "image": "slider/2021/05/28/slide2.jpg",
+    "description": "شامپو مراقبت از پوست سر",
+    "discount": "40٪ تخفیف",
+    "link": "",
+    "main_slider": true,
+    "second_slider": false,
+    "third_slider": false,
+    "order": 0
+  }
+},
+{
+  "model": "home.slider",
+  "pk": 4,
+  "fields": {
+    "name": "پالت لب باند قرمز",
+    "image": "slider/2021/05/28/slide3_4SZisXd.jpg",
+    "description": "رژ لب های محافظ لب",
+    "discount": "60٪ تخفیف",
+    "link": "",
+    "main_slider": true,
+    "second_slider": false,
+    "third_slider": false,
+    "order": 0
+  }
+},
+{
+  "model": "home.slider",
+  "pk": 5,
+  "fields": {
+    "name": "1",
+    "image": "slider/2021/05/28/1.jpg",
+    "description": null,
+    "discount": null,
+    "link": "",
+    "main_slider": false,
+    "second_slider": true,
+    "third_slider": false,
+    "order": 0
+  }
+},
+{
+  "model": "home.slider",
+  "pk": 6,
+  "fields": {
+    "name": "2",
+    "image": "slider/2021/05/28/2.jpg",
+    "description": null,
+    "discount": null,
+    "link": "",
+    "main_slider": false,
+    "second_slider": true,
+    "third_slider": false,
+    "order": 0
+  }
+},
+{
+  "model": "home.slider",
+  "pk": 7,
+  "fields": {
+    "name": "3",
+    "image": "slider/2021/05/28/3.jpg",
+    "description": null,
+    "discount": null,
+    "link": "",
+    "main_slider": false,
+    "second_slider": true,
+    "third_slider": false,
+    "order": 0
+  }
+},
+{
+  "model": "home.slider",
+  "pk": 8,
+  "fields": {
+    "name": "4",
+    "image": "slider/2021/05/28/4.jpg",
+    "description": null,
+    "discount": null,
+    "link": "",
+    "main_slider": false,
+    "second_slider": false,
+    "third_slider": true,
+    "order": 0
+  }
+},
+{
+  "model": "home.slider",
+  "pk": 9,
+  "fields": {
+    "name": "5",
+    "image": "slider/2021/05/28/5.jpg",
+    "description": null,
+    "discount": null,
+    "link": "",
+    "main_slider": false,
+    "second_slider": false,
+    "third_slider": true,
+    "order": 0
+  }
+},
+{
+  "model": "home.slider",
+  "pk": 10,
+  "fields": {
+    "name": "6",
+    "image": "slider/2021/05/28/6.jpg",
+    "description": null,
+    "discount": null,
+    "link": "",
+    "main_slider": false,
+    "second_slider": false,
+    "third_slider": true,
+    "order": 0
+  }
+},
+{
+  "model": "product.category",
+  "pk": 1,
+  "fields": {
+    "sub_category": 4,
+    "is_sub": true,
+    "name": "کرم",
+    "slug": "کرم"
+  }
+},
+{
+  "model": "product.category",
+  "pk": 2,
+  "fields": {
+    "sub_category": 6,
+    "is_sub": true,
+    "name": "ریمل",
+    "slug": "ریمل"
+  }
+},
+{
+  "model": "product.category",
+  "pk": 3,
+  "fields": {
+    "sub_category": 6,
+    "is_sub": true,
+    "name": "خط چشم",
+    "slug": "خط-چشم"
+  }
+},
+{
+  "model": "product.category",
+  "pk": 4,
+  "fields": {
+    "sub_category": null,
+    "is_sub": false,
+    "name": "مراقبت پوست و مو",
+    "slug": "مراقبت-پوست-و-مو"
+  }
+},
+{
+  "model": "product.category",
+  "pk": 5,
+  "fields": {
+    "sub_category": null,
+    "is_sub": false,
+    "name": "آرایش صورت",
+    "slug": "آرایش-صورت"
+  }
+},
+{
+  "model": "product.category",
+  "pk": 6,
+  "fields": {
+    "sub_category": null,
+    "is_sub": false,
+    "name": "آرایش چشم",
+    "slug": "آرایش-چشم"
+  }
+},
+{
+  "model": "product.category",
+  "pk": 7,
+  "fields": {
+    "sub_category": 5,
+    "is_sub": true,
+    "name": "کرم پودر و پنکیک",
+    "slug": "کرم-پودر-و-پنکیک"
+  }
+},
+{
+  "model": "product.category",
+  "pk": 8,
+  "fields": {
+    "sub_category": 5,
+    "is_sub": true,
+    "name": "پالت آرایشی",
+    "slug": "پالت-آرایشی"
+  }
+},
+{
+  "model": "product.category",
+  "pk": 9,
+  "fields": {
+    "sub_category": 5,
+    "is_sub": true,
+    "name": "براش و ابزار",
+    "slug": "براش-و-ابزار"
+  }
+},
+{
+  "model": "product.category",
+  "pk": 10,
+  "fields": {
+    "sub_category": 4,
+    "is_sub": true,
+    "name": "شامپو",
+    "slug": "شامپو"
+  }
+},
+{
+  "model": "product.category",
+  "pk": 11,
+  "fields": {
+    "sub_category": 4,
+    "is_sub": true,
+    "name": "اسکراب",
+    "slug": "اسکراب"
+  }
+},
+{
+  "model": "product.category",
+  "pk": 12,
+  "fields": {
+    "sub_category": null,
+    "is_sub": false,
+    "name": "ناخن",
+    "slug": "ناخن"
+  }
+},
+{
+  "model": "product.brand",
+  "pk": 1,
+  "fields": {
+    "name": "فیروز",
+    "slug": "فیروز",
+    "logo": ""
+  }
+},
+{
+  "model": "product.brand",
+  "pk": 2,
+  "fields": {
+    "name": "هارمونیک کنویس",
+    "slug": "هارمونیک-کنویس",
+    "logo": ""
+  }
+},
+{
+  "model": "product.brand",
+  "pk": 3,
+  "fields": {
+    "name": "کالیستا",
+    "slug": "کالیستا",
+    "logo": ""
+  }
+},
+{
+  "model": "product.brand",
+  "pk": 4,
+  "fields": {
+    "name": "مای",
+    "slug": "مای",
+    "logo": ""
+  }
+},
+{
+  "model": "product.product",
+  "pk": 1,
+  "fields": {
+    "brand": 1,
+    "name": "کرم مرطوب کننده کودک فیروز وزن 75 گرم",
+    "slug": "rm-mrtob-nndh-od-froz-ozn-75-rm",
+    "image": "products/2021/01/14/504165.jpg",
+    "summary": "کرم مرطوب کننده برای پوست لطیف و حساس کودکان",
+    "description": "<p>پوست کودکان نرم، لطیف و حساس است به همین دلیل برای مراقبت بیشتر از پوست آن&zwnj;ها باید از محصولات با کیفیت و مناسب استفاده کرد. کرم دست و صورت فیروز برای رطوبت رسانی پوست بچه&zwnj;ها که بسیار لطیف و حساس است، مناسب بوده و می&zwnj;تواند رطوبت مورد نیاز را تامین کند. این کرم از مواد اولیه ملایم و طبیعی و بر پایه&zwnj;ی امولسیون روغن در آب تهیه شده که موجب نرمی، طراوت و شادابی پوست می&zwnj;شود. در ترکیبات کرم مرطوب کننده فیروز از عصاره&zwnj;ی کالاندولا جهت التیام پوست&zwnj;های خشک و موادی استفاده شده که مانند یک لایه&zwnj;ی محافظ و مرطوب کننده بر روی پوست می&zwnj;نشینند و رطوبت پوست را تا 24 ساعت حفظ می&zwnj;کند. فیروز در محصولات خود از روغن&zwnj;های گیاهی معجزه&zwnj;گری مانند روغن گیاه اینکا اینچی که خاصیت آنتی اکسیدان و ضد التهابی دارد و همچنین شی&zwnj;باتر جهت حفظ نرمی و رطوبت پوست استفاده کرده است. دانه&zwnj;های رنگی ویتامین E موجود در کرم فیروز عمل رادیکال&zwnj;های آزاد را خنثی کرده و از ایجاد چین و چروک پوست جلوگیری می&zwnj;کند. شرکت فیروز سابقه&zwnj;ای درخشان در زمینه&zwnj;ی تولید محصولات بهداشتی کودکان دارد و یکی از موفق&zwnj;ترین شرکت&zwnj;های داخلی&zwnj;است که همه&zwnj;ی مصرف کنندگان کیفیت بالای &zwnj;محصولات آن را تایید می&zwnj;کنند.</p>",
+    "price": 50000,
+    "discount_price": null,
+    "status": "موجود",
+    "stock": 20,
+    "created": "2021-01-14T09:51:11.300Z",
+    "updated": "2026-12-31T21:46:14.871Z",
+    "new": true,
+    "are_selling": false,
+    "future": false,
+    "category": [
+      1
+    ]
+  }
+},
+{
+  "model": "product.product",
+  "pk": 2,
+  "fields": {
+    "brand": 2,
+    "name": "کرم پودر ضد آفتاب هارمونیک کنویس - k101",
+    "slug": "rm-odr-dd-ftb-hrmon-nos-k101",
+    "image": "products/2021/01/14/1.png",
+    "summary": "یکنواخت کننده رنگ پوست با خاصیت ضد آفتاب",
+    "description": "<h1>خرید کرم پودر هارمونیک کنویس ضد آفتاب</h1>\r\n\r\n<p>کرم پودر برای یکنواخت کردن رنگ چهره، پوشاندن لکه ها صورت و جلا دادن به صورت استفاده میشوند. اگر شما در صورتتان جوش یا لکه دارید، کرم پودر و کانسیلر به شما کمک خواهد کرد که صورتی بی عیب داشته باشید. یک کرم پودر خوب می تواند چهره خسته شما را به یک صورت شاداب تبدیل کند؛ به همین منظور <a href=\"https://mootanroo.com/kenvis-harmonic-anti-acne-liquid-foundation\">کرم پودر هارمونیک کنویس</a> با پوشش دهی بسیار بالا توانسته پوستی یکنواخت و بدون نقص به شما هدیه دهد.</p>\r\n\r\n<p>&nbsp;</p>\r\n\r\n<h2>نحوه استفاده&nbsp;کرم پودر هارمونیک کنویس ضد آفتاب</h2>\r\n\r\n<p>رنگ ایده آل پوستتان را پیدا کنید ، کرم پودر را روی خط چانه امتحان کنید و در نور روز آن را چک کنید. اگر بدون مالیدن، رنگ ناپدید شد، رنگ کرم پودر عالی است.</p>\r\n\r\n<p>پوستتان را آماده کنید ؛ برای داشتن زمینه مناسب ، از تمیز و مرطوب بودن پوستتان اطمینان حاصل کنید .</p>\r\n\r\n<p>پنج دقیقه صبر کنید تا مرطوب کننده جذب پوستتان شود.</p>\r\n\r\n<p>کرم پودر را صحیح روی پوستتان پخش کنید؛حرفه ای ها توصیه میکنند که اگر پوشش کم می خواهید ، کرم را با انگشت روی پوست پخش کنید.برای پوشش بیشتر از اسفنج یا بد استفاده کنید. کرم پودر را همه جای پوست شامل ناحیه ی چشم ها محو کنید. از وسط شروع به اطراف محو کنید.</p>\r\n\r\n<p>&nbsp;</p>\r\n\r\n<h3>تاثیر استفاده&nbsp;کرم پودر هارمونیک کنویس ضد آفتاب</h3>\r\n\r\n<p><a href=\"https://mootanroo.com/Search-products/category-liquid-foundation\">کرم پودر</a> ضد آفتاب کنویس با 12 ساعت ماندگاری و قدرت پوشانندگی بالا و خاصیت ضد آب بودن توانسته پوستی صاف و زیبا&nbsp;برای بانوان ایرانی به ارمغان آورد. ضامن سلامت شماست و ظاهری شاداب و با طراوت به همراه نرمی و لطافت Spf 30 این محصول با قدرت پوست را &nbsp;به صورت شما می بخشد و مطابق با هر سلیقه و سنی توجه خانم ها را به خود جلب میکند.</p>\r\n\r\n<p>کلیه محصولات موجود در&nbsp;<a href=\"https://mootanroo.com\">فروشگاه اینترنتی</a>&nbsp;مو تن رو اورجینال بوده و همراه با ضمانت اصل بودن کالا به شما عزیزان عرضه میشود.</p>",
+    "price": 724000,
+    "discount_price": 650000,
+    "status": "موجود",
+    "stock": 20,
+    "created": "2021-01-14T11:17:28.486Z",
+    "updated": "2026-12-31T21:46:14.899Z",
+    "new": false,
+    "are_selling": true,
+    "future": false,
+    "category": [
+      7
+    ]
+  }
+},
+{
+  "model": "product.product",
+  "pk": 3,
+  "fields": {
+    "brand": 3,
+    "name": "ریمل حجم دهنده کالیستا بیوتی مدل BB Express",
+    "slug": "rml-hgm-dhndh-lst-bot-mdl-bb-express",
+    "image": "products/2021/01/14/6.png",
+    "summary": "ریمل حجم دهنده مژه",
+    "description": "<p><span style=\"background-color:#fcfcfc; color:#404040; font-family:IRANYekan,sans-serif; font-size:16.002px\">آرایش چشم از زمان قدیم تا به حال یکی از اصلی&zwnj;ترین نوع آرایش&zwnj;ها برای زیبایی صورت به حساب امده است. این امر نشان&zwnj;دهنده&zwnj; اهمیت دادن ما به آرایش چشم بوده و یکی از لوازم آرایشی پرکاربرد استفاده از ریمل برای فرم دادن به مژه&zwnj;ها است.ریمل حجم دهنده کالیستا مدل BB Express در حجم 6 میلی&zwnj;لیتر عرضه شده است.. ترکیبات آن گیاهی و دارای الیاف طبیعی و ضدآب می&zwnj;باشد و دارای ماندگاری بالا بوده و همراه با عدم ریزش در چشم کاربری آسانی برایتان دارد می&zwnj;باشد.</span></p>",
+    "price": 373000,
+    "discount_price": null,
+    "status": "موجود",
+    "stock": 20,
+    "created": "2021-01-14T11:19:03.700Z",
+    "updated": "2026-12-31T21:46:14.855Z",
+    "new": false,
+    "are_selling": true,
+    "future": false,
+    "category": [
+      2
+    ]
+  }
+},
+{
+  "model": "product.product",
+  "pk": 4,
+  "fields": {
+    "brand": null,
+    "name": "New Balance Fresh Cream Kaymin from new zeland",
+    "slug": "new-balance-fresh-cream-kaymin-new-zeland",
+    "image": "products/2021/01/14/2.png",
+    "summary": "کرم مرطوب کننده صورت",
+    "description": "<p>میشه ازش به عنوان محصول خوبی یاد کرد</p>",
+    "price": 30000,
+    "discount_price": null,
+    "status": "موجود",
+    "stock": 20,
+    "created": "2021-01-14T11:34:37.568Z",
+    "updated": "2026-12-31T21:46:14.827Z",
+    "new": false,
+    "are_selling": false,
+    "future": false,
+    "category": [
+      1
+    ]
+  }
+},
+{
+  "model": "product.product",
+  "pk": 5,
+  "fields": {
+    "brand": 4,
+    "name": "خط چشم ماژیکی مای مدل Dip Liner",
+    "slug": "kht-shm-m-m-mdl-dip-liner",
+    "image": "products/2021/01/14/7.png",
+    "summary": "خط چشم ماژیکی با نوک نازک",
+    "description": "<p><span style=\"background-color:#fcfcfc; color:#404040; font-family:IRANYekan,sans-serif; font-size:16.002px\">چشم یکی از اعضای مهم صورت محسوب می&zwnj;شود که آرایش آن چشم&zwnj;های نافذ و گیرایی را نشان خواهد داد؛ شرکت مای &laquo;MY&raquo; خط چشم مدل &laquo;Dip Liner&raquo; را معرفی کرده که حاوی ویتامین E و ضد آب است و برس آن به&zwnj;صورت ماژیکی طراحی شده است. شرکت مای جزو برندهای ایرانی است که با توجه به کیفیت و قیمت توانسته جایگاه ویژه&zwnj;ای پیدا کند. خط چشم در بزرگ و کوچک جلوه&zwnj;دادن چشم نقش دارد؛ پس باید همیشه حالت چشم را تشخیص داد و نحوه کشیدن آن را دانست تا چشم&zwnj;های گیرایی را نشان داد و همین امر باعث افزایش اعتماد به&zwnj;نفس و ارتباط افراد با دیگران خواهد شد. استفاده از ویتامین E موجود در محصولات آرایشی مفید بوده چرا که خواص آنتی اکسیدانی، ضد التهابی، مرطوب کنندگی، محرک حرکات زیر پوستی، محافظت در برابر اشعه ماورای بنفش را دارد و وجود این ویتامین برای پوست مفید خواهد بود و از پیری زودرس جلوگیری خواهد کرد. این محصول با سر مازیکی خود برای افرادی که هنگام کشیدن خط چشم لرزش دست پیدا می&zwnj;کنند راحت عمل کرده است و هنگام کشیدن خط چشم نگرانی&zwnj;ای بابت دست خوردن نخواهید داشت. استفاده از این خط چشم بسیار راحت بوده و به&zwnj;سرعت خشک می&zwnj;شود و نگرانی در ارتباط با ریزش آن نخواهید داشت چرا که ضد آب است. این محصول توسط شرکت مای با نام دیپ لاینر با رنگ مشکی، ماندگاری بالا و همچنین ضد آب بودن در اختیار مصرف کنندگان قرار گرفته است و با توجه به قیمت و کیفیت خرید مقرون به صرفه&zwnj;ای خواهد بود.</span></p>",
+    "price": 329500,
+    "discount_price": null,
+    "status": "موجود",
+    "stock": 20,
+    "created": "2021-01-14T11:36:50.675Z",
+    "updated": "2026-12-31T21:46:14.841Z",
+    "new": false,
+    "are_selling": true,
+    "future": false,
+    "category": [
+      3
+    ]
+  }
+},
+{
+  "model": "product.product",
+  "pk": 6,
+  "fields": {
+    "brand": null,
+    "name": "پالت آرایشی کامل ۵۰ رنگ",
+    "slug": "پالت-آرایشی-کامل-۵۰-رنگ",
+    "image": "products/demo/3.png",
+    "summary": "سایه، رژگونه و پنکیک در یک جعبه آینه دار",
+    "description": "<p>سایه، رژگونه و پنکیک در یک جعبه آینه دار.</p>",
+    "price": 890000,
+    "discount_price": null,
+    "status": "موجود",
+    "stock": 15,
+    "created": "2026-12-31T21:46:14.914Z",
+    "updated": "2026-12-31T21:46:14.914Z",
+    "new": true,
+    "are_selling": false,
+    "future": false,
+    "category": [
+      8
+    ]
+  }
+},
+{
+  "model": "product.product",
+  "pk": 7,
+  "fields": {
+    "brand": null,
+    "name": "لاک ناخن صورتی مات",
+    "slug": "لاک-ناخن-صورتی-مات",
+    "image": "products/demo/4.png",
+    "summary": "لاک ناخن با رنگ صورتی مات",
+    "description": "<p>لاک ناخن با رنگ صورتی مات.</p>",
+    "price": 95000,
+    "discount_price": 79000,
+    "status": "موجود",
+    "stock": 15,
+    "created": "2026-12-31T21:46:14.984Z",
+    "updated": "2026-12-31T21:46:14.984Z",
+    "new": false,
+    "are_selling": true,
+    "future": false,
+    "category": [
+      12
+    ]
+  }
+},
+{
+  "model": "product.product",
+  "pk": 8,
+  "fields": {
+    "brand": null,
+    "name": "براش لب جمع شو",
+    "slug": "براش-لب-جمع-شو",
+    "image": "products/demo/8.png",
+    "summary": "براش لب با درپوش، مناسب کیف آرایش",
+    "description": "<p>براش لب با درپوش، مناسب کیف آرایش.</p>",
+    "price": 145000,
+    "discount_price": null,
+    "status": "موجود",
+    "stock": 15,
+    "created": "2026-12-31T21:46:15.054Z",
+    "updated": "2026-12-31T21:46:15.054Z",
+    "new": true,
+    "are_selling": false,
+    "future": false,
+    "category": [
+      9
+    ]
+  }
+},
+{
+  "model": "product.product",
+  "pk": 9,
+  "fields": {
+    "brand": null,
+    "name": "ست براش و پد آرایشی",
+    "slug": "ست-براش-و-پد-آرایشی",
+    "image": "products/demo/9.png",
+    "summary": "ست براش همراه با پد و جای نگهداری",
+    "description": "<p>ست براش همراه با پد و جای نگهداری.</p>",
+    "price": 620000,
+    "discount_price": 540000,
+    "status": "موجود",
+    "stock": 3,
+    "created": "2026-12-31T21:46:15.109Z",
+    "updated": "2026-12-31T21:46:15.109Z",
+    "new": true,
+    "are_selling": true,
+    "future": false,
+    "category": [
+      9
+    ]
+  }
+},
+{
+  "model": "product.product",
+  "pk": 10,
+  "fields": {
+    "brand": null,
+    "name": "کرم پودر پمپی رنگ بژ",
+    "slug": "کرم-پودر-پمپی-رنگ-بژ",
+    "image": "products/demo/10.png",
+    "summary": "کرم پودر پمپی همراه با پرایمر کوچک",
+    "description": "<p>کرم پودر پمپی همراه با پرایمر کوچک.</p>",
+    "price": 410000,
+    "discount_price": null,
+    "status": "موجود",
+    "stock": 15,
+    "created": "2026-12-31T21:46:15.164Z",
+    "updated": "2026-12-31T21:46:15.165Z",
+    "new": false,
+    "are_selling": true,
+    "future": false,
+    "category": [
+      7
+    ]
+  }
+},
+{
+  "model": "product.product",
+  "pk": 11,
+  "fields": {
+    "brand": null,
+    "name": "اسکراب لب و صورت",
+    "slug": "اسکراب-لب-و-صورت",
+    "image": "products/demo/11.png",
+    "summary": "اسکراب با ذرات ریز برای لایه برداری ملایم",
+    "description": "<p>اسکراب با ذرات ریز برای لایه برداری ملایم.</p>",
+    "price": 185000,
+    "discount_price": null,
+    "status": "موجود",
+    "stock": 15,
+    "created": "2026-12-31T21:46:15.235Z",
+    "updated": "2026-12-31T21:46:15.235Z",
+    "new": true,
+    "are_selling": false,
+    "future": false,
+    "category": [
+      11
+    ]
+  }
+},
+{
+  "model": "product.product",
+  "pk": 12,
+  "fields": {
+    "brand": null,
+    "name": "کرم پودر مات",
+    "slug": "کرم-پودر-مات",
+    "image": "products/demo/12.png",
+    "summary": "کرم پودر با پوشش مات",
+    "description": "<p>کرم پودر با پوشش مات.</p>",
+    "price": 360000,
+    "discount_price": 299000,
+    "status": "موجود",
+    "stock": 15,
+    "created": "2026-12-31T21:46:15.292Z",
+    "updated": "2026-12-31T21:46:15.292Z",
+    "new": false,
+    "are_selling": true,
+    "future": false,
+    "category": [
+      7
+    ]
+  }
+},
+{
+  "model": "product.product",
+  "pk": 13,
+  "fields": {
+    "brand": null,
+    "name": "ماسک موی تغذیه کننده",
+    "slug": "ماسک-موی-تغذیه-کننده",
+    "image": "products/demo/13.png",
+    "summary": "ماسک مو برای موهای خشک",
+    "description": "<p>ماسک مو برای موهای خشک.</p>",
+    "price": 230000,
+    "discount_price": null,
+    "status": "موجود",
+    "stock": 15,
+    "created": "2026-12-31T21:46:15.362Z",
+    "updated": "2026-12-31T21:46:15.362Z",
+    "new": false,
+    "are_selling": false,
+    "future": true,
+    "category": [
+      4
+    ]
+  }
+},
+{
+  "model": "product.product",
+  "pk": 14,
+  "fields": {
+    "brand": null,
+    "name": "شامپو گیاهی",
+    "slug": "شامپو-گیاهی",
+    "image": "products/demo/14.png",
+    "summary": "شامپو با رایحه گیاهی برای استفاده روزانه",
+    "description": "<p>شامپو با رایحه گیاهی برای استفاده روزانه.</p>",
+    "price": 175000,
+    "discount_price": null,
+    "status": "موجود",
+    "stock": 15,
+    "created": "2026-12-31T21:46:15.418Z",
+    "updated": "2026-12-31T21:46:15.418Z",
+    "new": true,
+    "are_selling": false,
+    "future": false,
+    "category": [
+      10
+    ]
+  }
+},
+{
+  "model": "product.product",
+  "pk": 15,
+  "fields": {
+    "brand": null,
+    "name": "پنکیک دو طبقه آینه دار",
+    "slug": "پنکیک-دو-طبقه-آینه-دار",
+    "image": "products/demo/15.png",
+    "summary": "پنکیک فشرده همراه با پد و آینه",
+    "description": "<p>پنکیک فشرده همراه با پد و آینه.</p>",
+    "price": 480000,
+    "discount_price": null,
+    "status": "موجود",
+    "stock": 15,
+    "created": "2026-12-31T21:46:15.471Z",
+    "updated": "2026-12-31T21:46:15.471Z",
+    "new": false,
+    "are_selling": false,
+    "future": true,
+    "category": [
+      7
+    ]
+  }
+},
+{
+  "model": "product.productfeature",
+  "pk": 1,
+  "fields": {
+    "product": 6,
+    "title": "تعداد رنگ",
+    "value": "۵۰"
+  }
+},
+{
+  "model": "product.productfeature",
+  "pk": 2,
+  "fields": {
+    "product": 6,
+    "title": "آینه",
+    "value": "دارد"
+  }
+},
+{
+  "model": "product.productfeature",
+  "pk": 3,
+  "fields": {
+    "product": 7,
+    "title": "رنگ",
+    "value": "صورتی"
+  }
+},
+{
+  "model": "product.productfeature",
+  "pk": 4,
+  "fields": {
+    "product": 7,
+    "title": "حجم",
+    "value": "۱۰ میلی لیتر"
+  }
+},
+{
+  "model": "product.productfeature",
+  "pk": 5,
+  "fields": {
+    "product": 8,
+    "title": "جنس بدنه",
+    "value": "فلز"
+  }
+},
+{
+  "model": "product.productfeature",
+  "pk": 6,
+  "fields": {
+    "product": 9,
+    "title": "جای نگهداری",
+    "value": "دارد"
+  }
+},
+{
+  "model": "product.productfeature",
+  "pk": 7,
+  "fields": {
+    "product": 10,
+    "title": "رنگ",
+    "value": "بژ"
+  }
+},
+{
+  "model": "product.productfeature",
+  "pk": 8,
+  "fields": {
+    "product": 10,
+    "title": "حجم",
+    "value": "۳۰ میلی لیتر"
+  }
+},
+{
+  "model": "product.productfeature",
+  "pk": 9,
+  "fields": {
+    "product": 11,
+    "title": "حجم",
+    "value": "۱۰۰ میلی لیتر"
+  }
+},
+{
+  "model": "product.productfeature",
+  "pk": 10,
+  "fields": {
+    "product": 12,
+    "title": "رنگ",
+    "value": "کرم روشن"
+  }
+},
+{
+  "model": "product.productfeature",
+  "pk": 11,
+  "fields": {
+    "product": 12,
+    "title": "حجم",
+    "value": "۳۰ میلی لیتر"
+  }
+},
+{
+  "model": "product.productfeature",
+  "pk": 12,
+  "fields": {
+    "product": 13,
+    "title": "حجم",
+    "value": "۲۵۰ میلی لیتر"
+  }
+},
+{
+  "model": "product.productfeature",
+  "pk": 13,
+  "fields": {
+    "product": 14,
+    "title": "حجم",
+    "value": "۵۰۰ میلی لیتر"
+  }
+},
+{
+  "model": "product.productfeature",
+  "pk": 14,
+  "fields": {
+    "product": 15,
+    "title": "آینه",
+    "value": "دارد"
+  }
+},
+{
+  "model": "product.images",
+  "pk": 1,
+  "fields": {
+    "product": 1,
+    "title": "",
+    "image": "image/504165.jpg"
+  }
+},
+{
+  "model": "product.images",
+  "pk": 2,
+  "fields": {
+    "product": 1,
+    "title": "",
+    "image": "image/504214.jpg"
+  }
+},
+{
+  "model": "product.images",
+  "pk": 3,
+  "fields": {
+    "product": 2,
+    "title": "",
+    "image": "image/1.png"
+  }
+},
+{
+  "model": "product.images",
+  "pk": 4,
+  "fields": {
+    "product": 3,
+    "title": "",
+    "image": "image/6.png"
+  }
+},
+{
+  "model": "product.images",
+  "pk": 5,
+  "fields": {
+    "product": 4,
+    "title": "",
+    "image": "image/2.png"
+  }
+},
+{
+  "model": "product.images",
+  "pk": 6,
+  "fields": {
+    "product": 5,
+    "title": "",
+    "image": "image/7.png"
+  }
+},
+{
+  "model": "product.images",
+  "pk": 7,
+  "fields": {
+    "product": 6,
+    "title": "",
+    "image": "products/demo/3.png"
+  }
+},
+{
+  "model": "product.images",
+  "pk": 8,
+  "fields": {
+    "product": 7,
+    "title": "",
+    "image": "products/demo/4.png"
+  }
+},
+{
+  "model": "product.images",
+  "pk": 9,
+  "fields": {
+    "product": 8,
+    "title": "",
+    "image": "products/demo/8.png"
+  }
+},
+{
+  "model": "product.images",
+  "pk": 10,
+  "fields": {
+    "product": 9,
+    "title": "",
+    "image": "products/demo/9.png"
+  }
+},
+{
+  "model": "product.images",
+  "pk": 11,
+  "fields": {
+    "product": 10,
+    "title": "",
+    "image": "products/demo/10.png"
+  }
+},
+{
+  "model": "product.images",
+  "pk": 12,
+  "fields": {
+    "product": 11,
+    "title": "",
+    "image": "products/demo/11.png"
+  }
+},
+{
+  "model": "product.images",
+  "pk": 13,
+  "fields": {
+    "product": 12,
+    "title": "",
+    "image": "products/demo/12.png"
+  }
+},
+{
+  "model": "product.images",
+  "pk": 14,
+  "fields": {
+    "product": 13,
+    "title": "",
+    "image": "products/demo/13.png"
+  }
+},
+{
+  "model": "product.images",
+  "pk": 15,
+  "fields": {
+    "product": 14,
+    "title": "",
+    "image": "products/demo/14.png"
+  }
+},
+{
+  "model": "product.images",
+  "pk": 16,
+  "fields": {
+    "product": 15,
+    "title": "",
+    "image": "products/demo/15.png"
+  }
+},
+{
+  "model": "blog.category",
+  "pk": 1,
+  "fields": {
+    "name": "مراقبت پوست",
+    "slug": "مراقبت-پوست"
+  }
+},
+{
+  "model": "blog.category",
+  "pk": 2,
+  "fields": {
+    "name": "آرایش",
+    "slug": "آرایش"
+  }
+},
+{
+  "model": "blog.tag",
+  "pk": 1,
+  "fields": {
+    "name": "ضد آفتاب",
+    "slug": "ضد-آفتاب"
+  }
+},
+{
+  "model": "blog.tag",
+  "pk": 2,
+  "fields": {
+    "name": "کرم پودر",
+    "slug": "کرم-پودر"
+  }
+},
+{
+  "model": "blog.tag",
+  "pk": 3,
+  "fields": {
+    "name": "براش",
+    "slug": "براش"
+  }
+},
+{
+  "model": "blog.tag",
+  "pk": 4,
+  "fields": {
+    "name": "روتین روزانه",
+    "slug": "روتین-روزانه"
+  }
+},
+{
+  "model": "blog.post",
+  "pk": 1,
+  "fields": {
+    "title": "روتین ساده مراقبت از پوست در سه قدم",
+    "slug": "روتین-ساده-مراقبت-از-پوست-در-سه-قدم",
+    "author": null,
+    "category": 1,
+    "image": "blog/demo/2.png",
+    "summary": "برای شروع مراقبت از پوست به ده ها محصول نیاز ندارید. شست و شو، مرطوب کننده و ضد آفتاب پایه یک روتین خوب هستند.",
+    "body": "<h2>۱. شست و شو</h2><p>صبح و شب صورت را با شوینده ملایم و آب ولرم بشویید و با حوله تمیز، بدون کشیدن، خشک کنید.</p><h2>۲. مرطوب کننده</h2><p>مرطوب کننده را وقتی پوست هنوز کمی نم دارد بزنید. اگر پوست چربی دارید سراغ محصولات سبک و فاقد چربی بروید.</p><h2>۳. ضد آفتاب</h2><p>آخرین قدم صبحگاهی ضد آفتاب است. در طول روز، مخصوصا در فضای باز، آن را تمدید کنید.</p>",
+    "published": true,
+    "publish_at": "2026-12-28T08:00:00Z",
+    "created": "2026-12-31T21:46:15.611Z",
+    "updated": "2026-12-31T21:46:15.611Z",
+    "tags": [
+      4,
+      1
+    ]
+  }
+},
+{
+  "model": "blog.post",
+  "pk": 2,
+  "fields": {
+    "title": "چطور رنگ مناسب کرم پودر را انتخاب کنیم؟",
+    "slug": "چطور-رنگ-مناسب-کرم-پودر-را-انتخاب-کنیم",
+    "author": null,
+    "category": 2,
+    "image": "blog/demo/4.png",
+    "summary": "رنگ کرم پودر را روی خط فک و زیر نور طبیعی امتحان کنید، نه روی پشت دست.",
+    "body": "<p>پوست دست و صورت معمولا هم رنگ نیستند. مقدار کمی از دو یا سه رنگ نزدیک را روی خط فک بزنید و چند دقیقه صبر کنید؛ رنگی که محو می شود انتخاب درستی است.</p><ul><li>رنگ را زیر نور طبیعی ببینید.</li><li>قبل از امتحان، مرطوب کننده بزنید.</li><li>برای تابستان و زمستان ممکن است به دو رنگ متفاوت نیاز داشته باشید.</li></ul>",
+    "published": true,
+    "publish_at": "2026-12-24T08:00:00Z",
+    "created": "2026-12-31T21:46:15.648Z",
+    "updated": "2026-12-31T21:46:15.648Z",
+    "tags": [
+      2
+    ]
+  }
+},
+{
+  "model": "blog.post",
+  "pk": 3,
+  "fields": {
+    "title": "براش های آرایشی را چطور تمیز کنیم؟",
+    "slug": "براش-های-آرایشی-را-چطور-تمیز-کنیم",
+    "author": null,
+    "category": 2,
+    "image": "blog/demo/3.png",
+    "summary": "براش تمیز هم آرایش یکدست تری می دهد و هم برای پوست بهتر است.",
+    "body": "<ol><li>موهای براش را با آب ولرم خیس کنید و نگذارید آب به دسته برسد.</li><li>با کمی شامپوی ملایم کف دست بمالید و آبکشی کنید.</li><li>آب اضافه را با حوله بگیرید و براش را خوابیده خشک کنید.</li></ol><p>براش هایی را که هر روز استفاده می کنید بهتر است هفته ای یک بار بشویید.</p>",
+    "published": true,
+    "publish_at": "2026-12-20T08:00:00Z",
+    "created": "2026-12-31T21:46:15.680Z",
+    "updated": "2026-12-31T21:46:15.680Z",
+    "tags": [
+      3
+    ]
+  }
+}
+]

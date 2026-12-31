@@ -1,0 +1,53 @@
+{% load static looki_tags %}
+<div class="static-media-wrap theme-bg">
+    <div class="row">
+        <div class="col-lg-3 col-sm-6 py-3">
+            <div class="d-flex static-media2 flex-column flex-sm-row">
+                <img class="align-self-center mb-2 mb-sm-0 mr-auto ml-sm-3"
+                     src="{% static 'home/assets/img/icon/2.png' %}" alt=""/>
+                <div class="media-body">
+                    {% if not site.shipping_cost %}
+                        <h4 class="title">ارسال رایگان</h4>
+                        <p class="text">برای همه سفارش ها</p>
+                    {% elif site.free_shipping_from is not None %}
+                        <h4 class="title">ارسال رایگان</h4>
+                        <p class="text">برای خرید بالای {{ site.free_shipping_from|toman }}</p>
+                    {% else %}
+                        <h4 class="title">ارسال سفارش</h4>
+                        <p class="text">هزینه ارسال {{ site.shipping_cost|toman }}</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-sm-6 py-3">
+            <div class="d-flex static-media2 flex-column flex-sm-row">
+                <img class="align-self-center mb-2 mb-sm-0 mr-auto ml-sm-3"
+                     src="{% static 'home/assets/img/icon/3.png' %}" alt=""/>
+                <div class="media-body">
+                    <h4 class="title">ضمانت بازگشت</h4>
+                    <p class="text">ضمانت بازگشت ۷ روزه کالا</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-sm-6 py-3">
+            <div class="d-flex static-media2 flex-column flex-sm-row">
+                <img class="align-self-center mb-2 mb-sm-0 mr-auto ml-sm-3"
+                     src="{% static 'home/assets/img/icon/5.png' %}" alt=""/>
+                <div class="media-body">
+                    <h4 class="title">پرداخت ایمن</h4>
+                    <p class="text">پرداخت کاملا مطمئن</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-sm-6 py-3">
+            <div class="d-flex static-media2 flex-column flex-sm-row">
+                <img class="align-self-center mb-2 mb-sm-0 mr-auto ml-sm-3"
+                     src="{% static 'home/assets/img/icon/4.png' %}" alt=""/>
+                <div class="media-body">
+                    <h4 class="title">پشتیبانی</h4>
+                    <p class="text">پاسخگویی به سوالات شما</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

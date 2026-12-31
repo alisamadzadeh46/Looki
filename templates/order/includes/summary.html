@@ -1,0 +1,23 @@
+{% load looki_tags %}
+<div class="your-order-wrap gray-bg-4">
+    <div class="your-order-product-info">
+        <div class="your-order-top"><ul>
+            <li>جمع کالاها</li>
+            <li>{{ summary.items_total|toman }}</li>
+        </ul></div>
+        {% if summary.discount %}
+            <div class="your-order-bottom"><ul>
+                <li class="your-order-shipping">تخفیف{% if summary.coupon %} ({{ summary.coupon.code }}){% endif %}</li>
+                <li>{{ summary.discount|toman }}-</li>
+            </ul></div>
+        {% endif %}
+        <div class="your-order-bottom"><ul>
+            <li class="your-order-shipping">ارسال</li>
+            <li>{% if summary.shipping %}{{ summary.shipping|toman }}{% else %}رایگان{% endif %}</li>
+        </ul></div>
+        <div class="your-order-total mb-0"><ul>
+            <li class="order-total">مبلغ قابل پرداخت</li>
+            <li>{{ summary.total|toman }}</li>
+        </ul></div>
+    </div>
+</div>

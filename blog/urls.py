@@ -5,5 +5,5 @@ app_name = 'blog'
 
 urlpatterns = [
     path('', views.Home.as_view(), name='home'),
-
+    path('<str:slug>/', views.PostDetail.as_view(), name='detail'),
 ]

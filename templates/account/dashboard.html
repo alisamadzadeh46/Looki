@@ -1,0 +1,17 @@
+{% extends 'account/panel.html' %}
+{% load looki_tags %}
+{% block panel %}
+    <h3 class="title">پیشخوان</h3>
+    <p class="welcome">سلام، <strong>{% firstof user.get_full_name user.username %}</strong></p>
+    <div class="row text-center my-4">
+        <div class="col-4"><strong class="stat">{{ order_count|fa_num }}</strong>سفارش</div>
+        <div class="col-4"><strong class="stat">{{ favorite_count|fa_num }}</strong>علاقه مندی</div>
+        <div class="col-4"><strong class="stat">{{ review_count|fa_num }}</strong>نظر</div>
+    </div>
+    {% if orders %}
+        <h4 class="mb-20">آخرین سفارش ها</h4>
+        {% include 'account/includes/orders.html' %}
+    {% else %}
+        {% include 'includes/empty.html' with text='هنوز سفارشی ثبت نکرده اید' %}
+    {% endif %}
+{% endblock %}

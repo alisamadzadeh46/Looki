@@ -1,0 +1,1 @@
+{% load looki_tags %}<span class="product-price">{% if product.discount_price is not None %}<del class="del">{{ product.price|toman }}</del> <span class="onsale">{{ product.discount_price|toman }}</span>{% else %}{{ product.price|toman }}{% endif %}</span>

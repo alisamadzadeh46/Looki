@@ -1,0 +1,28 @@
+{% load looki_tags %}
+{% if cart.items %}
+    <ul class="minicart-product-list">
+        {% for item in cart.items %}
+            <li>
+                <a href="{{ item.product.get_absolute_url }}" class="image"><img src="{{ item.product.image.url }}"
+                                                                                 alt="{{ item.product.name }}"/></a>
+                <div class="content">
+                    <a href="{{ item.product.get_absolute_url }}" class="title">{{ item.product.name }}</a>
+                    <span class="quantity-price">{{ item.quantity|fa_num }} ×
+                        <span class="amount">{{ item.price|toman }}</span></span>
+                    <form class="js-cart-remove" action="{% url 'cart:remove' item.product.id %}" method="post">{% csrf_token %}
+                        <button class="remove" aria-label="حذف">×</button>
+                    </form>
+                </div>
+            </li>
+        {% endfor %}
+    </ul>
+    <div class="sub-total d-flex flex-wrap justify-content-between">
+        <strong>جمع کل :</strong>
+        <span class="amount">{{ cart.total|toman }}</span>
+    </div>
+    <a href="{% url 'cart:cart' %}" class="btn btn-secondary btn--lg d-block d-sm-inline-block ml-sm-2">سبد خرید</a>
+    <a href="{% url 'order:checkout' %}" class="btn btn-dark btn--lg d-block d-sm-inline-block mt-4 mt-sm-0">تکمیل خرید</a>
+{% else %}
+    <p class="minicart-message">سبد خرید شما خالی است</p>
+    <a href="{% url 'product:show_product' %}" class="btn btn-dark btn--lg d-block d-sm-inline-block mt-4">رفتن به فروشگاه</a>
+{% endif %}

@@ -1,0 +1,12 @@
+{% extends 'account/panel.html' %}
+{% block panel_title %}اطلاعات من{% endblock %}
+{% block panel %}
+    <h3 class="title">اطلاعات من</h3>
+    <form method="post" novalidate>{% csrf_token %}
+        <div class="row">
+            {% for field in user_form %}<div class="col-md-6">{% include 'includes/field.html' %}</div>{% endfor %}
+            {% for field in profile_form %}<div class="{% if field.name == 'address' %}col-12{% else %}col-md-6{% endif %}">{% include 'includes/field.html' %}</div>{% endfor %}
+        </div>
+        <button class="btn btn-dark btn--lg mt-10">ذخیره</button>
+    </form>
+{% endblock %}

@@ -525,18 +525,7 @@
       tooltip
       ---------------------------- */
 
-  $('[data-toggle="tooltip"]').tooltip(); // slider-range
-
-  $("#slider-range").slider({
-    range: true,
-    min: 0,
-    max: 800,
-    values: [200, 600],
-    slide: function slide(event, ui) {
-      $("#amount").val("تومان" + ui.values[0] + " - تومان" + ui.values[1]);
-    }
-  });
-  $("#amount").val("تومان" + $("#slider-range").slider("values", 0) + " - تومان" + $("#slider-range").slider("values", 1)); // slider-range end
+  $('[data-toggle="tooltip"]').tooltip();
 
   /*----------------------------------------
       fixed issue in bootstrap tabs problem
@@ -553,52 +542,6 @@
 
   $(".modal").on("shown.bs.modal", function (e) {
     $(".slick-slider").slick("setPosition");
-  });
-  /*--------------------------
-      comment  scroll down 
-      ---------------------------- */
-
-  $("#write-comment").on("click", function (e) {
-    e.preventDefault();
-    $("html, body").animate({
-      scrollTop: $(".btn-dark ").offset().top + 750
-    }, 500, "linear");
-  });
-  /*--------------------------     
-           counter 
-         -------------------------- */
-
-  $(".count").each(function () {
-    var count = $(this),
-        input = count.find('input[type="number"]'),
-        increament = count.find(".increment"),
-        decreament = count.find(".decrement"),
-        minValue = input.attr("min"),
-        maxValue = input.attr("max");
-    increament.on("click", function () {
-      var oldValue = parseFloat(input.val());
-
-      if (oldValue >= maxValue) {
-        var newVal = oldValue;
-      } else {
-        var newVal = oldValue + 1;
-      }
-
-      count.find("input").val(newVal);
-      count.find("input").trigger("change");
-    });
-    decreament.on("click", function () {
-      var oldValue = parseFloat(input.val());
-
-      if (oldValue <= minValue) {
-        var newVal = oldValue;
-      } else {
-        var newVal = oldValue - 1;
-      }
-
-      count.find("input").val(newVal);
-      count.find("input").trigger("change");
-    });
   });
   /*-------------------------
     Create an account toggle

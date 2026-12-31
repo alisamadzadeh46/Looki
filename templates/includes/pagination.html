@@ -1,0 +1,28 @@
+{% load looki_tags %}
+{% if page.paginator.num_pages > 1 %}
+    <nav class="pagination-section mt-30 mb-30" aria-label="صفحه ها">
+        <ul class="pagination justify-content-center dir-rtl">
+            {% if page.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="{% query_string page=page.previous_page_number %}" aria-label="صفحه قبل">
+                        <i class="ion-chevron-right"></i></a>
+                </li>
+            {% endif %}
+            {% for number in page.paginator.page_range %}
+                {% if number == page.number %}
+                    <li class="page-item active"><span class="page-link">{{ number|fa_num }}</span></li>
+                {% elif number == 1 or number == page.paginator.num_pages or number|add:2 >= page.number and number|add:-2 <= page.number %}
+                    <li class="page-item">
+                        <a class="page-link" href="{% query_string page=number %}">{{ number|fa_num }}</a>
+                    </li>
+                {% endif %}
+            {% endfor %}
+            {% if page.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="{% query_string page=page.next_page_number %}" aria-label="صفحه بعد">
+                        <i class="ion-chevron-left"></i></a>
+                </li>
+            {% endif %}
+        </ul>
+    </nav>
+{% endif %}

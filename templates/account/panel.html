@@ -1,0 +1,24 @@
+{% extends 'home/base.html' %}
+{% block title %}{% block panel_title %}حساب من{% endblock %}{% endblock %}
+{% block main %}
+    {% include 'includes/breadcrumb.html' with title='حساب من' %}
+    <section class="my-account pt-80 pb-80">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-12 mb-30">
+                    <div class="myaccount-tab-menu nav">
+                        <a href="{% url 'account:dashboard' %}"{% if panel == 'dashboard' %} class="active"{% endif %}><i class="fas fa-tachometer-alt"></i> پیشخوان</a>
+                        <a href="{% url 'account:orders' %}"{% if panel == 'orders' %} class="active"{% endif %}><i class="fa fa-cart-arrow-down"></i> سفارش ها</a>
+                        <a href="{% url 'home:favorite' %}"><i class="fa fa-heart"></i> علاقه مندی ها</a>
+                        <a href="{% url 'account:profile' %}"{% if panel == 'profile' %} class="active"{% endif %}><i class="fa fa-user"></i> اطلاعات من</a>
+                        <a href="{% url 'account:password' %}"{% if panel == 'password' %} class="active"{% endif %}><i class="fa fa-lock"></i> تغییر رمزعبور</a>
+                        <form action="{% url 'account:logout' %}" method="post">{% csrf_token %}
+                            <button><i class="fas fa-sign-out-alt"></i> خروج</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-lg-9 col-12"><div class="myaccount-content">{% block panel %}{% endblock %}</div></div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

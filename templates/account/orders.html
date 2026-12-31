@@ -1,0 +1,11 @@
+{% extends 'account/panel.html' %}
+{% block panel_title %}سفارش ها{% endblock %}
+{% block panel %}
+    <h3 class="title">سفارش ها</h3>
+    {% if orders %}
+        {% include 'account/includes/orders.html' %}
+        {% include 'includes/pagination.html' with page=orders %}
+    {% else %}
+        {% include 'includes/empty.html' with text='هنوز سفارشی ثبت نکرده اید' %}
+    {% endif %}
+{% endblock %}

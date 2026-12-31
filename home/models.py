@@ -1,5 +1,7 @@
+from django.core.cache import cache
 from django.db import models
-from django.utils.safestring import mark_safe
+from django.utils.html import format_html
+from django_ckeditor_5.fields import CKEditor5Field
 
 
 class ContactModel(models.Model):
@@ -7,10 +9,16 @@ class ContactModel(models.Model):
     email = models.EmailField(verbose_name='ایمیل ')
     subject = models.CharField(max_length=200, verbose_name='موضوع')
     message = models.TextField(verbose_name='متن پیام')
+    is_read = models.BooleanField(default=False, verbose_name='خوانده شده')
+    created = models.DateTimeField(auto_now_add=True, null=True, verbose_name='تاریخ ارسال')
 
     class Meta:
+        ordering = ('-id',)
         verbose_name = 'پیام'
         verbose_name_plural = 'پیام ها'
+
+    def __str__(self):
+        return self.subject
 
 
 class Slider(models.Model):
@@ -18,16 +26,93 @@ class Slider(models.Model):
     image = models.ImageField(upload_to='slider/%Y/%m/%d/', verbose_name='تصویر')
     description = models.CharField(max_length=100, verbose_name='توضیحات ', blank=True, null=True)
     discount = models.CharField(max_length=50, blank=True, null=True, verbose_name='تخفیف')
+    link = models.CharField(max_length=300, blank=True, verbose_name='لینک',
+                            help_text='اگر خالی باشد به صفحه فروشگاه می رود')
     main_slider = models.BooleanField(default=False, verbose_name='اسلایدر اصلی')
     second_slider = models.BooleanField(default=False, verbose_name='دومین اسلایدر')
     third_slider = models.BooleanField(default=False, verbose_name='سومین اسلایدر')
+    order = models.PositiveSmallIntegerField(default=0, verbose_name='ترتیب نمایش')
 
     class Meta:
+        ordering = ('order', 'id')
         verbose_name = 'اسلایدر'
         verbose_name_plural = 'اسلایدر'
 
+    def __str__(self):
+        return self.name or 'اسلایدر {}'.format(self.pk)
+
     def image_tag(self):
-        if self.image.url is not None:
-            return mark_safe('<img src="{}" height="50"/>'.format(self.image.url))
-        else:
-            return ""
+        if self.image:
+            return format_html('<img src="{}" height="50"/>', self.image.url)
+        return ''
+
+    image_tag.short_description = 'پیش نمایش'
+
+
+class Newsletter(models.Model):
+    email = models.EmailField(unique=True, verbose_name='ایمیل')
+    created = models.DateTimeField(auto_now_add=True, verbose_name='تاریخ عضویت')
+
+    class Meta:
+        ordering = ('-created',)
+        verbose_name = 'عضو خبرنامه'
+        verbose_name_plural = 'اعضای خبرنامه'
+
+    def __str__(self):
+        return self.email
+
+
+class SiteSettings(models.Model):
+    CACHE_KEY = 'site-settings'
+
+    phone = models.CharField(max_length=30, blank=True, verbose_name='تلفن')
+    email = models.EmailField(blank=True, verbose_name='ایمیل')
+    address = models.CharField(max_length=300, blank=True, verbose_name='آدرس')
+    map_url = models.URLField(max_length=1000, blank=True, verbose_name='لینک نقشه (embed)')
+    short_about = models.CharField(max_length=300, blank=True, verbose_name='معرفی کوتاه در فوتر')
+    about = CKEditor5Field(blank=True, verbose_name='متن صفحه درباره ما')
+    instagram = models.URLField(blank=True, verbose_name='اینستاگرام')
+    telegram = models.URLField(blank=True, verbose_name='تلگرام')
+    twitter = models.URLField(blank=True, verbose_name='توییتر')
+    facebook = models.URLField(blank=True, verbose_name='فیسبوک')
+    youtube = models.URLField(blank=True, verbose_name='یوتیوب')
+    shipping_cost = models.PositiveIntegerField(default=0, verbose_name='هزینه ارسال (تومان)')
+    free_shipping_from = models.PositiveIntegerField(
+        null=True, blank=True, verbose_name='ارسال رایگان از مبلغ (تومان)',
+        help_text='اگر خالی باشد هزینه ارسال برای همه سفارش ها حساب می شود')
+
+    class Meta:
+        verbose_name = 'تنظیمات سایت'
+        verbose_name_plural = 'تنظیمات سایت'
+
+    def __str__(self):
+        return 'تنظیمات سایت'
+
+    def save(self, *args, **kwargs):
+        self.pk = 1
+        super().save(*args, **kwargs)
+        cache.delete(self.CACHE_KEY)
+
+    @classmethod
+    def load(cls):
+        site = cache.get(cls.CACHE_KEY)
+        if site is None:
+            site = cls.objects.filter(pk=1).first() or cls(pk=1)
+            cache.set(cls.CACHE_KEY, site, 60)
+        return site
+
+    def shipping_for(self, amount):
+        if self.free_shipping_from is not None and amount >= self.free_shipping_from:
+            return 0
+        return self.shipping_cost
+
+    @property
+    def social_links(self):
+        links = (
+            ('icon-social-facebook', self.facebook),
+            ('icon-social-twitter', self.twitter),
+            ('icon-social-youtube', self.youtube),
+            ('icon-social-instagram', self.instagram),
+            ('fab fa-telegram-plane', self.telegram),
+        )
+        return [(icon, url) for icon, url in links if url]
