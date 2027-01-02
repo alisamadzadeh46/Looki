@@ -1,75 +1,47 @@
 {% extends 'home/base.html' %}
-{% load looki_tags %}
+{% load static looki_tags %}
 {% block title %}مقایسه{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'looki/css/pages/compare.css' %}"/>{% endblock %}
 {% block main %}
-    {% include 'includes/breadcrumb.html' with title='مقایسه' %}
-    <section class="compare-section theme1 pt-80 pb-80">
-        <div class="container">
-            {% if products %}
-                <div class="table-responsive">
-                    <table class="table">
-                        <thead class="thead-light">
-                        <tr>
-                            <th scope="col">اطلاعات محصول</th>
-                            {% for product in products %}
-                                <th scope="col" class="text-center">
-                                    <a href="{{ product.get_absolute_url }}">
-                                        <img src="{{ product.image.url }}" alt=""/>
-                                        <span class="sub-title d-block">{{ product.name }}</span>
-                                    </a>
-                                    <form action="{% url 'product:compare' product.id %}" method="post">{% csrf_token %}
-                                        <input type="hidden" name="next" value="{% url 'home:compare' %}"/>
-                                        <button class="link-btn">حذف از مقایسه</button>
-                                    </form>
-                                </th>
-                            {% endfor %}
-                        </tr>
-                        </thead>
-                        <tbody>
-                        <tr>
-                            <th scope="row">قیمت</th>
-                            {% for product in products %}<td class="text-center">{% include 'product/includes/price.html' %}</td>{% endfor %}
-                        </tr>
-                        <tr>
-                            <th scope="row">موجودی</th>
-                            {% for product in products %}<td class="text-center">{% include 'product/includes/availability.html' %}</td>{% endfor %}
-                        </tr>
-                        <tr>
-                            <th scope="row">امتیاز</th>
-                            {% for product in products %}
-                                <td class="text-center">{% include 'product/includes/stars.html' with rating=product.rating review_count=product.review_count %}</td>
-                            {% endfor %}
-                        </tr>
-                        <tr>
-                            <th scope="row">توضیحات</th>
-                            {% for product in products %}
-                                <td class="text-center">{% firstof product.summary product.description|striptags|truncatewords:25 %}</td>
-                            {% endfor %}
-                        </tr>
-                        {% for title, values in rows %}
-                            <tr>
-                                <th scope="row">{{ title }}</th>
-                                {% for value in values %}<td class="text-center">{{ value }}</td>{% endfor %}
-                            </tr>
+    {% include 'includes/page-head.html' with title='مقایسه' %}
+    <div class="container">
+        {% if products %}
+            <div class="compare" tabindex="0" role="region" aria-label="جدول مقایسه">
+                <table>
+                    <thead>
+                    <tr>
+                        <th scope="col">محصول</th>
+                        {% for product in products %}
+                            <th scope="col">
+                                <a href="{{ product.get_absolute_url }}"><span {% pan product 'compare__photo' %}><img src="{{ product.image.url }}" alt=""/></span>
+                                    <span class="compare__name">{{ product.name }}</span></a>
+                                <form action="{% url 'product:compare' product.id %}" method="post">{% csrf_token %}
+                                    <input type="hidden" name="next" value="{% url 'home:compare' %}"/>
+                                    <button class="link link--muted">{% icon 'delete' 'icon--small' %} حذف از مقایسه</button>
+                                </form>
+                            </th>
                         {% endfor %}
-                        <tr>
-                            <th scope="row">خرید</th>
-                            {% for product in products %}
-                                <td class="text-center">
-                                    {% if product.is_available %}
-                                        <form class="js-add-to-cart" action="{% url 'cart:add' product.id %}" method="post">{% csrf_token %}
-                                            <button class="btn btn-dark btn--lg">افزودن به سبد</button>
-                                        </form>
-                                    {% else %}-{% endif %}
-                                </td>
-                            {% endfor %}
-                        </tr>
-                        </tbody>
-                    </table>
-                </div>
-            {% else %}
-                {% include 'includes/empty.html' with text='محصولی برای مقایسه انتخاب نکرده اید' %}
-            {% endif %}
-        </div>
-    </section>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr><th scope="row">قیمت</th>{% for product in products %}<td>{% include 'product/includes/price.html' %}</td>{% endfor %}</tr>
+                    <tr><th scope="row">موجودی</th>{% for product in products %}<td>{% include 'product/includes/availability.html' %}</td>{% endfor %}</tr>
+                    <tr><th scope="row">امتیاز</th>{% for product in products %}<td>{% include 'product/includes/stars.html' with rating=product.rating review_count=product.review_count %}</td>{% endfor %}</tr>
+                    <tr><th scope="row">توضیحات</th>{% for product in products %}<td>{% firstof product.summary product.description|striptags|truncatewords:25 %}</td>{% endfor %}</tr>
+                    {% for title, values in rows %}<tr><th scope="row">{{ title }}</th>{% for value in values %}<td>{{ value }}</td>{% endfor %}</tr>{% endfor %}
+                    <tr>
+                        <th scope="row">خرید</th>
+                        {% for product in products %}
+                            <td>{% if product.is_available %}
+                                <form class="js-add-to-cart" action="{% url 'cart:add' product.id %}" method="post">{% csrf_token %}<button class="button button--small" aria-label="افزودن {{ product.name }} به سبد">افزودن به سبد</button></form>
+                            {% else %}-{% endif %}</td>
+                        {% endfor %}
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            {% include 'includes/empty.html' with text='محصولی برای مقایسه انتخاب نکرده‌اید' %}
+        {% endif %}
+    </div>
 {% endblock %}

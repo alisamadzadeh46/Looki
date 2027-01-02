@@ -1,28 +1,25 @@
 {% load looki_tags %}
 {% if cart.items %}
-    <ul class="minicart-product-list">
+    <ul class="mini-cart">
         {% for item in cart.items %}
             <li>
-                <a href="{{ item.product.get_absolute_url }}" class="image"><img src="{{ item.product.image.url }}"
-                                                                                 alt="{{ item.product.name }}"/></a>
-                <div class="content">
-                    <a href="{{ item.product.get_absolute_url }}" class="title">{{ item.product.name }}</a>
-                    <span class="quantity-price">{{ item.quantity|fa_num }} ×
-                        <span class="amount">{{ item.price|toman }}</span></span>
-                    <form class="js-cart-remove" action="{% url 'cart:remove' item.product.id %}" method="post">{% csrf_token %}
-                        <button class="remove" aria-label="حذف">×</button>
-                    </form>
+                <a href="{{ item.product.get_absolute_url }}" {% pan item.product %} tabindex="-1" aria-hidden="true"><img src="{{ item.product.image.url }}" alt=""/></a>
+                <div class="mini-cart__text">
+                    <a class="strong" href="{{ item.product.get_absolute_url }}">{{ item.product.name }}</a>
+                    <span class="small muted">{{ item.quantity|fa_num }} × {{ item.price|toman }}</span>
                 </div>
+                <form class="js-cart-remove" action="{% url 'cart:remove' item.product.id %}" method="post">{% csrf_token %}
+                    <button class="icon-button icon-button--plain muted" aria-label="حذف {{ item.product.name }}">{% icon 'delete' 'icon--medium' %}</button>
+                </form>
             </li>
         {% endfor %}
     </ul>
-    <div class="sub-total d-flex flex-wrap justify-content-between">
-        <strong>جمع کل :</strong>
-        <span class="amount">{{ cart.total|toman }}</span>
+    <div class="mini-cart__foot">
+        <div class="mini-cart__total"><span class="strong">جمع کل</span>
+            <span class="price"><span class="price__now">{{ cart.total|grouped }}<small>تومان</small></span></span></div>
+        <a href="{% url 'order:checkout' %}" class="button">تکمیل خرید</a>
+        <a href="{% url 'cart:cart' %}" class="button button--outline">سبد خرید</a>
     </div>
-    <a href="{% url 'cart:cart' %}" class="btn btn-secondary btn--lg d-block d-sm-inline-block ml-sm-2">سبد خرید</a>
-    <a href="{% url 'order:checkout' %}" class="btn btn-dark btn--lg d-block d-sm-inline-block mt-4 mt-sm-0">تکمیل خرید</a>
 {% else %}
-    <p class="minicart-message">سبد خرید شما خالی است</p>
-    <a href="{% url 'product:show_product' %}" class="btn btn-dark btn--lg d-block d-sm-inline-block mt-4">رفتن به فروشگاه</a>
+    {% include 'includes/empty.html' with text='سبد خرید شما خالی است' %}
 {% endif %}

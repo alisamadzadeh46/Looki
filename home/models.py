@@ -3,6 +3,8 @@ from django.db import models
 from django.utils.html import format_html
 from django_ckeditor_5.fields import CKEditor5Field
 
+from .tones import TonedImage
+
 
 class ContactModel(models.Model):
     name = models.CharField(max_length=50, verbose_name='نام ')
@@ -21,25 +23,26 @@ class ContactModel(models.Model):
         return self.subject
 
 
-class Slider(models.Model):
-    name = models.CharField(max_length=50, verbose_name='نام ', blank=True, null=True)
-    image = models.ImageField(upload_to='slider/%Y/%m/%d/', verbose_name='تصویر')
-    description = models.CharField(max_length=100, verbose_name='توضیحات ', blank=True, null=True)
-    discount = models.CharField(max_length=50, blank=True, null=True, verbose_name='تخفیف')
+class Banner(TonedImage):
+    # متن بنر سمت راست عکس می نشیند
+    tone_corners = ('top-right', 'bottom-right')
+
+    title = models.CharField(max_length=50, verbose_name='عنوان')
+    subtitle = models.CharField(max_length=100, blank=True, verbose_name='توضیح کوتاه')
+    image = models.ImageField(upload_to='banners/', verbose_name='تصویر',
+                              help_text='عکس افقی؛ سمت راست آن برای نوشته خالی باشد')
     link = models.CharField(max_length=300, blank=True, verbose_name='لینک',
                             help_text='اگر خالی باشد به صفحه فروشگاه می رود')
-    main_slider = models.BooleanField(default=False, verbose_name='اسلایدر اصلی')
-    second_slider = models.BooleanField(default=False, verbose_name='دومین اسلایدر')
-    third_slider = models.BooleanField(default=False, verbose_name='سومین اسلایدر')
+    active = models.BooleanField(default=True, verbose_name='نمایش در صفحه اصلی')
     order = models.PositiveSmallIntegerField(default=0, verbose_name='ترتیب نمایش')
 
     class Meta:
         ordering = ('order', 'id')
-        verbose_name = 'اسلایدر'
-        verbose_name_plural = 'اسلایدر'
+        verbose_name = 'بنر'
+        verbose_name_plural = 'بنرها'
 
     def __str__(self):
-        return self.name or 'اسلایدر {}'.format(self.pk)
+        return self.title
 
     def image_tag(self):
         if self.image:
@@ -62,8 +65,20 @@ class Newsletter(models.Model):
         return self.email
 
 
+class Palette(models.TextChoices):
+    """رنگ بندی های سایت؛ مقدار هر کدام در static/looki/css/tokens.css تعریف شده است"""
+    INDIGO = 'indigo', 'نیلی و گلبهی'
+    RUBY = 'ruby', 'یاقوتی و صورتی'
+    COCOA = 'cocoa', 'شکلاتی و هلویی'
+
+
 class SiteSettings(models.Model):
     CACHE_KEY = 'site-settings'
+
+    palette = models.CharField(max_length=20, choices=Palette.choices, default=Palette.INDIGO,
+                               verbose_name='رنگ بندی سایت')
+    visitor_palette = models.BooleanField(default=True, verbose_name='انتخاب رنگ توسط بازدیدکننده',
+                                          help_text='هر بازدیدکننده می تواند رنگ سایت را برای خودش عوض کند')
 
     phone = models.CharField(max_length=30, blank=True, verbose_name='تلفن')
     email = models.EmailField(blank=True, verbose_name='ایمیل')
@@ -108,11 +123,6 @@ class SiteSettings(models.Model):
 
     @property
     def social_links(self):
-        links = (
-            ('icon-social-facebook', self.facebook),
-            ('icon-social-twitter', self.twitter),
-            ('icon-social-youtube', self.youtube),
-            ('icon-social-instagram', self.instagram),
-            ('fab fa-telegram-plane', self.telegram),
-        )
-        return [(icon, url) for icon, url in links if url]
+        names = ('instagram', 'telegram', 'twitter', 'facebook', 'youtube')
+        return [(name, self._meta.get_field(name).verbose_name, getattr(self, name))
+                for name in names if getattr(self, name)]

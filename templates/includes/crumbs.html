@@ -1,0 +1,9 @@
+{% load looki_tags %}
+<nav aria-label="مسیر صفحه">
+    <ol class="crumbs">
+        <li><a href="{% url 'home:home' %}">صفحه اصلی</a></li>
+        {% if parent_url %}<li>{% icon 'chevron-left' 'icon--tiny' %}<a href="{{ parent_url }}">{{ parent }}</a></li>{% endif %}
+        {% if section_url %}<li>{% icon 'chevron-left' 'icon--tiny' %}<a href="{{ section_url }}">{{ section }}</a></li>{% endif %}
+        <li>{% icon 'chevron-left' 'icon--tiny' %}<span aria-current="page">{{ title }}</span></li>
+    </ol>
+</nav>

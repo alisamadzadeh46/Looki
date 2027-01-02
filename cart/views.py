@@ -43,7 +43,7 @@ class AddToCart(View):
         if not product.is_available:
             message, ok = 'این محصول در حال حاضر موجود نیست', False
         elif added < wanted:
-            message, ok = 'بیشتر از {} عدد از این محصول نمی توانید سفارش دهید'.format(
+            message, ok = 'بیشتر از {} عدد از این محصول نمی‌توانید سفارش دهید'.format(
                 fa_num(product.max_quantity)), added > 0
         else:
             message, ok = 'محصول به سبد خرید اضافه شد', True

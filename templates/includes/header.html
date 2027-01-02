@@ -1,0 +1,44 @@
+{% load looki_tags %}
+{% with name=request.resolver_match.view_name app=request.resolver_match.app_name %}
+<header class="header">
+    <div class="container header__row">
+        <a class="tool header__menu" href="#footer" data-open="menu-dialog" aria-label="منو">{% icon 'menu' %}</a>
+        {% include 'includes/logo.html' %}
+        <nav class="nav" aria-label="منوی اصلی">
+            <a href="{% url 'home:home' %}"{% if name == 'home:home' %} aria-current="page"{% endif %}>صفحه اصلی</a>
+            <a href="{% url 'product:show_product' %}"{% if app == 'product' %} aria-current="true"{% endif %}>فروشگاه</a>
+            <a href="{% url 'blog:home' %}"{% if app == 'blog' %} aria-current="true"{% endif %}>بلاگ</a>
+            <a href="{% url 'home:about-us' %}"{% if name == 'home:about-us' %} aria-current="page"{% endif %}>درباره ما</a>
+            <a href="{% url 'home:contact' %}"{% if name == 'home:contact' %} aria-current="page"{% endif %}>تماس با ما</a>
+        </nav>
+        <div class="tools">
+            <a class="tool" href="{% url 'product:show_product' %}" data-open="search-dialog" aria-label="جستجو">{% icon 'search' %}</a>
+            <div class="tools__wide">
+                <a class="tool" href="{% url 'home:compare' %}" aria-label="مقایسه">{% icon 'compare' %}
+                    {% include 'includes/counter.html' with kind='compare' count=compare_ids|length %}</a>
+            </div>
+            <a class="tool" href="{% url 'home:favorite' %}" aria-label="علاقه‌مندی‌ها">{% icon 'heart' %}
+                {% include 'includes/counter.html' with kind='favorite' count=favorite_ids|length %}</a>
+            <a class="tool" href="{% url 'cart:cart' %}" data-open="cart-dialog" aria-label="سبد خرید">{% icon 'bag' %}
+                {% include 'includes/counter.html' with kind='cart' count=cart|length %}</a>
+            <details class="appearance tools__wide js-appearance">
+                <summary class="tool" aria-label="ظاهر سایت">{% icon 'sun' %}</summary>
+                <div class="appearance__box">
+                    <div>
+                        <p class="appearance__title">ظاهر سایت</p>
+                        <div class="theme-choice">
+                            <button type="button" data-set-theme="light">{% icon 'sun' 'icon--small' %} روشن</button>
+                            <button type="button" data-set-theme="dark">{% icon 'moon' 'icon--small' %} تیره</button>
+                        </div>
+                    </div>
+                    {% include 'includes/palettes.html' %}
+                </div>
+            </details>
+            <div class="tools__wide">
+                <a class="tool" href="{% if user.is_authenticated %}{% url 'account:dashboard' %}{% else %}{% url 'account:login' %}{% endif %}"
+                   aria-label="{% if user.is_authenticated %}حساب من{% else %}ورود یا ثبت نام{% endif %}">{% icon 'person' %}</a>
+            </div>
+        </div>
+    </div>
+</header>
+{% endwith %}

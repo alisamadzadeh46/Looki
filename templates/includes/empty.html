@@ -1,4 +1,5 @@
-<div class="empty-box text-center">
-    <p class="mb-30">{{ text }}</p>
-    <a href="{% url 'product:show_product' %}" class="btn btn-dark btn--lg">رفتن به فروشگاه</a>
+<div class="empty">
+    <div class="case empty__case" aria-hidden="true"><i></i><i></i><i></i></div>
+    <h2>{{ text }}</h2>
+    <a href="{% url 'product:show_product' %}" class="button">رفتن به فروشگاه</a>
 </div>

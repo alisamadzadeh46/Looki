@@ -1,61 +1,23 @@
 {% extends 'home/base.html' %}
-{% load looki_tags %}
+{% load static looki_tags %}
 {% block title %}تماس با ما{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'looki/css/pages/info.css' %}"/>{% endblock %}
 {% block main %}
-    {% include 'includes/breadcrumb.html' with title='تماس با ما' %}
-    {% if site.map_url %}
-        <div class="map"><iframe src="{{ site.map_url }}" title="نقشه" loading="lazy"></iframe></div>
-    {% endif %}
-    <section class="contact-section pt-80 pb-50">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-6 col-12 mb-30">
-                    <div class="contact-page-side-content">
-                        <h3 class="contact-page-title">تماس با ما</h3>
-                        <p class="contact-page-message mb-30">
-                            سوال، پیشنهاد یا مشکلی در سفارش خود دارید؟ پیام خود را از طریق فرم همین صفحه بفرستید تا
-                            از طریق ایمیل پاسخ دهیم.
-                        </p>
-                        {% if site.address %}
-                            <div class="single-contact-block">
-                                <h4><i class="fa fa-map-marker-alt"></i> آدرس</h4>
-                                <p>{{ site.address }}</p>
-                            </div>
-                        {% endif %}
-                        {% if site.phone %}
-                            <div class="single-contact-block">
-                                <h4><i class="fa fa-phone"></i> تلفن</h4>
-                                <p><a href="tel:{{ site.phone }}"><bdi>{{ site.phone|fa_num }}</bdi></a></p>
-                            </div>
-                        {% endif %}
-                        {% if site.email %}
-                            <div class="single-contact-block">
-                                <h4><i class="fas fa-envelope"></i> ایمیل</h4>
-                                <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
-                            </div>
-                        {% endif %}
-                    </div>
-                </div>
-                <div class="col-lg-6 col-12 mb-30">
-                    <div class="contact-form-content">
-                        <h3 class="contact-page-title">ارسال پیام</h3>
-                        <div class="contact-form">
-                            <form action="{% url 'home:contact' %}" method="post" novalidate>{% csrf_token %}
-                                {% for field in form %}
-                                    <div class="form-group">
-                                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
-                                        {{ field }}
-                                        {% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
-                                    </div>
-                                {% endfor %}
-                                <div class="form-group mb-0">
-                                    <button type="submit" class="btn btn-dark btn--lg">ارسال</button>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    {% include 'includes/page-head.html' with title='تماس با ما' %}
+    <div class="container contact">
+        <div class="contact__text">
+            <p class="muted">سوال، پیشنهاد یا مشکلی در سفارش خود دارید؟ پیام خود را از طریق فرم همین صفحه بفرستید تا از طریق ایمیل پاسخ دهیم.</p>
+            <ul class="contact__ways">
+                {% if site.address %}<li>{% icon 'place' %}<div><small>آدرس</small><p>{{ site.address }}</p></div></li>{% endif %}
+                {% if site.phone %}<li>{% icon 'phone' %}<div><small>تلفن</small><a href="tel:{{ site.phone }}"><bdi>{{ site.phone|fa_num }}</bdi></a></div></li>{% endif %}
+                {% if site.email %}<li>{% icon 'mail' %}<div><small>ایمیل</small><a href="mailto:{{ site.email }}">{{ site.email }}</a></div></li>{% endif %}
+            </ul>
+            {% if site.map_url %}<iframe class="contact__map" src="{{ site.map_url }}" title="نقشه" loading="lazy"></iframe>{% endif %}
         </div>
-    </section>
+        <form class="panel form form--pairs" action="{% url 'home:contact' %}" method="post" novalidate>{% csrf_token %}
+            <h2>ارسال پیام</h2>
+            {% for field in form %}{% include 'includes/field.html' %}{% endfor %}
+            <button class="button">ارسال</button>
+        </form>
+    </div>
 {% endblock %}

@@ -8,6 +8,7 @@ from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views import View
 
+from .catalog import category_tree, related_products
 from .forms import SORTS, ProductFilterForm, ReviewForm
 from .models import Brand, Category, Favorite, Product, Review
 
@@ -31,6 +32,7 @@ def respond(request, message, ok=True, **data):
 class Products(View):
     template_name = 'product/product.html'
     paginate_by = 12
+    price_step = 1000
     ordering = {
         'newest': ('-created', '-id'),
         'cheapest': ('sale_price', '-id'),
@@ -69,11 +71,17 @@ class Products(View):
         if cd.get('sale'):
             products = products.filter(discount_price__isnull=False)
 
+        selected_categories = [item.pk for item in cd.get('category') or []]
+        if category:
+            selected_categories.append(category.pk)
+        selected_brands = [item.pk for item in cd.get('brand') or []]
+
         sort = cd.get('sort') or 'newest'
         # محصول چند دسته ای نباید در نتیجه تکرار شود و میانگین امتیازش به هم بخورد
         products = Product.objects.with_price().with_rating().filter(
             pk__in=products.values('pk')).select_related('brand').order_by(*self.ordering[sort])
         page = Paginator(products, self.paginate_by).get_page(request.GET.get('page'))
+        price = self.price_filter(price_range['low'] or 0, price_range['high'] or 0, cd)
 
         return render(request, self.template_name, {
             'products': page,
@@ -83,23 +91,35 @@ class Products(View):
             'q': cd.get('q', ''),
             'sort': sort,
             'sorts': SORTS,
-            'selected_categories': [item.pk for item in cd.get('category') or []],
-            'selected_brands': [item.pk for item in cd.get('brand') or []],
-            'categories': Category.objects.annotate(total=Count('products')).filter(total__gt=0),
-            'category_tree': Category.objects.filter(sub_category=None).prefetch_related('scategory'),
+            'sort_title': dict(SORTS)[sort],
+            'selected_categories': selected_categories,
+            'selected_brands': selected_brands,
+            'filter_count': sum((len(selected_categories), len(selected_brands), bool(cd.get('available')),
+                                 bool(cd.get('sale')), price['start'] > price['low'], price['end'] < price['high'])),
+            'category_tree': category_tree(),
             'brands': Brand.objects.annotate(total=Count('products')).filter(total__gt=0),
-            'price_low': price_range['low'] or 0,
-            'price_high': price_range['high'] or 0,
+            'price': price,
         })
+
+    @classmethod
+    def price_filter(cls, low, high, cd):
+        """دو سر نوار قیمت؛ رو به بیرون گرد می شود تا ارزان ترین و گران ترین کالا هم داخلش باشند"""
+        low = low // cls.price_step * cls.price_step
+        high = -(-high // cls.price_step) * cls.price_step
+        start, end = cd.get('min_price'), cd.get('max_price')
+        return {
+            'low': low, 'high': high, 'step': cls.price_step,
+            'start': low if start is None else min(max(start, low), high),
+            'end': high if end is None else min(max(end, low), high),
+        }
 
 
 class ProductsDetails(View):
     template_name = 'product/product-details.html'
+    related_count = 4
 
     def get(self, request, id, review_form=None):
         product = get_object_or_404(Product.objects.with_rating().select_related('brand'), pk=id)
-        related = Product.objects.with_rating().filter(
-            pk__in=Product.objects.filter(category__in=product.category.all()).exclude(pk=id).values('pk'))
         user_review = None
         if request.user.is_authenticated:
             user_review = Review.objects.filter(product=product, user=request.user).first()
@@ -111,7 +131,7 @@ class ProductsDetails(View):
             'reviews': product.reviews.filter(approved=True).select_related('user'),
             'review_form': review_form or ReviewForm(),
             'user_review': user_review,
-            'related': related[:8],
+            'related': related_products(product, self.related_count),
         })
 
 
@@ -133,7 +153,7 @@ class AddReview(LoginRequiredMixin, View):
         # نظر ویرایش شده دوباره باید تایید شود
         Review.objects.update_or_create(product=product, user=request.user,
                                         defaults={**form.cleaned_data, 'approved': False})
-        messages.success(request, 'نظر شما ثبت شد و پس از تایید نمایش داده می شود')
+        messages.success(request, 'نظر شما ثبت شد و پس از تایید نمایش داده می‌شود')
         return redirect(product)
 
 
@@ -144,12 +164,12 @@ class ToggleFavorite(View):
             login_url = '{}?next={}'.format(reverse('account:login'), product.get_absolute_url())
             if is_ajax(request):
                 return JsonResponse({'ok': False, 'login_url': login_url,
-                                     'message': 'برای افزودن به علاقه مندی ها وارد شوید'})
+                                     'message': 'برای افزودن به علاقه‌مندی‌ها وارد شوید'})
             return redirect(login_url)
         favorite, created = Favorite.objects.get_or_create(user=request.user, product=product)
         if not created:
             favorite.delete()
-        return respond(request, 'به علاقه مندی ها اضافه شد' if created else 'از علاقه مندی ها حذف شد',
+        return respond(request, 'به علاقه‌مندی‌ها اضافه شد' if created else 'از علاقه‌مندی‌ها حذف شد',
                        active=created, count=request.user.favorites.count(), kind='favorite')
 
 
@@ -161,7 +181,7 @@ class ToggleCompare(View):
         ids = request.session.get('compare', [])
         active = product.pk not in ids
         if active and len(ids) >= self.limit:
-            return respond(request, 'حداکثر ۴ محصول را می توانید با هم مقایسه کنید', ok=False,
+            return respond(request, 'حداکثر ۴ محصول را می‌توانید با هم مقایسه کنید', ok=False,
                            active=False, count=len(ids), kind='compare')
         if active:
             ids = ids + [product.pk]

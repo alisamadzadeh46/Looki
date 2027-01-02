@@ -1,0 +1,52 @@
+{% load looki_tags %}
+<form class="filters js-filters" action="{{ shop_url }}">
+    {% if sort != 'newest' %}<input type="hidden" name="sort" value="{{ sort }}"/>{% endif %}
+    <div class="dialog__head filters__head">
+        <h2>فیلترها</h2>
+        <button class="icon-button icon-button--plain" type="button" data-close aria-label="بستن">{% icon 'close' %}</button>
+    </div>
+    <div class="filters__body">
+        <div class="filters__group">
+            <label class="strong" for="filter-q">جستجو</label>
+            <div class="filters__search">
+                <input class="input" type="search" id="filter-q" name="q" value="{{ q }}" placeholder="نام محصول"/>
+                <button class="icon-button icon-button--plain" aria-label="جستجو">{% icon 'search' 'icon--small' %}</button>
+            </div>
+        </div>
+        {% if category_tree %}
+            <fieldset class="filters__group">
+                <legend class="strong">دسته‌ها</legend>
+                {% include 'product/includes/category-checks.html' with nodes=category_tree %}
+            </fieldset>
+        {% endif %}
+        {% if brands %}
+            <fieldset class="filters__group">
+                <legend class="strong">برند</legend>
+                {% for item in brands %}
+                    <label class="check"><input type="checkbox" name="brand" value="{{ item.id }}"{% if item.id in selected_brands %} checked{% endif %}/>
+                        {{ item.name }} <span class="check__count">{{ item.total|fa_num }}</span></label>
+                {% endfor %}
+            </fieldset>
+        {% endif %}
+        {% if price.high > price.low %}
+            <fieldset class="filters__group">
+                <legend class="strong">محدوده قیمت</legend>
+                <div class="price-range js-price">
+                    <div class="price-range__track">
+                        <input type="range" name="min_price" min="{{ price.low }}" max="{{ price.high }}" step="{{ price.step }}" value="{{ price.start }}" aria-label="از قیمت (تومان)"/>
+                        <input type="range" name="max_price" min="{{ price.low }}" max="{{ price.high }}" step="{{ price.step }}" value="{{ price.end }}" aria-label="تا قیمت (تومان)"/>
+                    </div>
+                    <p class="small muted"><span><output>{{ price.start|grouped }}</output> تومان</span> <span><output>{{ price.end|grouped }}</output> تومان</span></p>
+                </div>
+            </fieldset>
+        {% endif %}
+        <div class="filters__group">
+            <label class="check"><input type="checkbox" name="available"{% if form.cleaned_data.available %} checked{% endif %}/> فقط کالاهای موجود</label>
+            <label class="check"><input type="checkbox" name="sale"{% if form.cleaned_data.sale %} checked{% endif %}/> فقط تخفیف‌دارها</label>
+        </div>
+    </div>
+    <div class="filters__foot">
+        <button class="button">اعمال فیلترها</button>
+        {% if filter_count or q %}<a class="button button--outline" href="{{ shop_url }}">پاک کردن</a>{% endif %}
+    </div>
+</form>

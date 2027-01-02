@@ -1,0 +1,19 @@
+.auth { display: grid; gap: 24px; padding-block: 8px 40px; }
+.auth__form { display: grid; gap: 18px; align-content: center; }
+.auth__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.auth__row .link { font-size: 14px; }
+.auth__other { text-align: center; color: var(--muted); }
+.auth__case { order: -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 12px; border-radius: 28px; margin-inline: -8px; }
+.auth__case .pan { height: 130px; }
+.auth__case .pan:last-child { display: none; }
+.auth--single { max-width: 560px; padding-block: 24px 80px; }
+@media (min-width: 1024px) {
+    .auth:not(.auth--single) { grid-template-columns: 1fr 584px; gap: 72px; padding-block: 40px 88px; }
+    /* دو ستون: یکی بلند و کوتاه، دیگری کوتاه و بلند */
+    .auth__case { order: 0; height: 620px; margin: 0; padding: 16px; gap: 12px; grid-template: repeat(6, 1fr) / 1fr 1fr; border-radius: var(--radius-case); }
+    .auth__case .pan { height: auto; min-height: 0; grid-column: 1; grid-row: 1 / span 4; }
+    .auth__case .pan img { position: absolute; inset: 0; }
+    .auth__case .pan:nth-child(2) { grid-column: 2; grid-row: 1 / span 2; }
+    .auth__case .pan:nth-child(3) { grid-row: 5 / span 2; }
+    .auth__case .pan:nth-child(4) { display: block; grid-column: 2; grid-row: 3 / span 4; }
+}

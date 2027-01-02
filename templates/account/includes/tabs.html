@@ -1,0 +1,4 @@
+<nav class="chips" aria-label="ورود یا ثبت نام">
+    <a class="chip" href="{% url 'account:login' %}"{% if tab == 'login' %} aria-current="page"{% endif %}>ورود</a>
+    <a class="chip" href="{% url 'account:register' %}"{% if tab == 'register' %} aria-current="page"{% endif %}>ثبت نام</a>
+</nav>

@@ -1,0 +1,107 @@
+/* پالت بالای صفحه */
+.hero { width: min(1392px, 100% - 16px); margin: 0 auto; padding: 12px; border-radius: 28px; display: grid; gap: 10px; }
+.hero__stage { min-width: 0; }
+.hero__slide { height: 420px; display: flex; flex-direction: column; animation: hero-in .3s ease-out; }
+@keyframes hero-in { from { opacity: .4; } }
+.hero__slide > img { flex: 1; min-height: 0; }
+.hero__info { display: grid; gap: 8px; padding: 0 16px 16px; }
+.hero__info h2 { font: 600 24px/38px var(--font-title); }
+.hero__buy { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.hero__slide .price small, .hero__slide .price__old { color: inherit; opacity: .8; }
+.hero .price--large .price__now { font-size: 20px; line-height: 32px; }
+.hero__buy .button { width: 48px; min-height: 48px; padding: 0; }
+.hero__buy .button span { display: none; }
+
+.hero__pans { display: flex; gap: 8px; }
+.hero__pan { flex: 1; height: 60px; border-radius: 12px; }
+.hero__pan[aria-current='true'] { display: none; }
+.hero__mark { display: none; }
+.hero__pan:focus-visible { outline-color: var(--on-case); }
+
+@media (min-width: 768px) {
+    .hero { width: min(1392px, 100% - 48px); padding: 16px; gap: 12px; border-radius: var(--radius-case); }
+    .hero__slide { display: block; }
+    .hero__slide > img { position: absolute; inset: 0 auto 0 24px; width: auto; max-width: 64%; }
+    .hero__info { position: absolute; inset: 0 auto 0 0; inset-inline: 48px auto; width: 300px; padding: 0; align-content: center; gap: 16px; }
+    .hero__info h2 { font: 700 34px/52px var(--font-title); }
+    .hero__buy { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .hero .price--large .price__now { font-size: 26px; line-height: 44px; }
+    .hero__buy .button { width: auto; min-height: 52px; padding-inline: 24px; }
+    .hero__buy .button span { display: inline; }
+    .hero__buy .button .icon { display: none; }
+    .hero__pan { height: 110px; }
+    .hero__pan[aria-current='true'] { display: block; }
+    .hero__pan[aria-current='true']::after { content: ''; position: absolute; inset: 0; border: 5px solid var(--primary); border-radius: inherit; }
+    .hero__pan[aria-current='true'] .hero__mark {
+        position: absolute; top: 12px; inset-inline-start: 12px; z-index: 1;
+        display: grid; place-items: center; width: 32px; height: 32px;
+        border-radius: 10px; background: var(--primary); color: var(--on-primary);
+    }
+}
+
+@media (min-width: 1024px) {
+    .hero { grid-template-columns: 860fr 488fr; }
+    .hero__slide { height: 568px; }
+    .hero__pans { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 12px; }
+    .hero__pan { height: auto; border-radius: var(--radius-pan); }
+    .hero__pan img { position: absolute; inset: 0; }
+}
+
+@media (min-width: 1200px) {
+    .hero__info h2 { font: 700 44px/66px var(--font-title); }
+}
+
+.home-services { padding-block: 24px 4px; }
+@media (min-width: 1024px) { .home-services { padding-block: 36px 20px; } }
+
+@media (max-width: 767px) { .section__head .chip { padding-inline: 14px; } }
+
+/* دسته ها */
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tile { height: 190px; padding: 12px; border-radius: 18px; }
+.tile h3 { font-size: 18px; line-height: 28px; }
+.tile p { display: none; }
+.tile img { position: absolute; inset: auto 0 0; height: calc(100% - 40px); }
+@media (min-width: 768px) {
+    .tile { height: 360px; padding: 20px; border-radius: var(--radius-card); }
+    .tile h3 { font: 600 var(--text-h3); }
+    .tile p { display: block; font-size: 13px; line-height: 22px; }
+    .tile img { height: 282px; transition: transform .3s; }
+    .tile:hover img { transform: scale(1.04); transform-origin: bottom; }
+}
+@media (min-width: 1024px) { .tiles { grid-template-columns: repeat(4, 1fr); gap: 24px; } }
+
+/* بنرها */
+.banners { display: grid; gap: 12px; }
+.banner { height: 180px; border-radius: var(--radius-card); }
+/* عکس کمی به چپ می رود تا زیر نوشته نیاید */
+.banner img { position: absolute; inset: 0 auto 0 -14%; width: 114%; object-fit: cover; object-position: left; }
+.banner h2 { font-size: 20px; line-height: 32px; }
+.banner__text { position: absolute; inset: 0; inset-inline: 20px auto; width: 46%; display: grid; align-content: center; gap: 8px; }
+.banner__more { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+@media (min-width: 768px) {
+    .banners { grid-template-columns: 1fr 1fr; gap: 24px; }
+    .banner { height: auto; aspect-ratio: 588 / 320; }
+    .banner h2 { font: 700 var(--text-h2); }
+    .banner__text { inset-inline-start: 32px; }
+}
+
+/* بلاگ */
+.posts { display: grid; gap: 16px; }
+.post-card { display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 14px; }
+.post-card__photo img { width: 100%; height: 92px; object-fit: cover; border-radius: 14px; }
+.post-card__category { display: none; color: var(--primary); font-size: 13px; font-weight: 500; line-height: 22px; }
+.post-card h3 { font: 500 16px/28px var(--font-text); }
+.post-card h3 a:hover { color: var(--primary); }
+@media (min-width: 768px) {
+    .posts { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .post-card { grid-template-columns: 1fr; align-items: start; align-content: start; gap: 12px; }
+    .post-card__photo img { height: auto; aspect-ratio: 384 / 260; border-radius: var(--radius-pan); }
+    .post-card__category { display: inline-block; }
+    .post-card h3 { font: 600 var(--text-h3); margin-block: 8px; }
+}
+
+/* برندها */
+.brands { display: flex; flex-wrap: wrap; justify-content: space-around; gap: 12px 32px; padding-block: 24px 28px; margin-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 18px; }
+.brands a:hover { color: var(--primary); }
+@media (min-width: 1024px) { .brands { padding-block: 36px 64px; margin-top: 24px; font: 600 24px/38px var(--font-title); } }

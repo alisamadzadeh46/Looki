@@ -1,30 +1,15 @@
-{% if product.is_available %}
-    <form class="js-add-to-cart product-count style d-flex flex-column flex-sm-row my-4"
-          action="{% url 'cart:add' product.id %}" method="post">{% csrf_token %}
-        <div class="count d-flex">
-            <input type="number" name="quantity" min="1" max="{{ product.max_quantity }}" step="1" value="1"
-                   aria-label="تعداد"/>
-            <div class="button-group">
-                <button type="button" class="count-btn increment" aria-label="بیشتر"><i class="fas fa-chevron-up"></i></button>
-                <button type="button" class="count-btn decrement" aria-label="کمتر"><i class="fas fa-chevron-down"></i></button>
-            </div>
-        </div>
-        <div>
-            <button type="submit" class="btn btn-dark btn--xl mt-5 mt-sm-0 mr-sm-3">
-                <span class="ml-2"><i class="ion-android-add"></i></span> افزودن به سبد
-            </button>
-        </div>
-    </form>
-{% else %}
-    <p class="unavailable my-4">{% if product.future %}این محصول به زودی عرضه می شود{% else %}این محصول در حال حاضر موجود نیست{% endif %}</p>
-{% endif %}
-<div class="addto-whish-list d-flex flex-wrap">
-    <form class="js-toggle" action="{% url 'product:favorite' product.id %}" method="post">{% csrf_token %}
-        <button class="link-btn{% if product.id in favorite_ids %} active{% endif %}" data-product="{{ product.id }}"><i
-                class="icon-heart"></i> علاقه مندی</button>
-    </form>
-    <form class="js-toggle" action="{% url 'product:compare' product.id %}" method="post">{% csrf_token %}
-        <button class="link-btn{% if product.id in compare_ids %} active{% endif %}" data-product="{{ product.id }}"><i
-                class="icon-shuffle"></i> مقایسه</button>
-    </form>
+{% load looki_tags %}
+<div class="buy">
+    {% if product.is_available %}
+        <form class="buy__form js-add-to-cart" action="{% url 'cart:add' product.id %}" method="post">{% csrf_token %}
+            {% include 'includes/stepper.html' with value=1 max=product.max_quantity %}
+            <button class="button">افزودن به سبد</button>
+        </form>
+    {% else %}
+        <p class="notice">{% if product.future %}این محصول به‌زودی عرضه می‌شود{% else %}این محصول در حال حاضر موجود نیست{% endif %}</p>
+    {% endif %}
+    <div class="buy__more">
+        {% include 'product/includes/toggle.html' with kind='favorite' css='button button--quiet button--wide' text='علاقه‌مندی' active=product.id|is_in:favorite_ids %}
+        {% include 'product/includes/toggle.html' with kind='compare' css='button button--quiet button--wide' text='مقایسه' active=product.id|is_in:compare_ids %}
+    </div>
 </div>

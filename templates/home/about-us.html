@@ -1,66 +1,42 @@
 {% extends 'home/base.html' %}
-{% load static %}
+{% load static looki_tags %}
 {% block title %}درباره ما{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'looki/css/pages/info.css' %}"/>{% endblock %}
 {% block main %}
-    {% include 'includes/breadcrumb.html' with title='درباره ما' %}
-    <section class="about-section pt-80 pb-50">
-        <div class="container">
-            <div class="row">
-                <div class="col-12 col-xl-11 mx-auto mb-30">
-                    <div class="about-content text-center dir-rtl">
-                        <div class="about-left-image mb-30">
-                            <img src="{% static 'home/assets/img/blog-post/5.jpg' %}" alt="" class="img-responsive"/>
-                        </div>
-                        {% if site.about %}
-                            {{ site.about|safe }}
-                        {% else %}
-                            <h2 class="title mb-30">لوکی، فروشگاه اینترنتی لوازم آرایشی و بهداشتی</h2>
-                            <p class="mb-30">
-                                در لوکی می توانید محصولات آرایشی و بهداشتی را بر اساس دسته، برند و قیمت پیدا کنید، آن ها را
-                                با هم مقایسه کنید، نظر خریداران را بخوانید و سفارش خود را آنلاین ثبت و پیگیری کنید.
-                            </p>
-                        {% endif %}
-                    </div>
-                </div>
+    {% include 'includes/page-head.html' with title='درباره ما' %}
+    <div class="container about">
+        <section class="case about__intro">
+            <div class="about__text">
+                {% if site.about %}
+                    <div class="rich-text">{{ site.about|safe }}</div>
+                {% else %}
+                    <h2>لوکی، فروشگاه اینترنتی لوازم آرایشی و بهداشتی</h2>
+                    <p>در لوکی می‌توانید محصولات آرایشی و بهداشتی را بر اساس دسته، برند و قیمت پیدا کنید، آن‌ها را با هم مقایسه کنید، نظر خریداران را بخوانید و سفارش خود را آنلاین ثبت و پیگیری کنید.</p>
+                {% endif %}
             </div>
-        </div>
-    </section>
-
-    <section class="static-media-section theme-bg py-45">
-        <div class="container">{% include 'includes/services.html' %}</div>
-    </section>
-
-    <section class="service-section pt-80 pb-50">
-        <div class="container">
-            <div class="row">
-                <div class="col-sm-6 col-lg-4 mb-4">
-                    <div class="single-thumb mb-25 zoom-in d-block overflow-hidden">
-                        <img src="{% static 'home/assets/img/service/1.jpg' %}" alt=""/>
-                    </div>
-                    <div class="single-service">
-                        <h3 class="title mb-20">انتخاب آسان</h3>
-                        <p>با فیلتر دسته، برند و قیمت و صفحه مقایسه، محصول مناسب خود را سریع تر پیدا کنید.</p>
-                    </div>
+            {% if categories %}
+                <div class="about__pans">
+                    {% for node in categories %}<a {% pan node.cover %} href="{{ node.category.get_absolute_url }}" aria-label="{{ node.category.name }}"><img src="{{ node.cover.image.url }}" alt=""/></a>{% endfor %}
                 </div>
-                <div class="col-sm-6 col-lg-4 mb-4">
-                    <div class="single-thumb mb-25 zoom-in d-block overflow-hidden">
-                        <img src="{% static 'home/assets/img/service/2.jpg' %}" alt=""/>
-                    </div>
-                    <div class="single-service">
-                        <h3 class="title mb-20">نظر واقعی خریداران</h3>
-                        <p>امتیاز هر محصول فقط از نظرهایی محاسبه می شود که کاربران سایت ثبت کرده اند.</p>
-                    </div>
-                </div>
-                <div class="col-sm-6 col-lg-4 mb-4">
-                    <div class="single-thumb mb-25 zoom-in d-block overflow-hidden">
-                        <img src="{% static 'home/assets/img/service/3.jpg' %}" alt=""/>
-                    </div>
-                    <div class="single-service">
-                        <h3 class="title mb-20">پیگیری سفارش</h3>
-                        <p>وضعیت سفارش، از ثبت تا تحویل، همیشه در حساب کاربری شما قابل مشاهده است.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+            {% endif %}
+        </section>
+        <section class="about__points" aria-label="چرا لوکی">
+            <article>
+                {% if photos.0 %}<div {% pan photos.0 %}><img src="{{ photos.0.image.url }}" alt="" loading="lazy"/></div>{% endif %}
+                <h3>انتخاب آسان</h3>
+                <p class="muted">با فیلتر دسته، برند و قیمت و صفحه مقایسه، محصول مناسب خود را سریع‌تر پیدا کنید.</p>
+            </article>
+            <article>
+                {% if photos.1 %}<div {% pan photos.1 %}><img src="{{ photos.1.image.url }}" alt="" loading="lazy"/></div>{% endif %}
+                <h3>نظر واقعی خریداران</h3>
+                <p class="muted">امتیاز هر محصول فقط از نظرهایی محاسبه می‌شود که کاربران سایت ثبت کرده‌اند.</p>
+            </article>
+            <article>
+                {% if photos.2 %}<div {% pan photos.2 %}><img src="{{ photos.2.image.url }}" alt="" loading="lazy"/></div>{% endif %}
+                <h3>پیگیری سفارش</h3>
+                <p class="muted">وضعیت سفارش، از ثبت تا تحویل، همیشه در حساب کاربری شما قابل مشاهده است.</p>
+            </article>
+        </section>
+        {% include 'includes/services.html' %}
+    </div>
 {% endblock %}

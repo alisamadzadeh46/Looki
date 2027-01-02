@@ -1,52 +1,14 @@
 {% extends 'home/base.html' %}
-{% block title %}علاقه مندی ها{% endblock %}
+{% load looki_tags %}
+{% block title %}علاقه‌مندی‌ها{% endblock %}
 {% block main %}
-    {% include 'includes/breadcrumb.html' with title='علاقه مندی ها' %}
-    <section class="whish-list-section theme1 pt-80 pb-80">
-        <div class="container">
-            {% if products %}
-                <div class="table-responsive">
-                    <table class="table">
-                        <thead class="thead-light">
-                        <tr>
-                            <th class="text-center" scope="col">تصویر محصول</th>
-                            <th class="text-center" scope="col">نام محصول</th>
-                            <th class="text-center" scope="col">موجودی</th>
-                            <th class="text-center" scope="col">قیمت</th>
-                            <th class="text-center" scope="col">حذف</th>
-                            <th class="text-center" scope="col">خرید</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        {% for product in products %}
-                            <tr>
-                                <th class="text-center" scope="row">
-                                    <a href="{{ product.get_absolute_url }}"><img src="{{ product.image.url }}" alt=""/></a>
-                                </th>
-                                <td class="text-center"><a class="whish-title" href="{{ product.get_absolute_url }}">{{ product.name }}</a></td>
-                                <td class="text-center">{% include 'product/includes/availability.html' %}</td>
-                                <td class="text-center">{% include 'product/includes/price.html' %}</td>
-                                <td class="text-center">
-                                    <form action="{% url 'product:favorite' product.id %}" method="post">{% csrf_token %}
-                                        <input type="hidden" name="next" value="{% url 'home:favorite' %}"/>
-                                        <button class="link-btn trash" aria-label="حذف"><i class="fas fa-trash-alt"></i></button>
-                                    </form>
-                                </td>
-                                <td class="text-center">
-                                    {% if product.is_available %}
-                                        <form class="js-add-to-cart" action="{% url 'cart:add' product.id %}" method="post">{% csrf_token %}
-                                            <button class="btn btn-dark btn--lg">افزودن به سبد</button>
-                                        </form>
-                                    {% else %}-{% endif %}
-                                </td>
-                            </tr>
-                        {% endfor %}
-                        </tbody>
-                    </table>
-                </div>
-            {% else %}
-                {% include 'includes/empty.html' with text='هنوز محصولی به علاقه مندی ها اضافه نکرده اید' %}
-            {% endif %}
-        </div>
-    </section>
+    {% include 'includes/page-head.html' with title='علاقه‌مندی‌ها' %}
+    <div class="container list-page">
+        {% if products %}
+            <p class="muted small">{{ products|length|fa_num }} کالا</p>
+            <div class="cards cards--4">{% for product in products %}{% include 'product/includes/card.html' %}{% endfor %}</div>
+        {% else %}
+            {% include 'includes/empty.html' with text='هنوز محصولی به علاقه‌مندی‌ها اضافه نکرده‌اید' %}
+        {% endif %}
+    </div>
 {% endblock %}

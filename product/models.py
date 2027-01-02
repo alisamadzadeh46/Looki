@@ -8,13 +8,17 @@ from django.urls import reverse
 from django.utils.html import format_html
 from django_ckeditor_5.fields import CKEditor5Field
 
+from home.tones import TonedImage
 
-class Category(models.Model):
+
+class Category(TonedImage):
     sub_category = models.ForeignKey('self', on_delete=models.CASCADE, related_name='scategory', null=True, blank=True,
                                      verbose_name='دسته بندی والد')
     is_sub = models.BooleanField(default=False, editable=False, verbose_name='زیردسته بندی')
     name = models.CharField(max_length=200, blank=False, null=False, verbose_name='نام')
     slug = models.SlugField(max_length=200, unique=True, allow_unicode=True, verbose_name='اسلاگ')
+    image = models.ImageField(upload_to='categories/', blank=True, verbose_name='تصویر',
+                              help_text='برای صفحه اصلی؛ اگر خالی باشد عکس یکی از کالاهای دسته نمایش داده می شود')
 
     class Meta:
         ordering = ('name',)
@@ -28,7 +32,7 @@ class Category(models.Model):
         parent = self.sub_category
         while parent:
             if parent.pk == self.pk:
-                raise ValidationError({'sub_category': 'یک دسته نمی تواند زیرمجموعه خودش باشد'})
+                raise ValidationError({'sub_category': 'یک دسته نمی‌تواند زیرمجموعه خودش باشد'})
             parent = parent.sub_category
 
     def save(self, *args, **kwargs):
@@ -77,8 +81,13 @@ class ProductQuerySet(models.QuerySet):
     def available(self):
         return self.filter(Q(stock__isnull=True) | Q(stock__gt=0), status=Product.AVAILABLE, future=False)
 
+    def showcase(self, limit):
+        """کالاهای پالت صفحه اصلی؛ تا وقتی مدیر چیزی انتخاب نکرده جدیدترین ها نمایش داده می شوند"""
+        chosen = list(self.filter(palette_order__isnull=False).order_by('palette_order', '-id')[:limit])
+        return chosen or list(self.filter(future=False).order_by('-created', '-id')[:limit])
 
-class Product(models.Model):
+
+class Product(TonedImage):
     AVAILABLE = 'موجود'
     UNAVAILABLE = 'ناموجود'
     STATUS = (
@@ -105,6 +114,9 @@ class Product(models.Model):
     new = models.BooleanField(default=False, verbose_name='افزودن به محصولات جدید')
     are_selling = models.BooleanField(default=False, verbose_name='درحال فروش')
     future = models.BooleanField(default=False, verbose_name='محصولات آینده')
+    palette_order = models.PositiveSmallIntegerField(
+        null=True, blank=True, verbose_name='جایگاه در پالت صفحه اصلی',
+        help_text='از ۱ تا ۶؛ اگر خالی باشد این کالا در پالت نیست')
 
     objects = ProductQuerySet.as_manager()
 

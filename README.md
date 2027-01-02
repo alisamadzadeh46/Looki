@@ -6,7 +6,8 @@
 
 ![Python](https://img.shields.io/badge/Python-3.12+-3776AB?logo=python&logoColor=white)
 ![Django](https://img.shields.io/badge/Django-6.1-092E20?logo=django&logoColor=white)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-5-7952B3?logo=bootstrap&logoColor=white)
+![CSS](https://img.shields.io/badge/CSS-no%20framework-2C2573)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES%20modules-F7DF1E?logo=javascript&logoColor=black)
 
 **English** | [فارسی](README.fa.md)
 
@@ -14,7 +15,7 @@
 
 ![Home page](docs/screenshots/home.jpg)
 
-Looki covers the whole path of an online shop: browsing products, cart, checkout, online payment, order tracking, and an admin panel to run it all. Prices are in Toman, digits are Persian and dates use the Jalali calendar.
+Looki covers the whole path of an online shop: browsing products, cart, checkout, online payment, order tracking, and an admin panel to run it all. The design is its own, based on an open make-up palette, and comes in three color themes. Prices are in Toman, digits are Persian and dates use the Jalali calendar.
 
 ## Features
 
@@ -24,6 +25,13 @@ Looki covers the whole path of an online shop: browsing products, cart, checkout
 - Discounted prices, stock control and "coming soon" products
 - Quick view, favorites, side-by-side comparison and related products
 - Ratings and reviews, shown after approval
+
+**Design**
+- Three color themes: indigo, ruby and cocoa, each with a light and a dark mode
+- The store picks the default theme, and visitors can switch the theme and the mode for themselves
+- Every photo sits on a background taken from its own color
+- Made for mobile, tablet and desktop
+- No CSS or JavaScript framework. The fonts are served from the project itself
 
 **Orders**
 - Session cart that works before login
@@ -40,11 +48,17 @@ Looki covers the whole path of an online shop: browsing products, cart, checkout
 - Contact form, newsletter and about page
 
 **Admin panel**
-- Products, orders, coupons, reviews, blog, sliders and messages
-- Site settings: contact details, social links and shipping cost
+- Products, orders, coupons, reviews, blog, banners and messages
+- Site settings: color theme, contact details, social links and shipping cost
 - CKEditor 5 for rich text
 
 ## Screenshots
+
+### Color themes
+
+![Three color themes in light and dark](docs/screenshots/palettes.jpg)
+
+### Pages
 
 | Shop | Product |
 | :---: | :---: |
@@ -53,8 +67,12 @@ Looki covers the whole path of an online shop: browsing products, cart, checkout
 | ![Cart](docs/screenshots/cart.jpg) | ![Checkout](docs/screenshots/checkout.jpg) |
 | **Order** | **Compare** |
 | ![Order](docs/screenshots/order.jpg) | ![Compare](docs/screenshots/compare.jpg) |
-| **Blog** | **Admin panel** |
-| ![Blog](docs/screenshots/blog.jpg) | ![Admin panel](docs/screenshots/admin.jpg) |
+| **Account** | **Blog** |
+| ![Account](docs/screenshots/dashboard.jpg) | ![Blog](docs/screenshots/blog.jpg) |
+
+### Admin panel
+
+![Admin panel](docs/screenshots/admin.jpg)
 
 ### Mobile
 
@@ -110,6 +128,18 @@ Everything is read from `.env`:
 | `ORDER_PAYMENT_TIMEOUT` | Minutes a customer has to pay an online order |
 | `EMAIL_*` | Mail server for password reset. Without it, emails are printed in the terminal |
 
+## Colors
+
+Choose the default theme in the admin panel, under site settings. The theme picker for visitors can be turned off in the same place.
+
+To add a theme of your own:
+
+1. Copy a light and a dark block in `static/looki/css/tokens.css`, rename them and change the colors.
+2. Add the same name to `Palette` in `home/models.py`.
+3. Run `python manage.py makemigrations` and `python manage.py migrate`.
+
+The new theme then appears in the admin panel and in the theme picker.
+
 ## Tests
 
 ```bash
@@ -131,14 +161,14 @@ python manage.py cancel_unpaid_orders
 
 ```text
 Looki/       settings and main URLs
-home/        home page, contact, newsletter, site settings
+home/        home page, contact, newsletter, site settings, color themes
 product/     products, categories, reviews, favorites, compare
 cart/        shopping cart and coupons
 order/       checkout, orders and Zarinpal payment
 account/     login, registration and user panel
 blog/        posts and comments
 templates/   HTML templates
-static/      CSS, JavaScript and images
+static/      CSS, JavaScript, fonts and icons
 ```
 
 ## Author

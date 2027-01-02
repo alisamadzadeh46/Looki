@@ -1,5 +1,9 @@
 {% load looki_tags %}
-{% if product.discount_percent %}<span class="badge badge-success top-left">{{ product.discount_percent|fa_num }}٪</span>{% endif %}
-{% if product.future %}<span class="badge badge-danger top-right">به زودی</span>
-{% elif not product.is_available %}<span class="badge badge-secondary top-right">ناموجود</span>
-{% elif product.new %}<span class="badge badge-danger top-right">جدید</span>{% endif %}
+{% if product.discount_percent or product.future or product.new or not product.is_available %}
+    <div class="badges">
+        {% if product.discount_percent %}<span class="badge badge--sale">٪{{ product.discount_percent|fa_num }}</span>{% endif %}
+        {% if product.future %}<span class="badge {{ css }}">به‌زودی</span>
+        {% elif not product.is_available %}<span class="badge {{ css }}">ناموجود</span>
+        {% elif product.new %}<span class="badge {{ css }}">جدید</span>{% endif %}
+    </div>
+{% endif %}

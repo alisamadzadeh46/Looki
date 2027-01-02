@@ -56,7 +56,7 @@ class Order(models.Model):
     CANCELED = 'canceled'
     STATUS = (
         (PENDING, 'در انتظار پرداخت'),
-        (PROCESSING, 'در حال آماده سازی'),
+        (PROCESSING, 'در حال آماده‌سازی'),
         (SENT, 'ارسال شده'),
         (DELIVERED, 'تحویل شده'),
         (CANCELED, 'لغو شده'),
@@ -97,6 +97,27 @@ class Order(models.Model):
 
     def get_absolute_url(self):
         return reverse('order:detail', args=[self.pk])
+
+    @property
+    def progress(self):
+        """مرحله های سفارش برای نمایش به مشتری؛ سفارش لغو شده مرحله ای ندارد"""
+        if self.status == self.CANCELED:
+            return []
+        titles = dict(self.STATUS)
+        first = titles[self.PENDING]
+        if self.payment_method == self.CASH:
+            first = 'ثبت سفارش'
+        elif self.is_paid:
+            first = 'پرداخت شده'
+        steps = (
+            (self.PENDING, 'cash', first),
+            (self.PROCESSING, 'box', titles[self.PROCESSING]),
+            (self.SENT, 'truck', titles[self.SENT]),
+            (self.DELIVERED, 'check', titles[self.DELIVERED]),
+        )
+        reached = [status for status, _, _ in steps].index(self.status)
+        return [{'icon': icon, 'title': title, 'done': index <= reached, 'current': index == reached}
+                for index, (_, icon, title) in enumerate(steps)]
 
     @property
     def can_pay(self):

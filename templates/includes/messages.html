@@ -1,9 +1,7 @@
 {% if messages %}
-    <div class="container messages dir-rtl">
+    <div class="container notices">
         {% for message in messages %}
-            <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %}" role="alert">
-                {{ message }}
-            </div>
+            <p class="notice{% if message.tags == 'error' %} notice--error{% endif %}" role="alert">{{ message }}</p>
         {% endfor %}
     </div>
 {% endif %}

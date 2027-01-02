@@ -1,11 +1,12 @@
 {% extends 'account/panel.html' %}
-{% block panel_title %}سفارش ها{% endblock %}
+{% block panel_title %}سفارش‌ها{% endblock %}
+{% block crumbs %}{% url 'account:dashboard' as account_url %}{% include 'includes/crumbs.html' with title='سفارش‌ها' parent='حساب من' parent_url=account_url %}{% endblock %}
 {% block panel %}
-    <h3 class="title">سفارش ها</h3>
+    <h1>سفارش‌ها</h1>
     {% if orders %}
-        {% include 'account/includes/orders.html' %}
+        <section class="panel">{% include 'account/includes/orders.html' %}</section>
         {% include 'includes/pagination.html' with page=orders %}
     {% else %}
-        {% include 'includes/empty.html' with text='هنوز سفارشی ثبت نکرده اید' %}
+        {% include 'includes/empty.html' with text='هنوز سفارشی ثبت نکرده‌اید' %}
     {% endif %}
 {% endblock %}

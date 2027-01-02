@@ -62,5 +62,5 @@ class PostDetail(View):
         comment.post = post
         comment.user = request.user
         comment.save()
-        messages.success(request, 'دیدگاه شما ثبت شد و پس از تایید نمایش داده می شود')
+        messages.success(request, 'دیدگاه شما ثبت شد و پس از تایید نمایش داده می‌شود')
         return redirect(post)

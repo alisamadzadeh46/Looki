@@ -1,9 +1,7 @@
 {% load looki_tags %}
-{% if rating %}
-    <div class="star-rating" title="{{ rating|floatformat:1 }}">
-        {% for star in '12345' %}<span class="ion-ios-star{% if forloop.counter > rating|floatformat:0|add:0 %} de-selected{% endif %}"></span>{% endfor %}
-        {% if review_count %}<small>({{ review_count|fa_num }})</small>{% endif %}
-    </div>
-{% else %}
-    <div class="star-rating no-rating"><small>بدون امتیاز</small></div>
-{% endif %}
+<div class="stars">
+    <span class="stars__row" role="img" aria-label="{% if rating %}امتیاز {{ rating|floatformat:1|fa_num }} از ۵{% else %}بدون امتیاز{% endif %}">
+        {% for star in '12345' %}{% if rating and forloop.counter <= rating|floatformat:0|add:0 %}{% icon 'star' 'is-on' %}{% else %}{% icon 'star' %}{% endif %}{% endfor %}
+    </span>
+    {% if not rating %}هنوز نظری ثبت نشده{% elif review_count %}{{ rating|floatformat:1|fa_num }} از {{ review_count|fa_num }} نظر{% endif %}
+</div>

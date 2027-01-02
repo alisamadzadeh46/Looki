@@ -1,0 +1,13 @@
+{% extends 'home/base.html' %}
+{% load static looki_tags %}
+{% block styles %}<link rel="stylesheet" href="{% static 'looki/css/pages/auth.css' %}"/>{% endblock %}
+{% block main %}
+    <div class="container auth{% if not palette %} auth--single{% endif %}">
+        <div class="auth__form">{% block form %}{% endblock %}</div>
+        {% if palette %}
+            <div class="case auth__case" aria-hidden="true">
+                {% for product in palette %}<div {% pan product %}><img src="{{ product.image.url }}" alt=""/></div>{% endfor %}
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

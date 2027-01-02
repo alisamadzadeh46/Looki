@@ -53,7 +53,7 @@ class OrderAdmin(admin.ModelAdmin):
                 kwargs['choices'] = [item for item in Order.STATUS if item[0] == Order.CANCELED]
         return super().formfield_for_choice_field(db_field, request, **kwargs)
 
-    @admin.action(description='لغو سفارش های پرداخت نشده انتخاب شده')
+    @admin.action(description='لغو سفارش‌های پرداخت نشده انتخاب شده')
     def cancel(self, request, queryset):
         canceled = 0
         for order in queryset:

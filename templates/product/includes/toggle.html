@@ -1,0 +1,7 @@
+{% load looki_tags %}
+<form class="js-toggle" action="{% if kind == 'favorite' %}{% url 'product:favorite' product.id %}{% else %}{% url 'product:compare' product.id %}{% endif %}" method="post">{% csrf_token %}
+    <button class="toggle {{ css }}" data-toggle="{{ kind }}-{{ product.id }}" aria-pressed="{% if active %}true{% else %}false{% endif %}"{% if not text %} aria-label="{% if kind == 'favorite' %}علاقه‌مندی{% else %}مقایسه{% endif %}"{% endif %}>
+        {% if kind == 'favorite' %}{% icon 'heart' 'icon--medium icon--off' %}{% icon 'heart-filled' 'icon--medium icon--on' %}{% else %}{% icon 'compare' 'icon--medium' %}{% endif %}
+        {{ text }}
+    </button>
+</form>

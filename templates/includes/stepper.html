@@ -1,0 +1,6 @@
+{% load looki_tags %}
+<div class="stepper js-stepper">
+    <button type="button" data-step="1" aria-label="بیشتر">{% icon 'plus' 'icon--small' %}</button>
+    <input type="text" inputmode="numeric" name="quantity" value="{{ value|fa_num }}" data-max="{{ max }}" aria-label="تعداد" autocomplete="off"/>
+    <button type="button" data-step="-1" aria-label="کمتر">{% icon 'minus' 'icon--small' %}</button>
+</div>

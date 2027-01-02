@@ -1,43 +1,32 @@
 {% load looki_tags %}
 {% url 'blog:home' as blog_url %}
-<aside class="blog-left-sidebar">
-    <div class="sidebar-widget theme1 mb-30">
-        <h3 class="post-title">جستجو</h3>
-        <div class="blog-search-form">
-            <form action="{{ blog_url }}" class="position-relative">
-                <input class="form-control border-blue rounded" type="search" name="q" value="{{ q }}" placeholder="عبارت خود را وارد نمایید..." aria-label="جستجو در بلاگ"/>
-                <button class="btn blog-search-btn" type="submit" aria-label="جستجو"><i class="ion-ios-search-strong"></i></button>
-            </form>
-        </div>
-    </div>
+<aside class="soft-box blog-side" aria-label="بخش‌های بلاگ">
+    <form class="blog-side__search" action="{{ blog_url }}">
+        <input class="input" type="search" name="q" value="{{ q }}" placeholder="جستجو در بلاگ" aria-label="جستجو در بلاگ"/>
+        <button class="icon-button icon-button--plain" aria-label="جستجو">{% icon 'search' 'icon--small' %}</button>
+    </form>
     {% if categories %}
-        <div class="sidebar-widget mb-30">
-            <h3 class="post-title">دسته بندی ها</h3>
-            <ul class="blog-links">
-                {% for item in categories %}<li><a href="{{ blog_url }}?category={{ item.slug|urlencode }}"{% if item.slug == active_category %} class="theme-color"{% endif %}>{{ item.name }} ({{ item.total|fa_num }})</a></li>{% endfor %}
+        <section>
+            <h2>دسته‌ها</h2>
+            <ul class="blog-side__links">
+                {% for item in categories %}<li><a href="{{ blog_url }}?category={{ item.slug|urlencode }}"{% if item.slug == active_category %} aria-current="true"{% endif %}>{{ item.name }} <span>{{ item.total|fa_num }}</span></a></li>{% endfor %}
             </ul>
-        </div>
+        </section>
     {% endif %}
     {% if recent_posts %}
-        <div class="sidebar-widget mb-30">
-            <h3 class="post-title">پست های اخیر</h3>
-            {% for item in recent_posts %}
-                <div class="blog-media-list mb-30 media">
-                    <div class="post-thumb ml-4"><a href="{{ item.get_absolute_url }}"><img src="{{ item.image.url }}" alt=""/></a></div>
-                    <div class="media-body">
-                        <h5 class="sub-title mb-1"><a href="{{ item.get_absolute_url }}">{{ item.title }}</a></h5>
-                        <span class="date">{{ item.publish_at|jalali }}</span>
-                    </div>
-                </div>
-            {% endfor %}
-        </div>
+        <section>
+            <h2>آخرین نوشته‌ها</h2>
+            <ul class="blog-side__posts">
+                {% for item in recent_posts %}
+                    <li><a href="{{ item.get_absolute_url }}"><img src="{{ item.image.url }}" alt="" loading="lazy"/><span>{{ item.title }}<small class="muted">{{ item.publish_at|jalali }}</small></span></a></li>
+                {% endfor %}
+            </ul>
+        </section>
     {% endif %}
     {% if tags %}
-        <div class="sidebar-widget">
-            <h3 class="post-title">تگ ها</h3>
-            <ul class="product-tag d-flex flex-wrap">
-                {% for item in tags %}<li><a href="{{ blog_url }}?tag={{ item.slug|urlencode }}">{{ item.name }}</a></li>{% endfor %}
-            </ul>
-        </div>
+        <section>
+            <h2>برچسب‌ها</h2>
+            <div class="chips">{% for item in tags %}<a class="chip" href="{{ blog_url }}?tag={{ item.slug|urlencode }}"{% if item.slug == active_tag %} aria-current="true"{% endif %}>{{ item.name }}</a>{% endfor %}</div>
+        </section>
     {% endif %}
 </aside>

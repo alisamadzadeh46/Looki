@@ -5,35 +5,44 @@ from django.utils.http import url_has_allowed_host_and_scheme
 from django.views import View
 
 from blog.models import Post
+from product.catalog import add_covers, category_tree
 from product.models import Brand, Product
 
 from .forms import ContactForm, NewsletterForm
-from .models import Slider
+from .models import Banner
 
 
 class Home(View):
+    palette_size = 6
+    banner_count = 2
+    category_count = 4
+    row_size = 4
+    post_count = 3
+
     def get(self, request):
-        sliders = list(Slider.objects.all())
         products = Product.objects.with_rating()
         tabs = [
-            ('new', 'محصولات جدید', products.filter(new=True)[:10]),
-            ('selling', 'در حال فروش', products.filter(are_selling=True)[:10]),
-            ('future', 'محصولات آینده', products.filter(future=True)[:10]),
+            ('new', 'محصولات جدید', products.filter(new=True).order_by('-created', '-id')[:self.row_size]),
+            ('selling', 'در حال فروش', products.filter(are_selling=True).order_by('-created', '-id')[:self.row_size]),
+            ('future', 'محصولات آینده', products.filter(future=True).order_by('-created', '-id')[:self.row_size]),
         ]
         return render(request, 'home/index.html', {
-            'main_slider': [slider for slider in sliders if slider.main_slider],
-            'second_slider': [slider for slider in sliders if slider.second_slider],
-            'third_slider': [slider for slider in sliders if slider.third_slider],
+            'palette': Product.objects.showcase(self.palette_size),
+            'categories': add_covers(category_tree()[:self.category_count]),
             'tabs': [tab for tab in tabs if tab[2]],
-            'latest_products': products.filter(future=False).order_by('-created')[:10],
-            'posts': Post.objects.published()[:6],
-            'brands': Brand.objects.exclude(logo=''),
+            'banners': Banner.objects.filter(active=True)[:self.banner_count],
+            'latest_products': products.filter(future=False).order_by('-created', '-id')[:self.row_size],
+            'posts': Post.objects.published()[:self.post_count],
+            'brands': Brand.objects.all(),
         })
 
 
 class AboutUs(View):
     def get(self, request):
-        return render(request, 'home/about-us.html')
+        return render(request, 'home/about-us.html', {
+            'categories': add_covers(category_tree()[:4]),
+            'photos': Product.objects.showcase(6)[-3:],
+        })
 
 
 class Compare(View):
@@ -52,7 +61,7 @@ class Compare(View):
 
 class Favorites(LoginRequiredMixin, View):
     def get(self, request):
-        products = Product.objects.filter(favorites__user=request.user).order_by('-favorites__created')
+        products = Product.objects.with_rating().filter(favorites__user=request.user).order_by('-favorites__created')
         return render(request, 'home/favorite.html', {'products': products})
 
 

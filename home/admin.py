@@ -1,6 +1,7 @@
 from django.contrib import admin
 
-from .models import ContactModel, Newsletter, SiteSettings, Slider
+from .models import Banner, ContactModel, Newsletter, SiteSettings
+from .tones import TonedImageAdminMixin
 
 admin.site.site_header = 'پنل مدیریت لوکی'
 admin.site.site_title = 'لوکی'
@@ -19,10 +20,10 @@ class ContactAdmin(admin.ModelAdmin):
         return False
 
 
-@admin.register(Slider)
-class SliderAdmin(admin.ModelAdmin):
-    list_display = ('__str__', 'image_tag', 'main_slider', 'second_slider', 'third_slider', 'order')
-    list_editable = ('order',)
+@admin.register(Banner)
+class BannerAdmin(TonedImageAdminMixin, admin.ModelAdmin):
+    list_display = ('title', 'image_tag', 'active', 'order')
+    list_editable = ('active', 'order')
     readonly_fields = ('image_tag',)
 
 
@@ -35,10 +36,11 @@ class NewsletterAdmin(admin.ModelAdmin):
 @admin.register(SiteSettings)
 class SiteSettingsAdmin(admin.ModelAdmin):
     fieldsets = (
+        ('ظاهر', {'fields': ('palette', 'visitor_palette')}),
         ('تماس', {'fields': ('phone', 'email', 'address', 'map_url')}),
         ('ارسال', {'fields': ('shipping_cost', 'free_shipping_from')}),
         ('معرفی', {'fields': ('short_about', 'about')}),
-        ('شبکه های اجتماعی', {'fields': ('instagram', 'telegram', 'twitter', 'facebook', 'youtube')}),
+        ('شبکه‌های اجتماعی', {'fields': ('instagram', 'telegram', 'twitter', 'facebook', 'youtube')}),
     )
 
     def has_add_permission(self, request):

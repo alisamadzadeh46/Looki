@@ -1,0 +1,40 @@
+{% load looki_tags %}
+<footer class="footer" id="footer">
+    <div class="container">
+        <div class="footer__grid">
+            <div class="footer__about">
+                {% include 'includes/logo.html' %}
+                <p>{% firstof site.short_about 'فروشگاه اینترنتی لوازم آرایشی و بهداشتی لوکی' %}</p>
+                {% if site.social_links %}
+                    <div class="footer__social">
+                        {% for name, title, url in site.social_links %}
+                            <a href="{{ url }}" target="_blank" rel="noopener" aria-label="{{ title }}">{% icon name 'icon--medium' %}</a>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+            <nav class="footer__list" aria-label="اطلاعات">
+                <h2 class="footer__title">اطلاعات</h2>
+                <a href="{% url 'home:about-us' %}">درباره ما</a>
+                <a href="{% url 'home:contact' %}">تماس با ما</a>
+                <a href="{% url 'blog:home' %}">بلاگ</a>
+            </nav>
+            <nav class="footer__list" aria-label="فروشگاه">
+                <h2 class="footer__title">فروشگاه</h2>
+                <a href="{% url 'product:show_product' %}?sort=newest">جدیدترین محصولات</a>
+                <a href="{% url 'product:show_product' %}?sort=popular">محبوب‌ترین‌ها</a>
+                <a href="{% url 'product:show_product' %}?sale=on">تخفیف‌دارها</a>
+            </nav>
+            <div class="footer__news">
+                <h2 class="footer__title">خبرنامه</h2>
+                <p>برای باخبر شدن از محصولات جدید، پیشنهادهای ویژه و تخفیف‌ها در خبرنامه لوکی عضو شوید.</p>
+                <form class="footer__form" action="{% url 'home:newsletter' %}" method="post">{% csrf_token %}
+                    <input type="hidden" name="next" value="{{ request.path }}"/>
+                    <input type="email" name="email" placeholder="ایمیل شما" aria-label="ایمیل شما" autocomplete="email" required/>
+                    <button class="button button--accent button--small">ثبت نام</button>
+                </form>
+            </div>
+        </div>
+        <p class="footer__end">تمامی حقوق برای لوکی محفوظ است</p>
+    </div>
+</footer>

@@ -1,24 +1,25 @@
 {% extends 'home/base.html' %}
+{% load static looki_tags %}
 {% block title %}{% block panel_title %}حساب من{% endblock %}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'looki/css/pages/account.css' %}"/>{% endblock %}
 {% block main %}
-    {% include 'includes/breadcrumb.html' with title='حساب من' %}
-    <section class="my-account pt-80 pb-80">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-3 col-12 mb-30">
-                    <div class="myaccount-tab-menu nav">
-                        <a href="{% url 'account:dashboard' %}"{% if panel == 'dashboard' %} class="active"{% endif %}><i class="fas fa-tachometer-alt"></i> پیشخوان</a>
-                        <a href="{% url 'account:orders' %}"{% if panel == 'orders' %} class="active"{% endif %}><i class="fa fa-cart-arrow-down"></i> سفارش ها</a>
-                        <a href="{% url 'home:favorite' %}"><i class="fa fa-heart"></i> علاقه مندی ها</a>
-                        <a href="{% url 'account:profile' %}"{% if panel == 'profile' %} class="active"{% endif %}><i class="fa fa-user"></i> اطلاعات من</a>
-                        <a href="{% url 'account:password' %}"{% if panel == 'password' %} class="active"{% endif %}><i class="fa fa-lock"></i> تغییر رمزعبور</a>
-                        <form action="{% url 'account:logout' %}" method="post">{% csrf_token %}
-                            <button><i class="fas fa-sign-out-alt"></i> خروج</button>
-                        </form>
-                    </div>
-                </div>
-                <div class="col-lg-9 col-12"><div class="myaccount-content">{% block panel %}{% endblock %}</div></div>
-            </div>
-        </div>
-    </section>
+    <div class="container page-head account-head">
+        {% block crumbs %}{% include 'includes/crumbs.html' with title='حساب من' %}{% endblock %}
+        <p class="account-head__title">حساب من</p>
+    </div>
+    <div class="container account{% if panel == 'dashboard' %} account--dashboard{% endif %}">
+        <nav class="account__menu" aria-label="حساب من">
+            <div class="account__user"><strong>{% firstof user.get_full_name user.username %}</strong><span class="small muted">حساب من</span></div>
+            <a href="{% url 'account:dashboard' %}"{% if panel == 'dashboard' %} aria-current="page"{% endif %}>{% icon 'home' 'icon--medium' %} پیشخوان</a>
+            <a href="{% url 'account:orders' %}"{% if panel == 'orders' %} aria-current="page"{% endif %}>{% icon 'order' 'icon--medium' %} سفارش‌ها{% if order_count %}<span class="account__count">{{ order_count|fa_num }}</span>{% endif %}</a>
+            <a href="{% url 'home:favorite' %}">{% icon 'heart' 'icon--medium' %} علاقه‌مندی‌ها{% if favorite_count %}<span class="account__count">{{ favorite_count|fa_num }}</span>{% endif %}</a>
+            <a href="{% url 'account:profile' %}"{% if panel == 'profile' %} aria-current="page"{% endif %}>{% icon 'person' 'icon--medium' %} اطلاعات من</a>
+            <a href="{% url 'account:password' %}"{% if panel == 'password' %} aria-current="page"{% endif %}>{% icon 'lock' 'icon--medium' %} تغییر رمز عبور</a>
+            {% if user.is_staff %}<a href="{% url 'admin:index' %}">{% icon 'category' 'icon--medium' %} پنل مدیریت</a>{% endif %}
+            <form action="{% url 'account:logout' %}" method="post">{% csrf_token %}
+                <button>{% icon 'logout' 'icon--medium' %} خروج</button>
+            </form>
+        </nav>
+        <div class="account__content">{% block panel %}{% endblock %}</div>
+    </div>
 {% endblock %}

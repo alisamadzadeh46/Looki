@@ -7,7 +7,12 @@ class ContactForm(forms.ModelForm):
     class Meta:
         model = ContactModel
         fields = ('name', 'email', 'subject', 'message')
-        widgets = {'message': forms.Textarea(attrs={'class': 'pb-10'})}
+        widgets = {
+            'name': forms.TextInput(attrs={'placeholder': 'نام شما', 'autocomplete': 'name'}),
+            'email': forms.EmailInput(attrs={'placeholder': 'ایمیل شما', 'autocomplete': 'email', 'dir': 'auto'}),
+            'subject': forms.TextInput(attrs={'placeholder': 'موضوع پیام'}),
+            'message': forms.Textarea(attrs={'placeholder': 'پیام خود را بنویسید', 'rows': 5}),
+        }
         error_messages = {
             'name': {'required': 'لطفا نام خود را وارد کنید'},
             'email': {'required': 'لطفا ایمیل خود را وارد کنید'},

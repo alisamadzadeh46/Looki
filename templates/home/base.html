@@ -1,312 +1,39 @@
 {% load static looki_tags %}
 <!DOCTYPE html>
-<html lang="fa">
+<html lang="fa" dir="rtl" data-palette="{{ appearance.palette }}" data-theme="{% firstof appearance.theme 'light' %}">
 <head>
     <meta charset="UTF-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <meta name="description" content="{% block description %}{% firstof site.short_about 'فروشگاه اینترنتی لوازم آرایشی و بهداشتی لوکی' %}{% endblock %}"/>
     <title>{% block title %}صفحه اصلی{% endblock %} | لوکی</title>
-    <link rel="shortcut icon" type="image/x-icon" href="{% static 'home/assets/img/favicon.ico' %}"/>
-    <link rel="stylesheet" href="{% static 'home/assets/css/fonts.css' %}"/>
-    <link rel="stylesheet" href="{% static 'home/assets/css/fontawesome.min.css' %}"/>
-    <link rel="stylesheet" href="{% static 'home/assets/css/ionicons.min.css' %}"/>
-    <link rel="stylesheet" href="{% static 'home/assets/css/simple-line-icons.css' %}"/>
-    <link rel="stylesheet" href="{% static 'home/assets/css/plugins/jquery-ui.min.css' %}"/>
-    <link rel="stylesheet" href="{% static 'home/assets/css/bootstrap.min.css' %}"/>
-    <link rel="stylesheet" href="{% static 'home/assets/css/plugins/plugins.css' %}"/>
-    <link rel="stylesheet" href="{% static 'home/assets/css/style.css' %}"/>
-    <link rel="stylesheet" href="{% static 'home/assets/css/custom.css' %}"/>
+    {% if not appearance.theme %}
+        <script>if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark'</script>
+    {% endif %}
+    <link rel="icon" href="{% static 'looki/img/favicon.ico' %}" sizes="48x48"/>
+    <link rel="icon" href="{% static 'looki/img/favicon.svg' %}" type="image/svg+xml"/>
+    <link rel="apple-touch-icon" href="{% static 'looki/img/apple-touch-icon.png' %}"/>
+    <link rel="preload" href="{% static 'looki/fonts/vazirmatn-arabic.woff2' %}" as="font" type="font/woff2" crossorigin/>
+    <link rel="stylesheet" href="{% static 'looki/css/fonts.css' %}"/>
+    <link rel="stylesheet" href="{% static 'looki/css/tokens.css' %}"/>
+    <link rel="stylesheet" href="{% static 'looki/css/base.css' %}"/>
+    <link rel="stylesheet" href="{% static 'looki/css/layout.css' %}"/>
+    <link rel="stylesheet" href="{% static 'looki/css/components.css' %}"/>
+    {% block styles %}{% endblock %}
+    <script type="module" src="{% static 'looki/js/main.js' %}"></script>
 </head>
-
 <body>
-<div class="offcanvas-overlay"></div>
-<div id="offcanvas-mobile-menu" class="offcanvas theme1 offcanvas-mobile-menu">
-    <div class="inner">
-        <div class="border-bottom mb-4 pb-4 text-right">
-            <button class="offcanvas-close" aria-label="بستن">×</button>
-        </div>
-        <div class="offcanvas-head mb-4">
-            <nav class="offcanvas-top-nav">
-                <ul class="d-flex flex-wrap">
-                    <li class="my-2 mx-2">
-                        <a href="{% url 'cart:cart' %}"><i class="icon-bag"></i> سبد خرید
-                            <span class="js-count-cart">{{ cart|length|fa_num }}</span></a>
-                    </li>
-                    <li class="my-2 mx-2">
-                        <a href="{% url 'home:favorite' %}"><i class="ion-android-favorite-outline"></i> علاقه مندی ها
-                            <span class="js-count-favorite">{{ favorite_ids|length|fa_num }}</span></a>
-                    </li>
-                    <li class="my-2 mx-2">
-                        <a href="{% url 'home:compare' %}"><i class="ion-ios-loop-strong"></i> مقایسه
-                            <span class="js-count-compare">{{ compare_ids|length|fa_num }}</span></a>
-                    </li>
-                    <li class="my-2 mx-2">
-                        <a class="search search-toggle" href="javascript:void(0)"><i class="icon-magnifier"></i> جستجو</a>
-                    </li>
-                </ul>
-            </nav>
-        </div>
-        <nav class="offcanvas-menu">
-            <ul>
-                <li><a href="{% url 'home:home' %}"><span class="menu-text">صفحه اصلی</span></a></li>
-                <li><a href="{% url 'product:show_product' %}"><span class="menu-text">فروشگاه</span></a></li>
-                <li><a href="{% url 'blog:home' %}"><span class="menu-text">بلاگ</span></a></li>
-                <li><a href="{% url 'home:about-us' %}"><span class="menu-text">درباره ما</span></a></li>
-                <li><a href="{% url 'home:contact' %}"><span class="menu-text">تماس با ما</span></a></li>
-                {% if user.is_authenticated %}
-                    <li><a href="{% url 'account:dashboard' %}"><span class="menu-text">حساب من</span></a></li>
-                {% else %}
-                    <li><a href="{% url 'account:login' %}"><span class="menu-text">ورود یا ثبت نام</span></a></li>
-                {% endif %}
-            </ul>
-        </nav>
-        {% if site.social_links %}
-            <div class="offcanvas-social py-30">
-                <ul>
-                    {% for icon, url in site.social_links %}
-                        <li><a href="{{ url }}" target="_blank" rel="noopener"><i class="{{ icon }}"></i></a></li>
-                    {% endfor %}
-                </ul>
-            </div>
-        {% endif %}
-    </div>
-</div>
-<div id="offcanvas-cart" class="offcanvas offcanvas-cart theme1">
-    <div class="inner">
-        <div class="head d-flex flex-wrap justify-content-between">
-            <span class="title">سبد خرید</span>
-            <button class="offcanvas-close" aria-label="بستن">×</button>
-        </div>
-        <div class="js-mini-cart">{% include 'cart/includes/mini-cart.html' %}</div>
-    </div>
-</div>
-<header>
-    <div class="header-top theme1 bg-dark py-15">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-6">
-                    <div class="d-flex justify-content-start align-items-center">
-                        {% if site.social_links %}
-                            <div class="social-network2">
-                                <ul class="d-flex">
-                                    {% for icon, url in site.social_links %}
-                                        <li><a href="{{ url }}" target="_blank" rel="noopener"><span class="{{ icon }}"></span></a></li>
-                                    {% endfor %}
-                                </ul>
-                            </div>
-                        {% endif %}
-                        {% if site.phone %}
-                            <div class="phone{% if site.social_links %} mr-4{% endif %}">
-                                <a href="tel:{{ site.phone }}" class="text-white"><i class="icon-call-out ml-1"></i>
-                                    <bdi>{{ site.phone|fa_num }}</bdi></a>
-                            </div>
-                        {% endif %}
-                    </div>
-                </div>
-                <div class="col-6">
-                    <nav class="navbar-top position-relative">
-                        <ul class="d-flex justify-content-end align-items-center">
-                            {% if user.is_authenticated %}
-                                <li>
-                                    <a href="#" id="dropdown1" data-toggle="dropdown" aria-haspopup="true"
-                                       aria-expanded="false">{% firstof user.get_full_name user.username %}
-                                        <i class="ion ion-ios-arrow-down"></i></a>
-                                    <ul class="topnav-submenu dropdown-menu" aria-labelledby="dropdown1">
-                                        <li><a href="{% url 'account:dashboard' %}">حساب من</a></li>
-                                        <li><a href="{% url 'account:orders' %}">سفارش ها</a></li>
-                                        {% if user.is_staff %}<li><a href="{% url 'admin:index' %}">پنل مدیریت</a></li>{% endif %}
-                                        <li>
-                                            <form action="{% url 'account:logout' %}" method="post">{% csrf_token %}
-                                                <button class="link-btn">خروج</button>
-                                            </form>
-                                        </li>
-                                    </ul>
-                                </li>
-                            {% else %}
-                                <li><a href="{% url 'account:login' %}">ورود</a></li>
-                                <li><a href="{% url 'account:register' %}">ثبت نام</a></li>
-                            {% endif %}
-                        </ul>
-                    </nav>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div id="sticky" class="header-middle theme1 py-15 py-lg-0">
-        <div class="container position-relative">
-            <div class="row align-items-center">
-                <div class="col-4 col-lg-2 col-xl-2">
-                    <div class="logo">
-                        <a href="{% url 'home:home' %}"><img src="{% static 'home/assets/img/logo/logo.png' %}" alt="لوکی"/></a>
-                    </div>
-                </div>
-                <div class="col-xl-8 col-lg-7 d-none d-lg-block">
-                    {% with name=request.resolver_match.view_name app=request.resolver_match.app_name %}
-                    <ul class="main-menu d-flex justify-content-center">
-                        <li class="ml-0{% if name == 'home:home' %} active{% endif %}"><a href="{% url 'home:home' %}" class="pl-0">صفحه اصلی</a></li>
-                        <li{% if app == 'product' %} class="active"{% endif %}><a href="{% url 'product:show_product' %}">فروشگاه</a></li>
-                        <li>
-                            <a href="#">صفحات <i class="ion-ios-arrow-down"></i></a>
-                            <ul class="sub-menu">
-                                <li><a href="{% url 'home:about-us' %}">درباره ما</a></li>
-                                <li><a href="{% url 'cart:cart' %}">سبد خرید</a></li>
-                                <li><a href="{% url 'home:compare' %}">مقایسه</a></li>
-                                <li><a href="{% url 'home:favorite' %}">مورد علاقه ها</a></li>
-                                {% if user.is_authenticated %}
-                                    <li><a href="{% url 'account:dashboard' %}">حساب من</a></li>
-                                {% else %}
-                                    <li><a href="{% url 'account:login' %}">ورود یا ثبت نام</a></li>
-                                {% endif %}
-                            </ul>
-                        </li>
-                        <li{% if app == 'blog' %} class="active"{% endif %}><a href="{% url 'blog:home' %}">بلاگ</a></li>
-                        <li{% if name == 'home:contact' %} class="active"{% endif %}><a href="{% url 'home:contact' %}">تماس با ما</a></li>
-                    </ul>
-                    {% endwith %}
-                </div>
-                <div class="col-8 col-lg-3 col-xl-2">
-                    <div class="d-flex align-items-center justify-content-end">
-                        <div class="cart-block-links theme1">
-                            <ul class="d-flex">
-                                <li class="d-none d-sm-block">
-                                    <a href="javascript:void(0)" class="search search-toggle" aria-label="جستجو"><i class="icon-magnifier"></i></a>
-                                </li>
-                                <li class="d-none d-sm-block">
-                                    <a href="{% url 'home:compare' %}" aria-label="مقایسه">
-                                        <span class="position-relative"><i class="icon-shuffle"></i>
-                                            <span class="badge cbdg1 js-count-compare">{{ compare_ids|length|fa_num }}</span></span>
-                                    </a>
-                                </li>
-                                <li class="d-none d-sm-block">
-                                    <a href="{% url 'home:favorite' %}" aria-label="علاقه مندی ها">
-                                        <span class="position-relative"><i class="icon-heart"></i>
-                                            <span class="badge cbdg1 js-count-favorite">{{ favorite_ids|length|fa_num }}</span></span>
-                                    </a>
-                                </li>
-                                <li class="ml-xl-0 cart-block position-relative">
-                                    <a class="offcanvas-toggle" href="#offcanvas-cart" aria-label="سبد خرید">
-                                        <span class="position-relative"><i class="icon-bag"></i>
-                                            <span class="badge cbdg1 js-count-cart">{{ cart|length|fa_num }}</span></span>
-                                    </a>
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="mobile-menu-toggle theme1 d-lg-none">
-                            <a href="#offcanvas-mobile-menu" class="offcanvas-toggle">
-                                <svg viewbox="0 0 700 550">
-                                    <path d="M300,220 C300,220 520,220 540,220 C740,220 640,540 520,420 C440,340 300,200 300,200"
-                                          id="top"></path>
-                                    <path d="M300,320 L540,320" id="middle"></path>
-                                    <path d="M300,210 C300,210 520,210 540,210 C740,210 640,530 520,410 C440,330 300,190 300,190"
-                                          id="bottom"
-                                          transform="translate(480, 320) scale(1, -1) translate(-480, -318)"></path>
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</header>
+<a class="skip-link" href="#main">رفتن به محتوا</a>
 
-{% include 'includes/messages.html' %}
+{% include 'includes/header.html' %}
 
-{% block main %}{% endblock %}
+<main id="main">
+    {% include 'includes/messages.html' %}
+    {% block main %}{% endblock %}
+</main>
 
-<footer class="bg-light theme1 position-relative dir-rtl">
-    <div class="footer-bottom pt-80 pb-30">
-        <div class="container">
-            <div class="row">
-                <div class="col-12 col-sm-6 col-lg-4 mb-30">
-                    <div class="footer-widget mx-w-400">
-                        <div class="footer-logo mb-25">
-                            <a href="{% url 'home:home' %}"><img src="{% static 'home/assets/img/logo/logo.png' %}" alt="لوکی"/></a>
-                        </div>
-                        <p class="text mb-30">{% firstof site.short_about 'فروشگاه اینترنتی لوازم آرایشی و بهداشتی لوکی' %}</p>
-                        {% if site.social_links %}
-                            <div class="social-network">
-                                <ul class="d-flex">
-                                    {% for icon, url in site.social_links %}
-                                        <li><a href="{{ url }}" target="_blank" rel="noopener"><span class="{{ icon }}"></span></a></li>
-                                    {% endfor %}
-                                </ul>
-                            </div>
-                        {% endif %}
-                    </div>
-                </div>
-                <div class="col-12 col-sm-6 col-lg-2 mb-30">
-                    <div class="footer-widget">
-                        <div class="border-bottom cbb1 mb-25"><div class="section-title"><h2 class="title">اطلاعات</h2></div></div>
-                        <ul class="footer-menu">
-                            <li><a href="{% url 'home:about-us' %}">درباره ما</a></li>
-                            <li><a href="{% url 'home:contact' %}">تماس با ما</a></li>
-                            <li><a href="{% url 'blog:home' %}">بلاگ</a></li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="col-12 col-sm-6 col-lg-2 mb-30">
-                    <div class="footer-widget">
-                        <div class="border-bottom cbb1 mb-25"><div class="section-title"><h2 class="title">فروشگاه</h2></div></div>
-                        <ul class="footer-menu">
-                            <li><a href="{% url 'product:show_product' %}?sort=newest">جدیدترین محصولات</a></li>
-                            <li><a href="{% url 'product:show_product' %}?sort=popular">محبوب ترین ها</a></li>
-                            <li><a href="{% url 'product:show_product' %}?sale=on">تخفیف دارها</a></li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="col-12 col-sm-6 col-lg-4 mb-30">
-                    <div class="footer-widget">
-                        <div class="border-bottom cbb1 mb-25"><div class="section-title"><h2 class="title">خبرنامه</h2></div></div>
-                        <p class="text mb-20">برای باخبر شدن از محصولات جدید، پیشنهادهای ویژه و تخفیف ها در خبرنامه لوکی عضو شوید.</p>
-                        <div class="nletter-form mb-35">
-                            <form class="form-inline position-relative" action="{% url 'home:newsletter' %}" method="post">{% csrf_token %}
-                                <input type="hidden" name="next" value="{{ request.path }}"/>
-                                <input class="form-control" type="email" name="email" placeholder="ایمیل" aria-label="ایمیل" required/>
-                                <button class="btn news-letter-btn text-capitalize" type="submit">ثبت نام</button>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="coppy-right bg-dark py-15">
-        <div class="container">
-            <p class="text-center">تمامی حقوق برای <a href="{% url 'home:home' %}">لوکی</a> محفوظ است</p>
-        </div>
-    </div>
-</footer>
+{% include 'includes/footer.html' %}
+{% include 'includes/dialogs.html' %}
 
-<div class="modal fade theme1 style1" id="quick-view" tabindex="-1" role="dialog" aria-label="مشاهده سریع">
-    <div class="modal-dialog modal-dialog-centered" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="بستن"><span aria-hidden="true">&times;</span></button>
-            </div>
-            <div class="modal-body dir-rtl"></div>
-        </div>
-    </div>
-</div>
-
-<div class="toast-box dir-rtl" id="toast" role="status" aria-live="polite"></div>
-
-<div class="overlay">
-    <div class="scale"></div>
-    <form class="search-box" action="{% url 'product:show_product' %}">
-        <input type="search" name="q" placeholder="جستجوی محصول..." aria-label="جستجوی محصول" value="{{ q }}"/>
-        <button type="submit" aria-label="جستجو"><i class="ion-ios-search-strong"></i></button>
-    </form>
-    <button class="close" aria-label="بستن"><i class="ion-android-close"></i></button>
-</div>
-
-<script src="{% static 'home/assets/js/vendor/jquery-3.5.1.min.js' %}"></script>
-<script src="{% static 'home/assets/js/vendor/modernizr-3.7.1.min.js' %}"></script>
-<script src="{% static 'home/assets/js/popper.min.js' %}"></script>
-<script src="{% static 'home/assets/js/plugins/jquery-ui.min.js' %}"></script>
-<script src="{% static 'home/assets/js/bootstrap.min.js' %}"></script>
-<script src="{% static 'home/assets/js/plugins/plugins.js' %}"></script>
-<script src="{% static 'home/assets/js/main.js' %}"></script>
-<script src="{% static 'home/assets/js/shop.js' %}"></script>
+<div class="toast" id="toast" role="status" aria-live="polite" popover="manual"></div>
 </body>
 </html>

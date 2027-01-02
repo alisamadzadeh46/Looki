@@ -1,49 +1,11 @@
-{% extends 'home/base.html' %}
-{% block title %}{% if tab == 'login' %}ورود{% else %}ثبت نام{% endif %}{% endblock %}
-{% block main %}
-    {% include 'includes/breadcrumb.html' with title='ورود و ثبت نام' %}
-    <div class="login-register-area pt-80 pb-80">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-7 col-md-12 ml-auto mr-auto">
-                    <div class="login-register-wrapper">
-                        <div class="login-register-tab-list nav">
-                            <a{% if tab == 'login' %} class="active"{% endif %} data-toggle="tab" href="#lg1"><h4>ورود</h4></a>
-                            <a{% if tab == 'register' %} class="active"{% endif %} data-toggle="tab" href="#lg2"><h4>ثبت نام</h4></a>
-                        </div>
-                        <div class="tab-content">
-                            <div id="lg1" class="tab-pane{% if tab == 'login' %} active{% endif %}">
-                                <div class="login-form-container"><div class="login-register-form">
-                                    <form method="post" action="{% url 'account:login' %}" novalidate>{% csrf_token %}
-                                        <input type="hidden" name="next" value="{% firstof next request.GET.next %}"/>
-                                        {% for error in login_form.non_field_errors %}<div class="alert alert-danger">{{ error }}</div>{% endfor %}
-                                        {% include 'account/includes/row.html' with field=login_form.username %}
-                                        {% include 'account/includes/row.html' with field=login_form.password %}
-                                        <div class="button-box">
-                                            <div class="login-toggle-btn">
-                                                {{ login_form.remember }}
-                                                <label for="{{ login_form.remember.id_for_label }}">مرا بخاطر بسپار</label>
-                                                <a href="{% url 'account:password_reset' %}">رمزم را فراموش کرده ام</a>
-                                            </div>
-                                            <button type="submit" class="btn btn-dark btn--md"><span>ورود</span></button>
-                                        </div>
-                                    </form>
-                                </div></div>
-                            </div>
-                            <div id="lg2" class="tab-pane{% if tab == 'register' %} active{% endif %}">
-                                <div class="login-form-container"><div class="login-register-form">
-                                    <form method="post" action="{% url 'account:register' %}" novalidate>{% csrf_token %}
-                                        {% for field in register_form %}{% include 'account/includes/row.html' %}{% endfor %}
-                                        <div class="button-box">
-                                            <button type="submit" class="btn btn-dark btn--md"><span>ثبت نام</span></button>
-                                        </div>
-                                    </form>
-                                </div></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+{% extends 'account/auth.html' %}
+{% block title %}ثبت نام{% endblock %}
+{% block form %}
+    <h1>ساخت حساب</h1>
+    {% include 'account/includes/tabs.html' with tab='register' %}
+    <form class="form" method="post" action="{% url 'account:register' %}" novalidate>{% csrf_token %}
+        {% for field in form %}{% include 'includes/field.html' %}{% endfor %}
+        <button class="button">ثبت نام</button>
+    </form>
+    <p class="auth__other">حساب دارید؟ <a class="link" href="{% url 'account:login' %}">وارد شوید</a></p>
 {% endblock %}

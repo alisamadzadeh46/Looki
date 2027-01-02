@@ -1,31 +1,27 @@
 {% extends 'home/base.html' %}
-{% load looki_tags %}
+{% load static looki_tags %}
 {% block title %}بلاگ{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'looki/css/pages/blog.css' %}"/>{% endblock %}
 {% block main %}
-    {% include 'includes/breadcrumb.html' with title='بلاگ' %}
-    <section class="blog-section blog-list py-80">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-9">
-                    {% for post in posts %}
-                        <div class="single-blog media flex-column flex-md-row mb-30">
-                            <a class="blog-thumb mb-20 mb-md-0 ml-md-4 zoom-in d-block overflow-hidden" href="{{ post.get_absolute_url }}">
-                                <img src="{{ post.image.url }}" alt="{{ post.title }}"/>
-                            </a>
-                            <div class="blog-post-content media-body mb-5 mb-md-0">
-                                <h3 class="title mb-15"><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3>
-                                <p class="sub-title">{{ post.author_name }}، {{ post.publish_at|jalali }}</p>
-                                <p class="text">{{ post.summary }}</p>
-                                <a class="read-more" href="{{ post.get_absolute_url }}">مطالعه بیشتر</a>
-                            </div>
-                        </div>
-                    {% empty %}
-                        <p class="empty-box text-center">پستی پیدا نشد</p>
-                    {% endfor %}
-                    {% include 'includes/pagination.html' with page=posts %}
-                </div>
-                <div class="col-lg-3 order-lg-first mb-30 mt-5 mt-lg-0">{% include 'blog/sidebar.html' %}</div>
-            </div>
+    {% include 'includes/page-head.html' with title='بلاگ' %}
+    <div class="container blog">
+        <div class="blog__main">
+            {% for post in posts %}
+                <article class="blog-row">
+                    <a href="{{ post.get_absolute_url }}" tabindex="-1" aria-hidden="true"><img src="{{ post.image.url }}" alt=""{% if not forloop.first %} loading="lazy"{% endif %}/></a>
+                    <div class="blog-row__text">
+                        <a class="blog-row__category" href="{% url 'blog:home' %}?category={{ post.category.slug|urlencode }}">{{ post.category.name }}</a>
+                        <h2><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h2>
+                        <p class="blog-row__summary muted">{{ post.summary }}</p>
+                        <p class="small muted">{{ post.publish_at|jalali }}</p>
+                        <a class="link blog-row__more" href="{{ post.get_absolute_url }}" aria-label="مطالعه {{ post.title }}">مطالعه بیشتر {% icon 'chevron-left' 'icon--small' %}</a>
+                    </div>
+                </article>
+            {% empty %}
+                <p class="blog__none muted">پستی پیدا نشد</p>
+            {% endfor %}
+            {% include 'includes/pagination.html' with page=posts %}
         </div>
-    </section>
+        {% include 'blog/sidebar.html' %}
+    </div>
 {% endblock %}

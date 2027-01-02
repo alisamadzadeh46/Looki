@@ -1,140 +1,133 @@
 {% extends 'home/base.html' %}
 {% load static looki_tags %}
+{% block styles %}<link rel="stylesheet" href="{% static 'looki/css/pages/home.css' %}"/>{% endblock %}
 {% block main %}
-    {% if main_slider %}
-        <section class="bg-light">
-            <div class="main-slider dots-style theme1">
-                {% for slider in main_slider %}
-                    <div class="slider-item bg-img" style="background-image: url('{{ slider.image.url }}')">
-                        <div class="container">
-                            <div class="row align-items-center slider-height">
-                                <div class="col-12">
-                                    <div class="slider-content">
-                                        <p class="text animated" data-animation-in="fadeInDown" data-delay-in=".300">
-                                            {{ slider.name|default:'' }}
-                                        </p>
-                                        <h2 class="title animated">
-                                            <span class="animated d-block" data-animation-in="fadeInRight"
-                                                  data-delay-in=".800">{{ slider.description|default:'' }}</span>
-                                            <span class="animated font-weight-bold" data-animation-in="fadeInLeft"
-                                                  data-delay-in="1.5">{{ slider.discount|default:'' }}</span>
-                                        </h2>
-                                        <p class="text-right">
-                                            <a href="{% if slider.link %}{{ slider.link }}{% else %}{% url 'product:show_product' %}{% endif %}"
-                                               class="btn btn-outline-primary btn--lg animated mt-45 mt-sm-25"
-                                               data-animation-in="fadeInRight" data-delay-in="1.9">خرید</a>
-                                        </p>
-                                    </div>
-                                </div>
+    {% url 'product:show_product' as shop_url %}
+    {% url 'blog:home' as blog_url %}
+    <h1 class="visually-hidden">لوکی، فروشگاه اینترنتی لوازم آرایشی و بهداشتی</h1>
+
+    {% if palette %}
+        <section class="case hero js-palette" aria-label="منتخب لوکی">
+            <div class="hero__stage">
+                {% for product in palette %}
+                    <article {% pan product 'hero__slide' %} data-slide="{{ product.id }}"{% if not forloop.first %} hidden{% endif %}>
+                        <img src="{{ product.image.url }}" alt=""{% if forloop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %}/>
+                        <div class="hero__info">
+                            {% include 'product/includes/badges.html' %}
+                            <h2><a href="{{ product.get_absolute_url }}">{{ product.name }}</a></h2>
+                            <div class="hero__buy">
+                                {% include 'product/includes/price.html' with css='price--large' %}
+                                {% if product.is_available %}
+                                    <form class="js-add-to-cart" action="{% url 'cart:add' product.id %}" method="post">{% csrf_token %}
+                                        <button class="button" aria-label="افزودن {{ product.name }} به سبد">{% icon 'bag' %}<span>افزودن به سبد</span></button>
+                                    </form>
+                                {% else %}
+                                    <a class="button" href="{{ product.get_absolute_url }}" aria-label="دیدن {{ product.name }}">{% icon 'chevron-left' %}<span>دیدن کالا</span></a>
+                                {% endif %}
                             </div>
                         </div>
-                    </div>
+                    </article>
+                {% endfor %}
+            </div>
+            <div class="hero__pans">
+                {% for product in palette %}
+                    <a {% pan product 'hero__pan' %} href="{{ product.get_absolute_url }}" data-pan="{{ product.id }}" aria-label="{{ product.name }}" aria-current="{% if forloop.first %}true{% else %}false{% endif %}">
+                        <img src="{{ product.image.url }}" alt=""/>
+                        <span class="hero__mark">{% icon 'check' 'icon--small' %}</span>
+                    </a>
                 {% endfor %}
             </div>
         </section>
     {% endif %}
 
-    <section class="static-media-section py-80 bg-white">
-        <div class="container">{% include 'includes/services.html' %}</div>
-    </section>
+    <section class="container home-services" aria-label="خدمات لوکی">{% include 'includes/services.html' %}</section>
 
-    {% include 'home/includes/banners.html' with banners=second_slider %}
-
-    {% if tabs %}
-        <section class="product-tab bg-white pt-50 pb-80">
-            <div class="container">
-                <div class="product-tab-nav mb-50">
-                    <div class="section-title text-center">
-                        <h2 class="title pb-3 mb-3">محصولات ما</h2>
-                        <p class="text">منتخب محصولات فروشگاه لوکی</p>
-                    </div>
-                    <nav class="product-tab-menu theme1">
-                        <ul class="nav nav-pills justify-content-center" role="tablist">
-                            {% for key, title, items in tabs %}
-                                <li class="nav-item">
-                                    <a class="nav-link{% if forloop.first %} active{% endif %}" id="tab-{{ key }}"
-                                       data-toggle="pill" href="#pane-{{ key }}" role="tab"
-                                       aria-controls="pane-{{ key }}">{{ title }}</a>
-                                </li>
-                            {% endfor %}
-                        </ul>
-                    </nav>
-                </div>
-                <div class="tab-content">
-                    {% for key, title, items in tabs %}
-                        <div class="tab-pane fade{% if forloop.first %} show active{% endif %}" id="pane-{{ key }}"
-                             role="tabpanel" aria-labelledby="tab-{{ key }}">
-                            <div class="product-slider-init theme1 slick-nav">
-                                {% for product in items %}
-                                    <div class="slider-item">{% include 'product/includes/card.html' with slider=True %}</div>
-                                {% endfor %}
-                            </div>
-                        </div>
-                    {% endfor %}
-                </div>
+    {% if categories %}
+        <section class="container section">
+            <div class="section__head">
+                <h2>دسته‌ها</h2>
+                <a class="link" href="{{ shop_url }}">همه کالاها {% icon 'chevron-left' 'icon--small' %}</a>
+            </div>
+            <div class="tiles">
+                {% for node in categories %}
+                    <a {% pan node.cover 'tile' %} href="{{ node.category.get_absolute_url }}">
+                        <h3>{{ node.category.name }}</h3>
+                        {% if node.children %}<p>{% for child in node.children|slice:':3' %}{{ child.category.name }}{% if not forloop.last %}، {% endif %}{% endfor %}</p>{% endif %}
+                        <img src="{{ node.cover.image.url }}" alt="" loading="lazy"/>
+                    </a>
+                {% endfor %}
             </div>
         </section>
     {% endif %}
 
-    {% include 'home/includes/banners.html' with banners=third_slider %}
-
-    {% if latest_products %}
-        <section class="bg-white theme1 pt-30 pb-80 dir-rtl">
-            <div class="container">
-                <div class="section-title text-center">
-                    <h2 class="title pb-3 mb-3">جدیدترین محصولات</h2>
-                    <p class="text">تازه ترین کالاهای اضافه شده به فروشگاه</p>
-                </div>
-                <div class="product-slider-init theme1 slick-nav">
-                    {% for product in latest_products %}
-                        <div class="slider-item">{% include 'product/includes/card.html' with slider=True %}</div>
+    {% if tabs %}
+        <section class="container section">
+            <div class="section__head">
+                <h2>محصولات ما</h2>
+                <div class="chips" role="tablist" aria-label="محصولات ما">
+                    {% for key, title, items in tabs %}
+                        <button class="chip" type="button" role="tab" id="tab-{{ key }}" aria-controls="panel-{{ key }}"
+                                aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"{% if not forloop.first %} tabindex="-1"{% endif %}>{{ title }}</button>
                     {% endfor %}
                 </div>
             </div>
+            {% for key, title, items in tabs %}
+                <div class="cards cards--4" role="tabpanel" id="panel-{{ key }}" aria-labelledby="tab-{{ key }}"{% if not forloop.first %} hidden{% endif %}>
+                    {% for product in items %}{% include 'product/includes/card.html' %}{% endfor %}
+                </div>
+            {% endfor %}
+        </section>
+    {% endif %}
+
+    {% if banners %}
+        <section class="container section banners" aria-label="پیشنهادها">
+            {% for banner in banners %}
+                <a {% pan banner 'banner' %} href="{% firstof banner.link shop_url %}">
+                    <img src="{{ banner.image.url }}" alt="" loading="lazy"/>
+                    <div class="banner__text">
+                        <h2>{{ banner.title }}</h2>
+                        {% if banner.subtitle %}<p>{{ banner.subtitle }}</p>{% endif %}
+                        <span class="banner__more">دیدن کالاها {% icon 'chevron-left' 'icon--small' %}</span>
+                    </div>
+                </a>
+            {% endfor %}
+        </section>
+    {% endif %}
+
+    {% if latest_products %}
+        <section class="container section">
+            <div class="section__head">
+                <h2>جدیدترین محصولات</h2>
+                <a class="link" href="{{ shop_url }}?sort=newest">همه کالاها {% icon 'chevron-left' 'icon--small' %}</a>
+            </div>
+            <div class="cards cards--4">{% for product in latest_products %}{% include 'product/includes/card.html' %}{% endfor %}</div>
         </section>
     {% endif %}
 
     {% if posts %}
-        <section class="blog-section theme1 pb-65">
-            <div class="container">
-                <div class="section-title text-center">
-                    <h2 class="title pb-3 mb-3">آخرین های بلاگ</h2>
-                    <p class="text">نکته ها و راهنمای خرید لوازم آرایشی و بهداشتی</p>
-                </div>
-                <div class="blog-init slick-nav">
-                    {% for post in posts %}
-                        <div class="slider-item">
-                            <div class="single-blog">
-                                <a class="blog-thumb mb-20 zoom-in d-block overflow-hidden" href="{{ post.get_absolute_url }}">
-                                    <img src="{{ post.image.url }}" alt="{{ post.title }}" loading="lazy"/>
-                                </a>
-                                <div class="blog-post-content">
-                                    <a class="blog-link theme-color d-inline-block mb-10"
-                                       href="{% url 'blog:home' %}?category={{ post.category.slug|urlencode }}">{{ post.category.name }}</a>
-                                    <h3 class="title mb-15"><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3>
-                                    <p class="sub-title">{{ post.author_name }}، {{ post.publish_at|jalali }}</p>
-                                </div>
-                            </div>
+        <section class="container section">
+            <div class="section__head">
+                <h2>آخرین‌های بلاگ</h2>
+                <a class="link" href="{{ blog_url }}">همه نوشته‌ها {% icon 'chevron-left' 'icon--small' %}</a>
+            </div>
+            <div class="posts">
+                {% for post in posts %}
+                    <article class="post-card">
+                        <a class="post-card__photo" href="{{ post.get_absolute_url }}" tabindex="-1" aria-hidden="true"><img src="{{ post.image.url }}" alt="" loading="lazy"/></a>
+                        <div>
+                            <a class="post-card__category" href="{{ blog_url }}?category={{ post.category.slug|urlencode }}">{{ post.category.name }}</a>
+                            <h3><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3>
+                            <p class="small muted">{{ post.publish_at|jalali }}</p>
                         </div>
-                    {% endfor %}
-                </div>
+                    </article>
+                {% endfor %}
             </div>
         </section>
     {% endif %}
 
     {% if brands %}
-        <div class="brand-slider-section theme1 bg-white">
-            <div class="container">
-                <div class="brand-init border-top py-35 slick-nav-brand">
-                    {% for brand in brands %}
-                        <div class="slider-item">
-                            <div class="single-brand">
-                                <a href="{{ brand.get_absolute_url }}" class="brand-thumb"><img src="{{ brand.logo.url }}" alt="{{ brand.name }}"/></a>
-                            </div>
-                        </div>
-                    {% endfor %}
-                </div>
-            </div>
-        </div>
+        <nav class="container brands" aria-label="برندها">
+            {% for brand in brands %}<a href="{{ brand.get_absolute_url }}">{{ brand.name }}</a>{% endfor %}
+        </nav>
     {% endif %}
 {% endblock %}

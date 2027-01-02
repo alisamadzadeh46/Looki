@@ -1,122 +1,37 @@
 {% extends 'home/base.html' %}
-{% load looki_tags %}
+{% load static looki_tags %}
 {% block title %}{% if category %}{{ category.name }}{% elif q %}جستجوی {{ q }}{% else %}فروشگاه{% endif %}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'looki/css/pages/shop.css' %}"/>{% endblock %}
 {% block main %}
     {% url 'product:show_product' as shop_url %}
     {% if category %}
-        {% include 'includes/breadcrumb.html' with title=category.name parent='فروشگاه' parent_url=shop_url %}
+        {% include 'includes/page-head.html' with title=category.name parent='فروشگاه' parent_url=shop_url %}
     {% else %}
-        {% include 'includes/breadcrumb.html' with title='فروشگاه' %}
+        {% include 'includes/page-head.html' with title='فروشگاه' %}
     {% endif %}
-    <div class="product-tab bg-white pt-80 pb-50">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-9 mb-30">
-                    <div class="grid-nav-wraper bg-lighten2 mb-30">
-                        <div class="row align-items-center">
-                            <div class="col-12 col-md-6 mb-3 mb-md-0">
-                                <span class="total-products">{{ count|fa_num }} محصول{% if q %} برای «{{ q }}»{% endif %}</span>
-                            </div>
-                            <div class="col-12 col-md-6 position-relative">
-                                <div class="shop-grid-button d-flex align-items-center">
-                                    <label class="sort-by" for="sort">مرتب سازی :</label>
-                                    <select class="form-select custom-select" id="sort" name="sort" form="filter-form">
-                                        {% for value, title in sorts %}
-                                            <option value="{{ value }}"{% if value == sort %} selected{% endif %}>{{ title }}</option>
-                                        {% endfor %}
-                                    </select>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    {% if products %}
-                        <div class="row grid-view theme1">
-                            {% for product in products %}
-                                <div class="col-sm-6 col-lg-4 mb-30">{% include 'product/includes/card.html' %}</div>
-                            {% endfor %}
-                        </div>
-                        {% include 'includes/pagination.html' with page=products %}
-                    {% else %}
-                        {% include 'includes/empty.html' with text='محصولی با این مشخصات پیدا نشد' %}
-                    {% endif %}
-                </div>
-                <div class="col-lg-3 mb-30 order-lg-first">
-                    <aside class="left-sidebar theme1">
-                        <div class="search-filter">
-                            <div class="sidbar-widget pt-0"><h4 class="title">دسته ها</h4></div>
-                        </div>
-                        <ul class="blog-ctry-menu category-tree">
-                            {% for item in category_tree %}
-                                <li>
-                                    <a href="{{ item.get_absolute_url }}"{% if item == category %} class="active"{% endif %}>{{ item.name }}</a>
-                                    {% if item.scategory.all %}
-                                        <ul>
-                                            {% for child in item.scategory.all %}
-                                                <li><a href="{{ child.get_absolute_url }}"{% if child == category %} class="active"{% endif %}>{{ child.name }}</a></li>
-                                            {% endfor %}
-                                        </ul>
-                                    {% endif %}
-                                </li>
-                            {% endfor %}
-                        </ul>
-                        <div class="search-filter">
-                            <form id="filter-form" method="get">
-                                <div class="sidbar-widget mt-10">
-                                    <h4 class="title">فیلتر بر اساس</h4>
-                                    <div class="blog-search-form position-relative mt-20">
-                                        <input class="form-control" type="search" name="q" value="{{ q }}" placeholder="جستجو..." aria-label="جستجو"/>
-                                    </div>
-                                </div>
-                                {% if not category and categories %}
-                                    <div class="sidbar-widget mt-10">
-                                        <h4 class="sub-title">دسته بندی</h4>
-                                        {% for item in categories %}
-                                            <div class="widget-check-box">
-                                                <input type="checkbox" id="category-{{ item.id }}" name="category" value="{{ item.id }}"{% if item.id in selected_categories %} checked{% endif %}/>
-                                                <label for="category-{{ item.id }}">{{ item.name }} <span>({{ item.total|fa_num }})</span></label>
-                                            </div>
-                                        {% endfor %}
-                                    </div>
-                                {% endif %}
-                                {% if brands %}
-                                    <div class="sidbar-widget mt-10">
-                                        <h4 class="sub-title">برند</h4>
-                                        {% for item in brands %}
-                                            <div class="widget-check-box">
-                                                <input type="checkbox" id="brand-{{ item.id }}" name="brand" value="{{ item.id }}"{% if item.id in selected_brands %} checked{% endif %}/>
-                                                <label for="brand-{{ item.id }}">{{ item.name }} <span>({{ item.total|fa_num }})</span></label>
-                                            </div>
-                                        {% endfor %}
-                                    </div>
-                                {% endif %}
-                                {% if price_high > price_low %}
-                                    <div class="sidbar-widget mt-10">
-                                        <h4 class="sub-title">قیمت</h4>
-                                        <div class="price-filter mt-10">
-                                            <div class="price-slider-amount" id="price-label"></div>
-                                            <div id="price-slider" data-low="{{ price_low }}" data-high="{{ price_high }}"></div>
-                                            <input type="hidden" name="min_price" value="{{ form.cleaned_data.min_price|default_if_none:'' }}"/>
-                                            <input type="hidden" name="max_price" value="{{ form.cleaned_data.max_price|default_if_none:'' }}"/>
-                                        </div>
-                                    </div>
-                                {% endif %}
-                                <div class="sidbar-widget mt-10">
-                                    <div class="widget-check-box">
-                                        <input type="checkbox" id="available" name="available"{% if form.cleaned_data.available %} checked{% endif %}/>
-                                        <label for="available">فقط کالاهای موجود</label>
-                                    </div>
-                                    <div class="widget-check-box">
-                                        <input type="checkbox" id="sale" name="sale"{% if form.cleaned_data.sale %} checked{% endif %}/>
-                                        <label for="sale">فقط تخفیف دارها</label>
-                                    </div>
-                                </div>
-                                <button type="submit" class="btn btn-dark btn--md mt-20">اعمال فیلتر</button>
-                                <a href="{{ request.path }}" class="link-btn mr-3">حذف فیلترها</a>
-                            </form>
-                        </div>
-                    </aside>
-                </div>
+    <div class="container shop">
+        <dialog class="filters-dialog" id="filters-dialog" aria-label="فیلترها">{% include 'product/includes/filters.html' %}</dialog>
+
+        <section class="shop__list" aria-label="کالاها">
+            <div class="shop__buttons">
+                <button class="button button--quiet" type="button" data-open="filters-dialog">{% icon 'filter' 'icon--medium' %} فیلترها{% if filter_count %} ({{ filter_count|fa_num }}){% endif %}</button>
+                <details class="sort-menu js-menu">
+                    <summary class="button button--quiet">{{ sort_title }} {% icon 'chevron-down' 'icon--medium' %}</summary>
+                    <div>{% for value, title in sorts %}<a href="{% query_string sort=value page='' %}"{% if value == sort %} aria-current="true"{% endif %}>{{ title }}</a>{% endfor %}</div>
+                </details>
             </div>
-        </div>
+            <div class="shop__bar">
+                <p class="muted small">{{ count|fa_num }} کالا{% if q %} برای «{{ q }}»{% endif %}</p>
+                <nav class="chips shop__sorts" aria-label="مرتب‌سازی">
+                    {% for value, title in sorts %}<a class="chip" href="{% query_string sort=value page='' %}"{% if value == sort %} aria-current="true"{% endif %}>{{ title }}</a>{% endfor %}
+                </nav>
+            </div>
+            {% if products %}
+                <div class="cards">{% for product in products %}{% include 'product/includes/card.html' %}{% endfor %}</div>
+                {% include 'includes/pagination.html' with page=products %}
+            {% else %}
+                {% include 'includes/empty.html' with text='محصولی با این مشخصات پیدا نشد' %}
+            {% endif %}
+        </section>
     </div>
 {% endblock %}

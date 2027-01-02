@@ -1,21 +1,18 @@
-{% extends 'home/base.html' %}
-{% block title %}بازیابی رمزعبور{% endblock %}
-{% block main %}
-    {% include 'includes/breadcrumb.html' with title='بازیابی رمزعبور' %}
-    <section class="my-account pt-80 pb-80">
-        <div class="container"><div class="row"><div class="col-lg-6 mx-auto"><div class="myaccount-content">
-            {% if step == 'sent' %}
-                <p>اگر حسابی با این ایمیل وجود داشته باشد، لینک بازیابی برای آن فرستاده شد. پوشه هرزنامه را هم ببینید.</p>
-            {% elif step == 'confirm' and not validlink %}
-                <p class="mb-20">این لینک نامعتبر است یا قبلا استفاده شده.</p>
-                <a class="btn btn-dark btn--lg" href="{% url 'account:password_reset' %}">درخواست لینک جدید</a>
-            {% else %}
-                {% if step == 'request' %}<p class="mb-20">ایمیل حساب خود را وارد کنید تا لینک بازیابی برایتان بفرستیم.</p>{% endif %}
-                <form method="post" novalidate>{% csrf_token %}
-                    {% for field in form %}{% include 'includes/field.html' %}{% endfor %}
-                    <button class="btn btn-dark btn--lg mt-10">{% if step == 'request' %}ارسال لینک{% else %}ثبت رمزعبور{% endif %}</button>
-                </form>
-            {% endif %}
-        </div></div></div></div>
-    </section>
+{% extends 'account/auth.html' %}
+{% block title %}بازیابی رمز عبور{% endblock %}
+{% block form %}
+    <h1>بازیابی رمز عبور</h1>
+    {% if step == 'sent' %}
+        <p>اگر حسابی با این ایمیل وجود داشته باشد، لینک بازیابی برای آن فرستاده شد. پوشه هرزنامه را هم ببینید.</p>
+        <a class="button button--outline" href="{% url 'account:login' %}">برگشت به ورود</a>
+    {% elif step == 'confirm' and not validlink %}
+        <p>این لینک نامعتبر است یا قبلا استفاده شده.</p>
+        <a class="button" href="{% url 'account:password_reset' %}">درخواست لینک جدید</a>
+    {% else %}
+        {% if step == 'request' %}<p>ایمیل حساب خود را وارد کنید تا لینک بازیابی برایتان بفرستیم.</p>{% endif %}
+        <form class="form" method="post" novalidate>{% csrf_token %}
+            {% for field in form %}{% include 'includes/field.html' %}{% endfor %}
+            <button class="button">{% if step == 'request' %}ارسال لینک{% else %}ثبت رمز عبور{% endif %}</button>
+        </form>
+    {% endif %}
 {% endblock %}

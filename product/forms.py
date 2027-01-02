@@ -4,9 +4,9 @@ from .models import Brand, Category, Review
 
 SORTS = (
     ('newest', 'جدیدترین'),
-    ('cheapest', 'ارزان ترین'),
-    ('expensive', 'گران ترین'),
-    ('popular', 'محبوب ترین'),
+    ('cheapest', 'ارزان‌ترین'),
+    ('expensive', 'گران‌ترین'),
+    ('popular', 'محبوب‌ترین'),
     ('name', 'نام محصول'),
 )
 

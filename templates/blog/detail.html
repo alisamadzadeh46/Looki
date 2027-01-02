@@ -1,51 +1,44 @@
 {% extends 'home/base.html' %}
-{% load looki_tags %}
+{% load static looki_tags %}
 {% block title %}{{ post.title }}{% endblock %}
 {% block description %}{{ post.summary }}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'looki/css/pages/blog.css' %}"/>{% endblock %}
 {% block main %}
     {% url 'blog:home' as blog_url %}
-    {% include 'includes/breadcrumb.html' with title=post.title parent='بلاگ' parent_url=blog_url %}
-    <section class="blog-section py-80">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-9">
-                    <article class="blog-article">
-                        <img class="mb-30" src="{{ post.image.url }}" alt="{{ post.title }}"/>
-                        <p class="sub-title mb-20">{{ post.author_name }}، {{ post.publish_at|jalali }}،
-                            <a class="theme-color" href="{{ blog_url }}?category={{ post.category.slug|urlencode }}">{{ post.category.name }}</a></p>
-                        <div class="rich-text">{{ post.body|safe }}</div>
-                        {% if post_tags %}
-                            <ul class="product-tag d-flex flex-wrap mt-30">
-                                {% for item in post_tags %}<li><a href="{{ blog_url }}?tag={{ item.slug|urlencode }}">{{ item.name }}</a></li>{% endfor %}
-                            </ul>
-                        {% endif %}
-                    </article>
-                    <div class="comment-area">
-                        <h3 class="comment-heading">دیدگاه ها ({{ comments|length|fa_num }})</h3>
-                        {% for comment in comments %}
-                            <div class="single-review"><div class="review-content w-100">
-                                <div class="review-name"><h4>{% firstof comment.user.get_full_name comment.user.username %}</h4></div>
-                                <small>{{ comment.created|jalali }}</small>
-                                {{ comment.text|linebreaks }}
-                            </div></div>
-                        {% endfor %}
-                        <div class="blog-comment-form">
-                            {% if user.is_authenticated %}
-                                <form method="post">{% csrf_token %}
-                                    <div class="single-form">
-                                        <textarea name="text" placeholder="دیدگاه شما" aria-label="دیدگاه شما" maxlength="2000" required>{{ form.text.value|default_if_none:'' }}</textarea>
-                                        {% for error in form.text.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
-                                        <input type="submit" value="ارسال دیدگاه"/>
-                                    </div>
-                                </form>
-                            {% else %}
-                                <p>برای ثبت دیدگاه <a class="theme-color" href="{% url 'account:login' %}?next={{ request.path|urlencode }}">وارد حساب خود شوید</a>.</p>
-                            {% endif %}
-                        </div>
+    {% include 'includes/page-head.html' with title=post.title parent='بلاگ' parent_url=blog_url %}
+    <div class="container blog">
+        <div class="blog__main">
+            <article class="article">
+                <p class="small muted"><a href="{{ blog_url }}?category={{ post.category.slug|urlencode }}">{{ post.category.name }}</a>، {{ post.publish_at|jalali }}{% if post.author_name %}، {{ post.author_name }}{% endif %}</p>
+                <img class="article__photo" src="{{ post.image.url }}" alt=""/>
+                {% if post.summary %}<p class="article__lead">{{ post.summary }}</p>{% endif %}
+                <div class="rich-text">{{ post.body|safe }}</div>
+                {% if post_tags %}
+                    <div class="chips">{% for item in post_tags %}<a class="chip" href="{{ blog_url }}?tag={{ item.slug|urlencode }}">{{ item.name }}</a>{% endfor %}</div>
+                {% endif %}
+            </article>
+            <section class="panel comments" id="comments">
+                <h2>دیدگاه‌ها{% if comments %} ({{ comments|length|fa_num }}){% endif %}</h2>
+                {% for comment in comments %}
+                    <div class="comment">
+                        <p><strong>{% firstof comment.user.get_full_name comment.user.username %}</strong> <span class="small muted">{{ comment.created|jalali }}</span></p>
+                        {{ comment.text|linebreaks }}
                     </div>
-                </div>
-                <div class="col-lg-3 order-lg-first mb-30 mt-5 mt-lg-0">{% include 'blog/sidebar.html' %}</div>
-            </div>
+                {% endfor %}
+                {% if user.is_authenticated %}
+                    <form class="form" method="post" action="#comments">{% csrf_token %}
+                        <div class="field">
+                            <label for="comment-text">متن دیدگاه</label>
+                            <textarea id="comment-text" name="text" placeholder="دیدگاه شما" maxlength="2000" required>{{ form.text.value|default_if_none:'' }}</textarea>
+                            {% for error in form.text.errors %}<span class="field__error">{{ error }}</span>{% endfor %}
+                        </div>
+                        <div><button class="button">ثبت دیدگاه</button></div>
+                    </form>
+                {% else %}
+                    <p>برای ثبت دیدگاه <a class="link" href="{% url 'account:login' %}?next={{ request.path|urlencode }}">وارد حساب خود شوید</a>.</p>
+                {% endif %}
+            </section>
         </div>
-    </section>
+        {% include 'blog/sidebar.html' %}
+    </div>
 {% endblock %}

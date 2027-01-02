@@ -1,0 +1,18 @@
+{% extends 'account/auth.html' %}
+{% block title %}ورود{% endblock %}
+{% block form %}
+    <h1>ورود به حساب</h1>
+    {% include 'account/includes/tabs.html' with tab='login' %}
+    <form class="form" method="post" action="{% url 'account:login' %}" novalidate>{% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}"/>
+        {% for error in form.non_field_errors %}<p class="notice notice--error" role="alert">{{ error }}</p>{% endfor %}
+        {% include 'includes/field.html' with field=form.username %}
+        {% include 'includes/field.html' with field=form.password %}
+        <div class="auth__row">
+            <label class="check">{{ form.remember }} {{ form.remember.label }}</label>
+            <a class="link" href="{% url 'account:password_reset' %}">رمزم را فراموش کرده‌ام</a>
+        </div>
+        <button class="button">ورود</button>
+    </form>
+    <p class="auth__other">حساب ندارید؟ <a class="link" href="{% url 'account:register' %}">ثبت نام کنید</a></p>
+{% endblock %}

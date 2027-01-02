@@ -1,0 +1,175 @@
+/* رنگ ها و اندازه های سایت
+
+   برای رنگ بندی تازه: یک جفت بلوک روشن و تیره اینجا و یک گزینه در Palette (home/models.py).
+   data-palette روی هر قطعه ای بنشیند رنگ همان بندی را می گیرد؛ دکمه های انتخاب رنگ هم از همین استفاده می کنند. */
+
+:root {
+    --font-title: 'Parastoo', 'Vazirmatn', Tahoma, serif;
+    --font-text: 'Vazirmatn', Tahoma, sans-serif;
+
+    --radius-small: 10px;
+    --radius-control: 14px;
+    --radius-pan: 16px;
+    --radius-card: 20px;
+    --radius-case: 32px;
+
+    --page: 1200px;
+    --gutter: 20px;
+    --header-height: 64px;
+    --section: 28px;
+
+    --text-h1: 34px/52px var(--font-title);
+    --text-h2: 24px/38px var(--font-title);
+    --text-h3: 22px/36px var(--font-title);
+
+    color-scheme: light;
+    --on-case: #ffffff;
+    --star: #c98a00;
+    --error: #b3261e;
+    --error-soft: #fbe3e0;
+}
+
+@media (min-width: 1024px) {
+    :root {
+        --gutter: 40px;
+        --header-height: 88px;
+        --section: 48px;
+        --text-h1: 44px/66px var(--font-title);
+        --text-h2: 34px/52px var(--font-title);
+        --text-h3: 24px/38px var(--font-title);
+    }
+}
+
+[data-theme='dark'] {
+    color-scheme: dark;
+    --on-case: #ffffff;
+    --star: #f2be4a;
+    --error: #ffb0a8;
+    --error-soft: #4c2426;
+}
+
+/* نیلی و گلبهی */
+[data-palette='indigo'] {
+    --canvas: #ffffff;
+    --surface: #ffffff;
+    --soft: #f5f3f9;
+    --ink: #1d1836;
+    --muted: #625c7c;
+    --line: #e4e1ee;
+    --outline: #8780a3;
+    --primary: #3f36a0;
+    --on-primary: #ffffff;
+    --primary-soft: #e8e5f8;
+    --on-primary-soft: #2b2378;
+    --accent: #f7cfcb;
+    --on-accent: #4a1526;
+    --case: #2c2573;
+    --case-line: #453d92;
+    --on-photo: #1d1836;
+    --mark-dot: #f7cfcb;
+}
+
+[data-theme='dark'][data-palette='indigo'],
+[data-theme='dark'] [data-palette='indigo'] {
+    --canvas: #1b1830;
+    --surface: #262241;
+    --soft: #2d284b;
+    --ink: #f1eff8;
+    --muted: #b4aed0;
+    --line: #3d3763;
+    --outline: #7e78a0;
+    --primary: #f5c6c1;
+    --on-primary: #3e1120;
+    --primary-soft: #453d7c;
+    --on-primary-soft: #e5e1ff;
+    --accent: #f5c6c1;
+    --on-accent: #3e1120;
+    --case: #3a3184;
+    --case-line: #54499f;
+    --on-photo: #1d1836;
+    --mark-dot: #3e1120;
+}
+
+/* یاقوتی و صورتی */
+[data-palette='ruby'] {
+    --canvas: #ffffff;
+    --surface: #ffffff;
+    --soft: #fbf4f2;
+    --ink: #2c1014;
+    --muted: #73595b;
+    --line: #f0e2df;
+    --outline: #977c7d;
+    --primary: #a31a2e;
+    --on-primary: #ffffff;
+    --primary-soft: #fbe4e2;
+    --on-primary-soft: #72101f;
+    --accent: #f3d2c3;
+    --on-accent: #4b1712;
+    --case: #6b0f1e;
+    --case-line: #8a2c3a;
+    --on-photo: #2c1014;
+    --mark-dot: #f3d2c3;
+}
+
+[data-theme='dark'][data-palette='ruby'],
+[data-theme='dark'] [data-palette='ruby'] {
+    --canvas: #24161b;
+    --surface: #311f26;
+    --soft: #3a252d;
+    --ink: #f8efee;
+    --muted: #c9b0b3;
+    --line: #4b323b;
+    --outline: #90777a;
+    --primary: #f3cdbd;
+    --on-primary: #4a0a14;
+    --primary-soft: #5a2029;
+    --on-primary-soft: #ffdad6;
+    --accent: #f3cdbd;
+    --on-accent: #4a0a14;
+    --case: #6e1729;
+    --case-line: #8e3547;
+    --on-photo: #2c1014;
+    --mark-dot: #4a0a14;
+}
+
+/* شکلاتی و هلویی */
+[data-palette='cocoa'] {
+    --canvas: #ffffff;
+    --surface: #ffffff;
+    --soft: #f8f4f0;
+    --ink: #2a1812;
+    --muted: #6f5a51;
+    --line: #ebe0d9;
+    --outline: #958076;
+    --primary: #6a3b2a;
+    --on-primary: #ffffff;
+    --primary-soft: #f3e6dd;
+    --on-primary-soft: #4e2819;
+    --accent: #f2cbb0;
+    --on-accent: #43200f;
+    --case: #4a281d;
+    --case-line: #6a463a;
+    --on-photo: #2a1812;
+    --mark-dot: #f2cbb0;
+}
+
+[data-theme='dark'][data-palette='cocoa'],
+[data-theme='dark'] [data-palette='cocoa'] {
+    --canvas: #231a15;
+    --surface: #2f241d;
+    --soft: #392c24;
+    --ink: #f7f0eb;
+    --muted: #c7b6ac;
+    --line: #4a3a30;
+    --outline: #8d7c72;
+    --primary: #f2cbb0;
+    --on-primary: #3d2013;
+    --primary-soft: #55382b;
+    --on-primary-soft: #ffe0cd;
+    --accent: #f2cbb0;
+    --on-accent: #3d2013;
+    --case: #593726;
+    --case-line: #785440;
+    --on-photo: #2a1812;
+    --mark-dot: #3d2013;
+}

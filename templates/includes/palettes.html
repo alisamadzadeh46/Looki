@@ -1,0 +1,15 @@
+{% load looki_tags %}
+{% if appearance.palettes %}
+    <div>
+        <p class="appearance__title">رنگ سایت</p>
+        <div class="palettes">
+            {% for value, title in appearance.palettes %}
+                <button type="button" data-set-palette="{{ value }}" aria-pressed="{% if value == appearance.palette %}true{% else %}false{% endif %}">
+                    <span class="palettes__case" data-palette="{{ value }}" aria-hidden="true"><i></i><i></i><i></i></span>
+                    {{ title }}
+                    {% icon 'check' 'icon--small' %}
+                </button>
+            {% endfor %}
+        </div>
+    </div>
+{% endif %}

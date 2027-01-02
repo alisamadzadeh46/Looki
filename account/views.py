@@ -8,13 +8,20 @@ from django.shortcuts import redirect, render
 from django.urls import reverse_lazy
 from django.views import View
 
+from product.models import Product
+
 from .forms import LoginForm, ProfileForm, UserForm, UserRegistrationForm
 from .models import Profile
 
 
+def side_palette():
+    """چهار کالای کنار فرم ورود و ثبت نام"""
+    return Product.objects.showcase(4)
+
+
 class Login(auth_views.LoginView):
     form_class = LoginForm
-    template_name = 'account/register.html'
+    template_name = 'account/login.html'
     redirect_authenticated_user = True
 
     def form_valid(self, form):
@@ -25,9 +32,7 @@ class Login(auth_views.LoginView):
         return response
 
     def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context.update(login_form=context['form'], register_form=UserRegistrationForm(), tab='login')
-        return context
+        return super().get_context_data(palette=side_palette(), **kwargs)
 
 
 class Register(View):
@@ -40,8 +45,7 @@ class Register(View):
         return super().dispatch(request, *args, **kwargs)
 
     def show(self, request, form):
-        return render(request, self.template_name,
-                      {'register_form': form, 'login_form': LoginForm(), 'tab': 'register'})
+        return render(request, self.template_name, {'form': form, 'palette': side_palette()})
 
     def get(self, request):
         return self.show(request, self.form_class())
@@ -99,7 +103,7 @@ class EditProfile(LoginRequiredMixin, View):
 class ChangePassword(LoginRequiredMixin, SuccessMessageMixin, auth_views.PasswordChangeView):
     template_name = 'account/password.html'
     success_url = reverse_lazy('account:password')
-    success_message = 'رمزعبور شما تغییر کرد'
+    success_message = 'رمز عبور شما تغییر کرد'
     extra_context = {'panel': 'password'}
 
 
@@ -119,5 +123,5 @@ class PasswordResetDone(auth_views.PasswordResetDoneView):
 class PasswordResetConfirm(SuccessMessageMixin, auth_views.PasswordResetConfirmView):
     template_name = 'account/reset.html'
     success_url = reverse_lazy('account:login')
-    success_message = 'رمزعبور جدید ثبت شد. لطفا وارد شوید'
+    success_message = 'رمز عبور جدید ثبت شد. لطفا وارد شوید'
     extra_context = {'step': 'confirm'}

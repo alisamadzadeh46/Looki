@@ -1,0 +1,10 @@
+{% load looki_tags %}
+<ul>
+    {% for node in nodes %}
+        <li>
+            <label class="check"><input type="checkbox" name="category" value="{{ node.category.id }}"{% if node.category.id in selected_categories %} checked{% endif %}/>
+                {{ node.category.name }} <span class="check__count">{{ node.total|fa_num }}</span></label>
+            {% if node.children %}{% include 'product/includes/category-checks.html' with nodes=node.children %}{% endif %}
+        </li>
+    {% endfor %}
+</ul>

@@ -174,3 +174,14 @@ class OrderTests(TestCase):
                 answer.return_value = body
                 with self.assertRaises(GatewayError):
                     verify_payment(payment)
+
+    def test_progress(self):
+        def titles(**values):
+            steps = Order(**values).progress
+            return [step['title'] for step in steps if step['done']], [step['current'] for step in steps].count(True)
+
+        self.assertEqual(titles(payment_method=Order.CASH, status=Order.PROCESSING),
+                         (['ثبت سفارش', 'در حال آماده‌سازی'], 1))
+        self.assertEqual(titles(payment_method=Order.ONLINE, status=Order.PENDING), (['در انتظار پرداخت'], 1))
+        self.assertEqual(titles(payment_method=Order.ONLINE, status=Order.DELIVERED, is_paid=True)[0][0], 'پرداخت شده')
+        self.assertEqual(Order(status=Order.CANCELED).progress, [])

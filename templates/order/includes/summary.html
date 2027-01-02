@@ -1,23 +1,7 @@
 {% load looki_tags %}
-<div class="your-order-wrap gray-bg-4">
-    <div class="your-order-product-info">
-        <div class="your-order-top"><ul>
-            <li>جمع کالاها</li>
-            <li>{{ summary.items_total|toman }}</li>
-        </ul></div>
-        {% if summary.discount %}
-            <div class="your-order-bottom"><ul>
-                <li class="your-order-shipping">تخفیف{% if summary.coupon %} ({{ summary.coupon.code }}){% endif %}</li>
-                <li>{{ summary.discount|toman }}-</li>
-            </ul></div>
-        {% endif %}
-        <div class="your-order-bottom"><ul>
-            <li class="your-order-shipping">ارسال</li>
-            <li>{% if summary.shipping %}{{ summary.shipping|toman }}{% else %}رایگان{% endif %}</li>
-        </ul></div>
-        <div class="your-order-total mb-0"><ul>
-            <li class="order-total">مبلغ قابل پرداخت</li>
-            <li>{{ summary.total|toman }}</li>
-        </ul></div>
-    </div>
-</div>
+<dl class="totals">
+    <div><dt>جمع کالاها</dt><dd>{{ summary.items_total|toman }}</dd></div>
+    {% if summary.discount %}<div><dt>تخفیف{% if summary.coupon %} ({{ summary.coupon.code }}){% endif %}</dt><dd>{{ summary.discount|toman }}-</dd></div>{% endif %}
+    <div><dt>ارسال</dt><dd>{% if shipping %}{{ shipping|toman }}{% else %}رایگان{% endif %}</dd></div>
+    <div class="totals__final"><dt>{% firstof total_title 'مبلغ قابل پرداخت' %}</dt><dd class="price"><span class="price__now">{{ summary.total|grouped }}<small>تومان</small></span></dd></div>
+</dl>

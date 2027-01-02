@@ -1,10 +1,12 @@
 from django.contrib import admin
 
+from home.tones import TonedImageAdminMixin
+
 from .models import Brand, Category, Images, Product, ProductFeature, Review
 
 
 @admin.register(Category)
-class CategoryAdmin(admin.ModelAdmin):
+class CategoryAdmin(TonedImageAdminMixin, admin.ModelAdmin):
     list_display = ('name', 'sub_category', 'slug')
     search_fields = ('name',)
     prepopulated_fields = {'slug': ('name',)}
@@ -28,7 +30,7 @@ class ProductFeatureInline(admin.TabularInline):
 
 
 @admin.register(Product)
-class ProductAdmin(admin.ModelAdmin):
+class ProductAdmin(TonedImageAdminMixin, admin.ModelAdmin):
     list_display = ('name', 'price', 'discount_price', 'stock', 'status', 'image_tag')
     list_editable = ('price', 'discount_price', 'stock', 'status')
     list_filter = ('status', 'category', 'brand', 'new', 'are_selling', 'future')

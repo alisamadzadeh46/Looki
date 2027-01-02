@@ -34,6 +34,6 @@ class CommentAdmin(admin.ModelAdmin):
     autocomplete_fields = ('post', 'user')
     actions = ('approve',)
 
-    @admin.action(description='تایید دیدگاه های انتخاب شده')
+    @admin.action(description='تایید دیدگاه‌های انتخاب شده')
     def approve(self, request, queryset):
         self.message_user(request, '{} دیدگاه تایید شد'.format(queryset.update(approved=True)))

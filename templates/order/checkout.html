@@ -1,48 +1,51 @@
 {% extends 'home/base.html' %}
-{% load looki_tags %}
+{% load static looki_tags %}
 {% block title %}تکمیل خرید{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'looki/css/pages/cart.css' %}"/>{% endblock %}
 {% block main %}
     {% url 'cart:cart' as cart_url %}
-    {% include 'includes/breadcrumb.html' with title='تکمیل خرید' parent='سبد خرید' parent_url=cart_url %}
-    <section class="check-out-section pt-80 pb-80">
-        <div class="container">
-            <form method="post" novalidate>{% csrf_token %}
-                <input type="hidden" name="total" value="{{ summary.total }}"/>
-                <div class="row">
-                    <div class="col-lg-7">
-                        <h3 class="title mb-30">مشخصات گیرنده</h3>
-                        <div class="row">
-                            <div class="col-md-6">{% include 'includes/field.html' with field=form.full_name %}</div>
-                            <div class="col-md-6">{% include 'includes/field.html' with field=form.phone %}</div>
-                            <div class="col-md-6">{% include 'includes/field.html' with field=form.province %}</div>
-                            <div class="col-md-6">{% include 'includes/field.html' with field=form.city %}</div>
-                            <div class="col-12">{% include 'includes/field.html' with field=form.address %}</div>
-                            <div class="col-md-6">{% include 'includes/field.html' with field=form.postal_code %}</div>
-                            <div class="col-12">{% include 'includes/field.html' with field=form.note %}</div>
-                        </div>
+    {% include 'includes/page-head.html' with title='تکمیل خرید' parent='سبد خرید' parent_url=cart_url %}
+    <div class="container">
+        <form class="purchase" method="post" novalidate>{% csrf_token %}
+            <input type="hidden" name="total" value="{{ summary.total }}"/>
+            <div class="purchase__main">
+                <section class="panel checkout-box">
+                    <h2>آدرس تحویل</h2>
+                    <div class="address">
+                        <div class="address__half">{% include 'includes/field.html' with field=form.full_name %}</div>
+                        <div class="address__half">{% include 'includes/field.html' with field=form.phone %}</div>
+                        <div class="address__third">{% include 'includes/field.html' with field=form.province %}</div>
+                        <div class="address__third">{% include 'includes/field.html' with field=form.city %}</div>
+                        <div class="address__postal">{% include 'includes/field.html' with field=form.postal_code %}</div>
+                        <div>{% include 'includes/field.html' with field=form.address %}</div>
+                        <div>{% include 'includes/field.html' with field=form.note %}</div>
                     </div>
-                    <div class="col-lg-5 mt-4 mt-lg-0">
-                        <h3 class="title mb-30">سفارش شما</h3>
-                        <div class="your-order-area">
-                            <ul class="order-lines">
-                                {% for item in cart.items %}
-                                    <li><span>{{ item.product.name }} × {{ item.quantity|fa_num }}</span><span>{{ item.total|toman }}</span></li>
-                                {% endfor %}
-                            </ul>
-                            {% include 'order/includes/summary.html' %}
-                            <div class="payment-methods mt-25">
-                                {% for radio in form.payment_method %}
-                                    <label for="{{ radio.id_for_label }}">{{ radio.tag }} {{ radio.choice_label }}</label>
-                                {% endfor %}
-                                {% for error in form.payment_method.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
-                            </div>
-                            <div class="Place-order mt-25">
-                                <button class="btn btn--lg btn-primary">ثبت سفارش</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </form>
-        </div>
-    </section>
+                </section>
+                <section class="panel checkout-box">
+                    <h2>روش پرداخت</h2>
+                    {% for radio in form.payment_method %}
+                        <label class="radio-card" for="{{ radio.id_for_label }}">
+                            {{ radio.tag }}
+                            {% if radio.data.value == 'online' %}{% icon 'card' %}{% else %}{% icon 'cash' %}{% endif %}
+                            <span><span class="strong">{{ radio.choice_label }}</span><br/>
+                                <span class="small muted">{% if radio.data.value == 'online' %}از درگاه بانکی{% else %}هنگام تحویل سفارش{% endif %}</span></span>
+                        </label>
+                    {% endfor %}
+                    {% for error in form.payment_method.errors %}<span class="field__error">{{ error }}</span>{% endfor %}
+                </section>
+            </div>
+            <section class="soft-box summary">
+                <h2>خلاصه سفارش</h2>
+                <ul class="summary__items">
+                    {% for item in cart.items %}
+                        <li><span {% pan item.product 'pan--thumb' %}><img src="{{ item.product.image.url }}" alt=""/></span>
+                            <span class="summary__name">{{ item.product.name }}<small class="muted">تعداد: {{ item.quantity|fa_num }}</small></span>
+                            <strong>{{ item.total|grouped }}</strong></li>
+                    {% endfor %}
+                </ul>
+                {% include 'order/includes/summary.html' with shipping=summary.shipping %}
+                <button class="button">ثبت سفارش</button>
+            </section>
+        </form>
+    </div>
 {% endblock %}

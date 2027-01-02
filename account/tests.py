@@ -31,11 +31,11 @@ class AccountTests(TestCase):
 
     def test_duplicate_and_weak_registrations(self):
         self.register()
-        self.assertEqual(set(self.register(username='ALI').context['register_form'].errors), {'username', 'email'})
+        self.assertEqual(set(self.register(username='ALI').context['form'].errors), {'username', 'email'})
         self.assertIn('password', self.register(username='b', email='b@example.com', password='123',
-                                                password2='123').context['register_form'].errors)
+                                                password2='123').context['form'].errors)
         self.assertIn('password2', self.register(username='b', email='b@example.com',
-                                                 password2='x').context['register_form'].errors)
+                                                 password2='x').context['form'].errors)
         self.assertEqual(User.objects.count(), 1)
 
     def test_login_next_stays_on_the_site(self):
@@ -81,7 +81,7 @@ class AdminTests(TestCase):
 
     def test_admin_pages(self):
         self.client.force_login(User.objects.create_superuser('admin', 'admin@example.com', PASSWORD))
-        for app, model in (('home', 'slider'), ('home', 'sitesettings'), ('home', 'contactmodel'),
+        for app, model in (('home', 'banner'), ('home', 'sitesettings'), ('home', 'contactmodel'),
                            ('product', 'product'), ('product', 'category'), ('product', 'brand'),
                            ('product', 'review'), ('order', 'order'), ('order', 'coupon'), ('blog', 'post'),
                            ('blog', 'comment'), ('account', 'profile')):

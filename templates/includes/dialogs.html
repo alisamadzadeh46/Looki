@@ -1,0 +1,46 @@
+{% load looki_tags %}
+<dialog class="cart-drawer" id="cart-dialog" aria-labelledby="cart-dialog-title">
+    <div class="dialog__head">
+        <h2 id="cart-dialog-title">سبد خرید</h2>
+        <button class="icon-button icon-button--plain" type="button" data-close aria-label="بستن">{% icon 'close' %}</button>
+    </div>
+    <div class="cart-drawer__body js-mini-cart">{% include 'cart/includes/mini-cart.html' %}</div>
+</dialog>
+
+<dialog class="search-dialog" id="search-dialog" aria-label="جستجو">
+    <div class="container search-dialog__row">
+        <form class="search-box" action="{% url 'product:show_product' %}">
+            {% icon 'search' %}
+            <input type="search" name="q" placeholder="جستجوی محصول" aria-label="جستجوی محصول" value="{{ q }}" autofocus/>
+            <button class="button">جستجو</button>
+        </form>
+        <button class="icon-button icon-button--plain" type="button" data-close aria-label="بستن">{% icon 'close' %}</button>
+    </div>
+</dialog>
+
+<dialog class="menu-dialog" id="menu-dialog" aria-labelledby="menu-dialog-title">
+    <div class="dialog__head">
+        <h2 id="menu-dialog-title">منو</h2>
+        <button class="icon-button icon-button--plain" type="button" data-close aria-label="بستن">{% icon 'close' %}</button>
+    </div>
+    <nav class="menu" aria-label="منوی اصلی">
+        <a href="{% url 'home:home' %}">{% icon 'home' %} صفحه اصلی</a>
+        <a href="{% url 'product:show_product' %}">{% icon 'category' %} فروشگاه</a>
+        <a href="{% url 'blog:home' %}">{% icon 'order' %} بلاگ</a>
+        <a href="{% url 'home:favorite' %}">{% icon 'heart' %} علاقه‌مندی‌ها</a>
+        <a href="{% url 'home:compare' %}">{% icon 'compare' %} مقایسه</a>
+        <a href="{% url 'home:about-us' %}">{% icon 'comment' %} درباره ما</a>
+        <a href="{% url 'home:contact' %}">{% icon 'phone' %} تماس با ما</a>
+    </nav>
+    <div class="menu__foot">
+        {% if user.is_authenticated %}
+            <a class="button button--accent" href="{% url 'account:dashboard' %}">حساب من</a>
+        {% else %}
+            <a class="button button--accent" href="{% url 'account:login' %}">ورود یا ثبت نام</a>
+        {% endif %}
+        <button class="switch" type="button" role="switch" data-toggle-theme aria-checked="false">{% icon 'sun' %} حالت تیره <i></i></button>
+        {% include 'includes/palettes.html' %}
+    </div>
+</dialog>
+
+<dialog class="quick-view" id="quick-view" aria-label="مشاهده سریع"></dialog>

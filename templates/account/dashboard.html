@@ -1,17 +1,21 @@
 {% extends 'account/panel.html' %}
 {% load looki_tags %}
 {% block panel %}
-    <h3 class="title">پیشخوان</h3>
-    <p class="welcome">سلام، <strong>{% firstof user.get_full_name user.username %}</strong></p>
-    <div class="row text-center my-4">
-        <div class="col-4"><strong class="stat">{{ order_count|fa_num }}</strong>سفارش</div>
-        <div class="col-4"><strong class="stat">{{ favorite_count|fa_num }}</strong>علاقه مندی</div>
-        <div class="col-4"><strong class="stat">{{ review_count|fa_num }}</strong>نظر</div>
-    </div>
-    {% if orders %}
-        <h4 class="mb-20">آخرین سفارش ها</h4>
-        {% include 'account/includes/orders.html' %}
-    {% else %}
-        {% include 'includes/empty.html' with text='هنوز سفارشی ثبت نکرده اید' %}
-    {% endif %}
+    <h1>سلام، {% firstof user.get_full_name user.username %}</h1>
+    <ul class="stats">
+        <li><span class="tinted">{% icon 'order' %}</span><div><strong>{{ order_count|fa_num }}</strong>سفارش</div></li>
+        <li><span class="tinted">{% icon 'heart' %}</span><div><strong>{{ favorite_count|fa_num }}</strong>علاقه‌مندی</div></li>
+        <li><span class="tinted">{% icon 'comment' %}</span><div><strong>{{ review_count|fa_num }}</strong>نظر</div></li>
+    </ul>
+    <section class="panel account__recent">
+        <div class="section__head">
+            <h2>آخرین سفارش‌ها</h2>
+            {% if orders %}<a class="link" href="{% url 'account:orders' %}">همه سفارش‌ها {% icon 'chevron-left' 'icon--small' %}</a>{% endif %}
+        </div>
+        {% if orders %}
+            {% include 'account/includes/orders.html' %}
+        {% else %}
+            <p class="muted">هنوز سفارشی ثبت نکرده‌اید</p>
+        {% endif %}
+    </section>
 {% endblock %}

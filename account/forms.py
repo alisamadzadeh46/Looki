@@ -7,32 +7,36 @@ from order.forms import clean_mobile, clean_postal
 
 from .models import Profile
 
-INPUT = {'class': 'form-control-plaintext dir-ltr'}
+INPUT = {'dir': 'ltr'}
 
 
 class LoginForm(AuthenticationForm):
     username = forms.CharField(label='نام کاربری', error_messages={'required': 'لطفا نام کاربری خود را وارد کنید'},
-                               widget=forms.TextInput(attrs={**INPUT, 'autocomplete': 'username'}))
+                               widget=forms.TextInput(attrs={'dir': 'auto', 'autocomplete': 'username',
+                                                             'placeholder': 'نام کاربری شما'}))
     password = forms.CharField(label='کلمه عبور', strip=False,
-                               error_messages={'required': 'لطفا رمزعبور خود را وارد کنید'},
+                               error_messages={'required': 'لطفا رمز عبور خود را وارد کنید'},
                                widget=forms.PasswordInput(attrs={**INPUT, 'autocomplete': 'current-password'}))
     remember = forms.BooleanField(required=False, label='مرا بخاطر بسپار')
+
+    error_messages = {**AuthenticationForm.error_messages, 'invalid_login': 'نام کاربری یا رمز عبور درست نیست'}
 
 
 class UserRegistrationForm(forms.ModelForm):
     email = forms.EmailField(label='ایمیل', error_messages={'required': 'لطفا ایمیل خود را وارد کنید'},
                              widget=forms.EmailInput(attrs={**INPUT, 'autocomplete': 'email'}))
     password = forms.CharField(label='کلمه عبور', strip=False,
-                               error_messages={'required': 'لطفا رمزعبور خود را وارد کنید'},
+                               error_messages={'required': 'لطفا رمز عبور خود را وارد کنید'},
                                widget=forms.PasswordInput(attrs={**INPUT, 'autocomplete': 'new-password'}))
     password2 = forms.CharField(label='تکرار کلمه عبور', strip=False,
-                                error_messages={'required': 'لطفا رمزعبور را تکرار کنید'},
+                                error_messages={'required': 'لطفا رمز عبور را تکرار کنید'},
                                 widget=forms.PasswordInput(attrs={**INPUT, 'autocomplete': 'new-password'}))
 
     class Meta:
         model = User
         fields = ('username', 'email')
         labels = {'username': 'نام کاربری'}
+        help_texts = {'username': 'حروف، عدد و علامت‌های @ . + - _'}
         widgets = {'username': forms.TextInput(attrs={**INPUT, 'autocomplete': 'username'})}
         error_messages = {
             'username': {
@@ -63,7 +67,7 @@ class UserRegistrationForm(forms.ModelForm):
             except forms.ValidationError as error:
                 self.add_error('password', error)
             if cd.get('password2') and password != cd['password2']:
-                self.add_error('password2', 'رمزعبور و تکرار آن یکسان نیست')
+                self.add_error('password2', 'رمز عبور و تکرار آن یکسان نیست')
         return cd
 
     def save(self, commit=True):

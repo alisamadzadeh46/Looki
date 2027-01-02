@@ -1,149 +1,97 @@
 {% extends 'home/base.html' %}
-{% load looki_tags %}
+{% load static looki_tags %}
 {% block title %}{{ product.name }}{% endblock %}
 {% block description %}{% firstof product.summary product.description|striptags|truncatewords:25 %}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'looki/css/pages/product.css' %}"/>{% endblock %}
 {% block main %}
     {% url 'product:show_product' as shop_url %}
-    {% include 'includes/breadcrumb.html' with title=product.name parent='فروشگاه' parent_url=shop_url %}
-    <section class="product-single theme1 pt-60">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-6 mb-5 mb-lg-0">
-                    <div class="position-relative">{% include 'product/includes/badges.html' %}</div>
-                    {% if images %}
-                        <div class="product-sync-init mb-20">
-                            {% for image in images %}
-                                <div class="single-product"><div class="product-thumb">
-                                    <img src="{{ image.image.url }}" alt="{% firstof image.title product.name %}"/>
-                                </div></div>
-                            {% endfor %}
-                        </div>
-                        {% if images|length > 1 %}
-                            <div class="product-sync-nav single-product">
-                                {% for image in images %}
-                                    <div class="single-product"><div class="product-thumb">
-                                        <a href="javascript:void(0)"><img src="{{ image.image.url }}" alt=""/></a>
-                                    </div></div>
-                                {% endfor %}
-                            </div>
-                        {% endif %}
-                    {% else %}
-                        <div class="product-thumb"><img src="{{ product.image.url }}" alt="{{ product.name }}"/></div>
-                    {% endif %}
+    <div class="container product-crumbs">{% include 'includes/crumbs.html' with title=product.name parent='فروشگاه' parent_url=shop_url %}</div>
+
+    <section {% pan product 'product js-gallery' %}>
+        <div class="product__gallery">
+            <div class="product__photo"><img src="{% firstof images.0.image.url product.image.url %}" alt="{{ product.name }}" data-photo fetchpriority="high"/></div>
+            {% if images|length > 1 %}
+                <div class="product__thumbs">
+                    {% for image in images %}
+                        <button type="button" data-image="{{ image.image.url }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" aria-label="{% firstof image.title 'عکس' %} {{ forloop.counter|fa_num }}"><img src="{{ image.image.url }}" alt=""/></button>
+                    {% endfor %}
                 </div>
-                <div class="col-lg-6">
-                    <div class="single-product-info">
-                        <div class="single-product-head">
-                            <h2 class="title mb-20">{{ product.name }}</h2>
-                            <div class="star-content mb-20 d-flex flex-wrap align-items-center">
-                                {% include 'product/includes/stars.html' with rating=product.rating %}
-                                <a href="#reviews" class="js-reviews mr-3"><i class="far fa-comment-dots ml-1"></i>نظرات ({{ product.review_count|fa_num }})</a>
-                            </div>
-                        </div>
-                        <div class="product-body mb-30">
-                            <div class="mb-20">{% include 'product/includes/price.html' %}</div>
-                            <p>{% firstof product.summary product.description|striptags|truncatewords:50 %}</p>
-                            <ul class="product-meta">
-                                <li>وضعیت: {% include 'product/includes/availability.html' %}
-                                    {% if product.is_available and product.stock is not None and product.stock <= 5 %}<small>فقط {{ product.stock|fa_num }} عدد باقی مانده</small>{% endif %}</li>
-                                {% if product.brand %}<li>برند: <a href="{{ product.brand.get_absolute_url }}">{{ product.brand.name }}</a></li>{% endif %}
-                                <li>دسته: {% for item in categories %}<a href="{{ item.get_absolute_url }}">{{ item.name }}</a>{% if not forloop.last %}، {% endif %}{% endfor %}</li>
-                            </ul>
-                        </div>
-                        <div class="product-footer">{% include 'product/includes/buy.html' %}</div>
-                    </div>
-                </div>
-            </div>
+            {% endif %}
+        </div>
+        <div class="product__info">
+            {% include 'product/includes/badges.html' with css='badge--soft' %}
+            <h1>{{ product.name }}</h1>
+            {% include 'product/includes/stars.html' with rating=product.rating review_count=product.review_count %}
+            {% if product.summary %}<p class="muted">{{ product.summary }}</p>{% endif %}
+            {% include 'product/includes/price.html' with css='price--large' %}
+            <dl class="product__facts">
+                <div><dt>وضعیت</dt><dd>{% include 'product/includes/availability.html' %}
+                    {% if product.is_available and product.stock is not None and product.stock <= 5 %}<span class="badge badge--accent">فقط {{ product.stock|fa_num }} عدد باقی مانده</span>{% endif %}</dd></div>
+                {% if product.brand %}<div><dt>برند</dt><dd><a href="{{ product.brand.get_absolute_url }}">{{ product.brand.name }}</a></dd></div>{% endif %}
+                {% if categories %}<div><dt>دسته</dt><dd>{% for item in categories %}<a href="{{ item.get_absolute_url }}">{{ item.name }}</a>{% if not forloop.last %}، {% endif %}{% endfor %}</dd></div>{% endif %}
+            </dl>
+            {% include 'product/includes/buy.html' %}
         </div>
     </section>
 
-    <div class="product-tab theme1 bg-white pt-60 pb-80" id="reviews">
-        <div class="container">
-            <nav class="product-tab-menu single-product">
-                <ul class="nav nav-pills justify-content-center" role="tablist">
-                    <li class="nav-item"><a class="nav-link{% if not review_form.errors %} active{% endif %}" data-toggle="pill" href="#pane-description" role="tab">توضیحات</a></li>
-                    {% if features %}<li class="nav-item"><a class="nav-link" data-toggle="pill" href="#pane-features" role="tab">مشخصات</a></li>{% endif %}
-                    <li class="nav-item"><a class="nav-link{% if review_form.errors %} active{% endif %}" id="tab-reviews" data-toggle="pill" href="#pane-reviews" role="tab">نظرات</a></li>
-                </ul>
-            </nav>
-            <div class="tab-content">
-                <div class="tab-pane fade{% if not review_form.errors %} show active{% endif %}" id="pane-description" role="tabpanel">
-                    <div class="single-product-desc rich-text">{{ product.description|safe }}</div>
-                </div>
+    <div class="container section product-more">
+        <nav class="chips" aria-label="بخش‌های صفحه">
+            <a class="chip" href="#description">توضیحات</a>
+            {% if features %}<a class="chip" href="#features">مشخصات</a>{% endif %}
+            <a class="chip" href="#reviews">نظرات{% if reviews %} ({{ reviews|length|fa_num }}){% endif %}</a>
+        </nav>
+        <div class="product-more__grid">
+            <div class="product-more__text">
+                <section id="description"><h2>توضیحات</h2><div class="rich-text">{{ product.description|safe }}</div></section>
                 {% if features %}
-                    <div class="tab-pane fade" id="pane-features" role="tabpanel">
-                        <div class="single-product-desc"><div class="product-anotherinfo-wrapper"><ul>
-                            {% for feature in features %}<li><span>{{ feature.title }}</span> {{ feature.value }}</li>{% endfor %}
-                        </ul></div></div>
-                    </div>
+                    <section id="features"><h2>مشخصات</h2>
+                        <dl class="features">{% for feature in features %}<div><dt>{{ feature.title }}</dt><dd>{{ feature.value }}</dd></div>{% endfor %}</dl>
+                    </section>
                 {% endif %}
-                <div class="tab-pane fade{% if review_form.errors %} show active{% endif %}" id="pane-reviews" role="tabpanel">
-                    <div class="single-product-desc">
-                        <div class="row">
-                            <div class="col-lg-7">
-                                <div class="review-wrapper">
-                                    {% for review in reviews %}
-                                        <div class="single-review">
-                                            <div class="review-content">
-                                                <div class="review-top-wrap"><div class="review-left">
-                                                    <div class="review-name"><h4>{% firstof review.user.get_full_name review.user.username %}</h4></div>
-                                                    {% include 'product/includes/stars.html' with rating=review.rating review_count=None %}
-                                                </div>
-                                                    <small>{{ review.created|jalali }}</small></div>
-                                                <div class="review-bottom">{{ review.text|linebreaks }}</div>
-                                            </div>
-                                        </div>
-                                    {% empty %}
-                                        <p>هنوز نظری ثبت نشده است. اولین نفر باشید!</p>
-                                    {% endfor %}
-                                </div>
-                            </div>
-                            <div class="col-lg-5">
-                                <div class="ratting-form-wrapper">
-                                    <h3>درج نظر</h3>
-                                    {% if user.is_authenticated %}
-                                        {% if user_review %}
-                                            <p>{% if user_review.approved %}شما قبلا نظر داده اید. با ثبت نظر جدید، نظر قبلی جایگزین می شود.{% else %}نظر شما در انتظار تایید است.{% endif %}</p>
-                                        {% endif %}
-                                        <form action="{% url 'product:review' product.id %}" method="post">{% csrf_token %}
-                                            <fieldset class="rate-input">
-                                                <legend>امتیاز شما:</legend>
-                                                {% for star in '54321' %}
-                                                    <input type="radio" name="rating" id="rate-{{ star }}" value="{{ star }}" required{% if review_form.rating.value|stringformat:'s' == star %} checked{% endif %}/>
-                                                    <label for="rate-{{ star }}" title="{{ star|fa_num }} از ۵"><i class="ion-android-star"></i></label>
-                                                {% endfor %}
-                                            </fieldset>
-                                            {% for error in review_form.rating.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
-                                            <div class="rating-form-style form-submit">
-                                                <textarea name="text" placeholder="نظر شما" aria-label="نظر شما" maxlength="2000" required>{{ review_form.text.value|default_if_none:'' }}</textarea>
-                                                {% for error in review_form.text.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
-                                                <input type="submit" value="درج نظر"/>
-                                            </div>
-                                        </form>
-                                    {% else %}
-                                        <p>برای ثبت نظر <a class="theme-color" href="{% url 'account:login' %}?next={{ request.path }}">وارد حساب خود شوید</a>.</p>
-                                    {% endif %}
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                <section id="reviews"><h2>نظرات</h2>
+                    {% for review in reviews %}
+                        <article class="soft-box review">
+                            <div class="review__head"><h3>{% firstof review.user.get_full_name review.user.username %}</h3>{% include 'product/includes/stars.html' with rating=review.rating review_count=None %}</div>
+                            {{ review.text|linebreaks }}
+                            <p class="small muted">{{ review.created|jalali }}</p>
+                        </article>
+                    {% empty %}
+                        <p class="muted">هنوز نظری ثبت نشده است. اولین نفر باشید!</p>
+                    {% endfor %}
+                </section>
             </div>
+            <section class="panel review-form" id="review-form">
+                <h2>درج نظر</h2>
+                {% if user.is_authenticated %}
+                    {% if user_review %}<p class="notice">{% if user_review.approved %}شما قبلا نظر داده‌اید. با ثبت نظر جدید، نظر قبلی جایگزین می‌شود.{% else %}نظر شما در انتظار تایید است.{% endif %}</p>{% endif %}
+                    <form class="form" action="{% url 'product:review' product.id %}#review-form" method="post">{% csrf_token %}
+                        <fieldset class="rate">
+                            <legend class="visually-hidden">امتیاز شما</legend>
+                            <span aria-hidden="true" class="muted">امتیاز شما</span>
+                            {% for star in '12345' %}
+                                <label><input class="visually-hidden" type="radio" name="rating" value="{{ star }}" aria-label="{{ star|fa_num }} از ۵" required{% if review_form.rating.value|stringformat:'s' == star %} checked{% endif %}/>{% icon 'star' %}</label>
+                            {% endfor %}
+                        </fieldset>
+                        {% for error in review_form.rating.errors %}<span class="field__error">{{ error }}</span>{% endfor %}
+                        <div class="field">
+                            <label for="review-text">متن نظر</label>
+                            <textarea id="review-text" name="text" placeholder="نظر خود را بنویسید" maxlength="2000" required>{{ review_form.text.value|default_if_none:'' }}</textarea>
+                            {% for error in review_form.text.errors %}<span class="field__error">{{ error }}</span>{% endfor %}
+                        </div>
+                        <button class="button">ثبت نظر</button>
+                    </form>
+                {% else %}
+                    <p>برای ثبت نظر وارد حساب خود شوید.</p>
+                    <a class="button button--outline" href="{% url 'account:login' %}?next={{ request.path }}">ورود یا ثبت نام</a>
+                {% endif %}
+            </section>
         </div>
     </div>
 
     {% if related %}
-        <section class="theme1 bg-white pb-80 dir-rtl">
-            <div class="container">
-                <div class="section-title text-center">
-                    <h2 class="title pb-3 mb-3">محصولات مرتبط</h2>
-                </div>
-                <div class="product-slider-init theme1 slick-nav">
-                    {% for product in related %}
-                        <div class="slider-item">{% include 'product/includes/card.html' with slider=True %}</div>
-                    {% endfor %}
-                </div>
-            </div>
+        <section class="container section">
+            <div class="section__head"><h2>محصولات مرتبط</h2></div>
+            <div class="cards cards--4">{% for product in related %}{% include 'product/includes/card.html' %}{% endfor %}</div>
         </section>
     {% endif %}
 {% endblock %}

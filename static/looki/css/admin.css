@@ -1,0 +1,25 @@
+@import url('fonts.css');
+
+/* سربرگ، عنوان جدول ها و دکمه ها با رنگ لوکی؛ حالت تیره خود جنگو دست نمی خورد */
+:root,
+html[data-theme] {
+    --font-family-primary: 'Vazirmatn', Tahoma, sans-serif;
+    --secondary: #3f36a0;
+    --header-bg: #2c2573;
+    --header-color: #e8e5f8;
+    --breadcrumbs-bg: #3f36a0;
+    --breadcrumbs-fg: #e8e5f8;
+    --breadcrumbs-link-fg: #ffffff;
+    --button-hover-bg: #2c2573;
+    --default-button-bg: #2c2573;
+}
+
+#site-name a:link, #site-name a:visited { color: #f7cfcb; }
+.module h2, .module caption, .inline-group h2, #user-tools a { color: #ffffff; }
+.module h2, .module caption, .inline-group h2 { background: #3f36a0; }
+
+@media (prefers-color-scheme: light) {
+    html:not([data-theme='dark']) { --link-fg: #3f36a0; --link-hover-color: #2c2573; }
+}
+
+html[data-theme='light'] { --link-fg: #3f36a0; --link-hover-color: #2c2573; }

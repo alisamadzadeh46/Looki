@@ -1,18 +1,14 @@
-<div class="row">
-    <div class="col-md-8 mx-auto col-lg-5 mb-5 mb-lg-0">
-        <div class="product-thumb"><img src="{{ product.image.url }}" alt="{{ product.name }}"/></div>
-    </div>
-    <div class="col-lg-7">
-        <div class="modal-product-info">
-            <div class="product-head">
-                <h2 class="title"><a href="{{ product.get_absolute_url }}">{{ product.name }}</a></h2>
-                {% include 'product/includes/stars.html' with rating=product.rating review_count=product.review_count %}
-            </div>
-            <div class="product-body">
-                {% include 'product/includes/price.html' %}
-                <p>{% firstof product.summary product.description|striptags|truncatewords:40 %}</p>
-            </div>
-            <div class="product-footer">{% include 'product/includes/buy.html' %}</div>
+{% load looki_tags %}
+<div class="quick-view__body">
+    <div {% pan product 'quick-view__photo' %}><img src="{{ product.image.url }}" alt="{{ product.name }}"/></div>
+    <div class="quick-view__info">
+        <div class="quick-view__head">
+            <h2><a href="{{ product.get_absolute_url }}">{{ product.name }}</a></h2>
+            <button class="icon-button icon-button--plain" type="button" data-close aria-label="بستن">{% icon 'close' %}</button>
         </div>
+        {% include 'product/includes/stars.html' with rating=product.rating review_count=product.review_count %}
+        {% include 'product/includes/price.html' %}
+        <p class="muted">{% firstof product.summary product.description|striptags|truncatewords:40 %}</p>
+        {% include 'product/includes/buy.html' %}
     </div>
 </div>
